@@ -1,31 +1,35 @@
 import screens from '../../content/screens.json';
+import hero from '../../content/hero.json';
 import { screenshot } from '../../lib/images.js';
 import Section from '../layout/Section.jsx';
 import DeviceFrame from '../ui/DeviceFrame.jsx';
 
 export default function Screens() {
+  const available = screens.items.flatMap((item) => {
+    const image = screenshot(item.stem);
+    return image ? [{ ...item, image: { ...image, alt: item.alt } }] : [];
+  });
+
+  if (!available.some(({ stem }) => stem !== hero.screenshot?.stem)) return null;
+
   return (
     <Section id="screens" title={screens.heading} variant="raised">
-      <div className="screens__scroller" role="region" aria-label={screens.regionLabel} tabIndex={0}>
-        <ul className="screens__list">
-          {screens.items.map((item) => {
-            const shot = screenshot(item.stem);
-            return (
-              <li key={item.id} className="screens__item">
-                <DeviceFrame
-                  image={shot ? { ...shot, alt: item.alt } : null}
-                  caption={
-                    <>
-                      <strong className="screens__title">{item.title}</strong>
-                      <span className="screens__caption">{item.caption}</span>
-                    </>
-                  }
-                />
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      <ul className="screens__list" role="list">
+        {available.map((item) => (
+          <li key={item.id} className="screens__item">
+            <DeviceFrame
+              image={item.image}
+              sizes="(min-width: 1100px) 230px, (min-width: 540px) 200px, 70vw"
+              caption={
+                <>
+                  <strong className="screens__title">{item.title}</strong>
+                  <span>{item.caption}</span>
+                </>
+              }
+            />
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }

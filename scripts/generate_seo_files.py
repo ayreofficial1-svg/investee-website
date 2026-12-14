@@ -67,6 +67,15 @@ def config_value(site: dict, path: str):
     return cur
 
 
+def live_store_url(site: dict, store: str, host: str) -> str | None:
+    value = config_value(site, f"stores.{store}.url")
+    if site.get("launchStatus") != "live" or not is_configured(value):
+        return None
+    url = value.strip()
+    prefix = f"https://{host}/"
+    return url if url.startswith(prefix) and len(url) > len(prefix) else None
+
+
 def load_site() -> dict:
     return json.loads(CONFIG.read_text(encoding="utf-8"))
 
@@ -207,8 +216,7 @@ def render_head(page: Page, site: dict, base: str | None) -> str:
 
     if page.home and page.indexable and base:
         app_id = config_value(site, "stores.appStore.appId")
-        if app_id is not None and str(app_id).isdigit():
-            # Optional iOS smart app banner: only when the numeric App Store ID is supplied.
+        if live_store_url(site, "appStore", "apps.apple.com") and str(app_id).isdigit():
             lines.append(f'<meta name="apple-itunes-app" content="app-id={esc(str(app_id))}" />')
         lines.append('<script type="application/ld+json">')
         lines.append(json_ld(site, base, page))
@@ -221,16 +229,15 @@ def render_head(page: Page, site: dict, base: str | None) -> str:
 def render_noscript_links(site: dict) -> str:
     lines = [NS_BEGIN]
     name = esc(site["name"])
-    if site.get("launchStatus") == "live":
-        gp = config_value(site, "stores.googlePlay.url")
-        ap = config_value(site, "stores.appStore.url")
-        links = []
-        if is_configured(gp):
-            links.append(f'<a href="{esc(gp.strip())}">Get {name} on Google Play</a>')
-        if is_configured(ap):
-            links.append(f'<a href="{esc(ap.strip())}">Download {name} on the App Store</a>')
-        if links:
-            lines.append("<p>" + " &middot; ".join(links) + "</p>")
+    gp = live_store_url(site, "googlePlay", "play.google.com")
+    ap = live_store_url(site, "appStore", "apps.apple.com")
+    links = []
+    if gp:
+        links.append(f'<a href="{esc(gp)}">Get {name} on Google Play</a>')
+    if ap:
+        links.append(f'<a href="{esc(ap)}">Download {name} on the App Store</a>')
+    if links:
+        lines.append("<p>" + " &middot; ".join(links) + "</p>")
     lines.append(NS_END)
     return "\n".join(f"        {line}" for line in lines)
 

@@ -1,15 +1,12 @@
 {
-  "heading": "Trust and transparency",
-  "intro": "Investee is a research service. Here is what that means, and what it does not do.",
-  "doesNotDoHeading": "What Investee does not do",
-  "doesNotDo": [
-    "It does not let you buy or sell stocks. Investee only publishes research and does not place orders or hold money or securities.",
-    "It does not give personal advice. Signals are general research published to all users.",
-    "It does not guarantee returns.",
-    "It does not treat price levels as orders. Entry, exit and stop-loss are indicative, and the market may not trade at them or may jump past them.",
-    "It does not show live market prices.",
-    "The Research Analyst never asks for your passwords, OTPs or money."
+  "heading": "Research and risk",
+  "points": [
+    "Signals are general research shared with users. They are not tailored to your finances, goals or risk tolerance.",
+    "Entry, exit and stop-loss levels are indicative. They are not orders, and market prices can move through them.",
+    "Investee does not stream live prices. Check current prices with your broker before trading."
   ],
+  "riskHeading": "Investing involves risk",
+  "riskNotice": "Returns are not guaranteed. Past results do not indicate future performance.",
   "raHeading": "Research Analyst details",
   "raLabels": {
     "name": "Research Analyst",
@@ -22,15 +19,19 @@
     "phone": "Phone"
   },
   "sebiDisclaimer": "Registration granted by SEBI, enlistment with RAASB and certification from NISM in no way guarantee the performance of the Research Analyst or provide any assurance of returns to investors.",
-  "grievance": {
-    "text": "Have a concern? See how to raise a complaint, starting with the Research Analyst.",
-    "linkLabel": "Grievance redressal",
-    "href": "/grievance/"
-  },
-  "risk": {
-    "text": "Read the risks before you act on any research.",
-    "linkLabel": "Risk disclosure",
-    "href": "/risk-disclosure/"
-  },
+  "links": [
+    {
+      "label": "Risk disclosure",
+      "href": "/risk-disclosure/"
+    },
+    {
+      "label": "Grievance redressal",
+      "href": "/grievance/"
+    },
+    {
+      "label": "Investor Charter",
+      "href": "/investor-charter/"
+    }
+  ],
   "methodology": null
 }

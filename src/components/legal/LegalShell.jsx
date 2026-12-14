@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import ui from '../../content/legal/_ui.json';
 import Header from '../layout/Header.jsx';
 import Footer from '../layout/Footer.jsx';
@@ -10,12 +9,6 @@ import { footerLegalLinks, resolveTokens } from '../../lib/legal.js';
 export default function LegalShell({ doc, children }) {
   const related = footerLegalLinks.filter((entry) => entry.slug !== doc.slug);
   const lastUpdated = doc.showLastUpdated && resolveTokens('{{legal.lastUpdated}}');
-
-  useEffect(() => {
-    // The document is loaded asynchronously, so its heading may have missed the initial hash scroll.
-    const id = window.location.hash.slice(1);
-    if (id) document.getElementById(id)?.scrollIntoView();
-  }, []);
 
   return (
     <>
@@ -29,14 +22,18 @@ export default function LegalShell({ doc, children }) {
               {ui.backToHome}
             </a>
             <header className="legal__header">
-              <h1 id="legal-title" className="legal__title">{doc.title}</h1>
-              {lastUpdated ? <p className="legal__updated">{ui.lastUpdatedLabel} {lastUpdated}</p> : null}
+              <h1 id="legal-title" className="legal__title">
+                {doc.title}
+              </h1>
+              {lastUpdated ? (
+                <p className="legal__updated">{ui.lastUpdatedLabel} {lastUpdated}</p>
+              ) : null}
               {doc.intro ? <p className="legal__intro">{resolveTokens(doc.intro)}</p> : null}
             </header>
             {children}
             {related.length ? (
-              <nav className="legal-related" aria-label={ui.relatedLabel}>
-                <h2 className="legal-related__title">{ui.relatedHeading}</h2>
+              <nav className="legal-related" aria-labelledby="legal-related-title">
+                <h2 id="legal-related-title" className="legal-related__title">{ui.relatedHeading}</h2>
                 <ul className="legal-related__list">
                   {related.map((entry) => (
                     <li key={entry.slug}>

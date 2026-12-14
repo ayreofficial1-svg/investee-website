@@ -11,13 +11,14 @@ const WIDTHS = [360, 720, 1080];
 
 /** Returns { src, srcSet, width, height } for a screenshot stem, or null when it has not been supplied. */
 export function screenshot(stem) {
-  const set = [];
+  const variants = new Map();
   for (const w of WIDTHS) {
     const name = `${stem}-${w}.webp`;
     const url = urls[`../assets/img/screenshots/${name}`];
     const dim = manifest[`screenshots/${name}`];
-    if (url && dim) set.push({ url, width: dim.width, height: dim.height });
+    if (url && dim && !variants.has(dim.width)) variants.set(dim.width, { url, ...dim });
   }
+  const set = [...variants.values()];
   if (set.length === 0) return null;
   const base = set.find((s) => s.width === 720) ?? set[set.length - 1];
   return {

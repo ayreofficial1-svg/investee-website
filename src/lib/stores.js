@@ -1,4 +1,5 @@
 import site from '../config/site.config.json';
+import { isConfigured } from './configured.js';
 
 const storeHosts = {
   googlePlay: 'play.google.com',
@@ -6,7 +7,10 @@ const storeHosts = {
 };
 
 export const storeLinks = Object.entries(storeHosts).flatMap(([store, host]) => {
-  const url = site.stores?.[store]?.url?.trim();
-  if (site.launchStatus !== 'live' || !url?.startsWith(`https://${host}/`)) return [];
-  return [{ store, url }];
+  const value = site.stores?.[store]?.url;
+  const prefix = `https://${host}/`;
+  if (site.launchStatus !== 'live' || !isConfigured(value)) return [];
+
+  const url = value.trim();
+  return url.startsWith(prefix) && url.length > prefix.length ? [{ store, url }] : [];
 });

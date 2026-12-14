@@ -1,11 +1,24 @@
 {
-  "eyebrow": "RESEARCH SIGNALS AND LESSONS",
-  "eyebrowRegistered": "RESEARCH FROM A SEBI-REGISTERED ANALYST",
-  "headline": "Your research, in one place.",
-  "subhead": "Recommendations with entry, exit and stop-loss levels, a record of past weeks’ results, and short lessons on how the market works.",
-  "microcopy": "Signals are general research, not personal advice. Past results are not an indication of future performance.",
+  "eyebrow": "Research for the Indian stock market",
+  "eyebrowRegistered": "Research from a SEBI-registered analyst",
+  "headline": "Stock market research in one place",
+  "subhead": "Read stock recommendations with indicative price levels, review past outcomes, and build your market knowledge with short lessons.",
+  "microcopy": "General research only. Investing involves risk.",
+  "primaryAction": {
+    "label": "Explore features",
+    "href": "#features"
+  },
+  "secondaryAction": {
+    "label": "See how it works",
+    "href": "#how-it-works"
+  },
+  "downloadAction": {
+    "label": "Get Investee",
+    "href": "#download"
+  },
+  "overviewHeading": "Inside Investee",
   "screenshot": {
     "stem": "home",
-    "alt": "Investee Home tab showing recommendations"
+    "alt": "Investee Home tab showing a stock recommendation with entry, exit and stop-loss levels"
   }
 }

@@ -1,10 +1,10 @@
 import access from '../../content/access.json';
-import Section from '../layout/Section.jsx';
 
 export default function Access() {
   return (
-    <Section id="access" title={access.heading}>
-      <p className="access__body">{access.body}</p>
-    </Section>
+    <aside id="access" className="access" aria-labelledby="access-title" tabIndex={-1}>
+      <h3 id="access-title">{access.heading}</h3>
+      <p>{access.body}</p>
+    </aside>
   );
 }

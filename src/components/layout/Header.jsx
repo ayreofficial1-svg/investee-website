@@ -1,70 +1,71 @@
 import { useEffect, useRef, useState } from 'react';
 import site from '../../config/site.config.json';
 import layout from '../../content/layout.json';
+import { storeLinks } from '../../lib/stores.js';
 import Button from '../ui/Button.jsx';
 import Icon from '../ui/Icon.jsx';
 import Logo from '../ui/Logo.jsx';
 import Container from './Container.jsx';
 
-/** home=false on other pages: in-page anchors and the brand link point back to the home page. */
 export default function Header({ home = true }) {
   const base = home ? '' : '/';
   const [open, setOpen] = useState(false);
   const headerRef = useRef(null);
   const toggleRef = useRef(null);
-  const navRef = useRef(null);
+  const action = storeLinks.length ? layout.download : layout.research;
 
-  // Move focus into the menu when it opens.
-  useEffect(() => {
-    if (open) navRef.current?.querySelector('a')?.focus();
-  }, [open]);
-
-  // Escape closes and returns focus to the toggle; a pointer press outside closes.
   useEffect(() => {
     if (!open) return undefined;
-    const onKey = (e) => {
-      if (e.key === 'Escape') {
-        setOpen(false);
+
+    const desktop = window.matchMedia('(min-width: 860px)');
+    const close = () => setOpen(false);
+    const onKey = (event) => {
+      if (event.key === 'Escape') {
+        close();
         toggleRef.current?.focus();
       }
     };
-    const onPointer = (e) => {
-      if (headerRef.current && !headerRef.current.contains(e.target)) setOpen(false);
+    const onPointer = (event) => {
+      if (!headerRef.current?.contains(event.target)) close();
     };
+
+    desktop.addEventListener('change', close);
     document.addEventListener('keydown', onKey);
     document.addEventListener('pointerdown', onPointer);
     return () => {
+      desktop.removeEventListener('change', close);
       document.removeEventListener('keydown', onKey);
       document.removeEventListener('pointerdown', onPointer);
     };
   }, [open]);
 
-  // The menu is always visible from 1024px; reset state when growing past it.
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1024px)');
-    const onChange = (e) => {
-      if (e.matches) setOpen(false);
-    };
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-
   const close = () => setOpen(false);
 
   return (
-    <header className="site-header" ref={headerRef}>
+    <header
+      className="site-header"
+      ref={headerRef}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
+      }}
+    >
       <Container className="site-header__bar">
-        <a className="brand" href={home ? '#top' : '/'} aria-label={layout.homeLabel}>
-          <Logo width={48} />
+        <a className="brand" href={home ? '#top' : '/'} aria-label={layout.homeLabel} onClick={close}>
+          <Logo width={34} />
           <span className="brand__name">{site.name}</span>
         </a>
-
-        <nav
-          id="primary-nav"
-          ref={navRef}
-          className={`nav${open ? ' is-open' : ''}`}
-          aria-label={layout.primaryNavLabel}
+        <button
+          type="button"
+          ref={toggleRef}
+          className="menu-toggle"
+          aria-expanded={open}
+          aria-controls="primary-nav"
+          aria-label={open ? layout.closeMenuLabel : layout.menuLabel}
+          onClick={() => setOpen((isOpen) => !isOpen)}
         >
+          <Icon name={open ? 'close' : 'menu'} size={21} />
+        </button>
+        <nav id="primary-nav" className={`nav${open ? ' is-open' : ''}`} aria-label={layout.primaryNavLabel}>
           <ul className="nav__list">
             {layout.nav.map((item) => (
               <li key={item.href}>
@@ -73,28 +74,14 @@ export default function Header({ home = true }) {
                 </a>
               </li>
             ))}
+            <li className="nav__action">
+              <Button href={`${base}${action.href}`} variant="secondary" size="sm" onClick={close}>
+                {action.label}
+                <Icon name="arrow" size={16} />
+              </Button>
+            </li>
           </ul>
-          <Button href={`${base}#download`} size="sm" className="nav__cta" onClick={close}>
-            {layout.downloadLabel}
-          </Button>
         </nav>
-
-        <div className="site-header__actions">
-          <Button href={`${base}#download`} size="sm" className="header-cta">
-            {layout.downloadLabel}
-          </Button>
-          <button
-            type="button"
-            ref={toggleRef}
-            className="menu-toggle"
-            aria-expanded={open}
-            aria-controls="primary-nav"
-            onClick={() => setOpen((v) => !v)}
-          >
-            <Icon name={open ? 'close' : 'menu'} />
-            <span className="visually-hidden">{layout.menuLabel}</span>
-          </button>
-        </div>
       </Container>
     </header>
   );

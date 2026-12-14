@@ -1,45 +1,34 @@
-/* Design tokens. The ONLY place colours, radii, type scale and spacing are defined.
-   Values mirror lib/theme/app_theme.dart of the Investee app (plan Section 2.5).
-   Saffron (--highlight) is a logo / notch / "new" cue only: never gain/loss, never body text on ivory.
-   Use --highlight-text for any saffron-family text. */
-
+/* Investee light theme from lib/theme/app_theme.dart. */
 :root {
-  color-scheme: light dark;
-
-  /* Light theme (default) */
+  color-scheme: light;
   --bg: #f7f5ef;
   --surface: #ffffff;
   --raised: #ecf1e6;
+  --mast: #dde7d5;
   --accent: #0f3d2e;
   --on-accent: #f7f5ef;
   --ink: #15211b;
   --muted: #5a6660;
   --border: #e3e3d6;
-  --positive: #1b7a4e;
-  --negative: #b23a2a;
+  --rule: #cad7c5;
   --neutral-text: #6b6130;
   --neutral-bg: #f0e6c8;
-  --highlight: #ff9933;
-  --on-highlight: #2b1600;
-  --highlight-text: #8a4500;
-  --focus-ring: #0f3d2e;
-  --shadow-hero: 0 18px 48px rgba(15, 61, 46, 0.14);
-  --device-frame: #15211b;
+  --focus-ring: var(--accent);
+  --shadow-soft: 0 14px 36px rgb(7 34 25 / 8%);
+  --shadow-device: 0 16px 32px rgb(7 34 25 / 12%);
 
-  /* Typography */
   --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --fs-300: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --fs-300: 0.875rem;
   --fs-400: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
   --fs-500: clamp(1.125rem, 1.08rem + 0.25vw, 1.25rem);
   --fs-600: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
   --fs-700: clamp(1.5rem, 1.3rem + 1vw, 2rem);
-  --fs-800: clamp(1.875rem, 1.5rem + 1.8vw, 2.75rem);
-  --fs-900: clamp(2.25rem, 1.6rem + 3.2vw, 3.75rem);
-  --lh-body: 1.6;
-  --lh-tight: 1.15;
-  --measure: 70ch;
+  --fs-800: clamp(2rem, 1.46rem + 2.2vw, 3.25rem);
+  --fs-900: clamp(2.625rem, 1.64rem + 4.1vw, 5rem);
+  --lh-body: 1.65;
+  --lh-tight: 1.12;
+  --measure: 68ch;
 
-  /* Spacing */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -48,42 +37,15 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4.5rem;
-  --space-9: 6rem;
+  --section-space: clamp(3.25rem, 8vw, 6rem);
 
-  /* Shapes. Card: top-left 8px, other corners 26px. Buttons 28px / 55px. Chips, fields, tiles 13px. */
   --radius-card: 8px 26px 26px 26px;
   --radius-button: 28px;
   --radius-chip: 13px;
-  --button-height: 55px;
+  --button-height: 3.25rem;
   --tap-min: 44px;
-  --container-max: 1200px;
-  --header-h: 4.5rem;
-  --gutter: clamp(1rem, 4vw, 2rem);
-  --transition: 160ms ease;
-
-  /* Breakpoints (reference only; CSS custom properties cannot be used in media queries):
-     480px, 768px, 1024px, 1280px. */
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1512;
-    --surface: #18211c;
-    --raised: #202c26;
-    --accent: #3fae7c;
-    --on-accent: #0f1512;
-    --ink: #f2efe6;
-    --muted: #a3b0a8;
-    --border: #27342d;
-    --positive: #5fd39a;
-    --negative: #f08a77;
-    --neutral-text: #cfc6a4;
-    --neutral-bg: #2c2819;
-    --highlight: #ff9933;
-    --on-highlight: #2b1600;
-    --highlight-text: #ff9933;
-    --focus-ring: #3fae7c;
-    --shadow-hero: 0 18px 48px rgba(0, 0, 0, 0.45);
-    --device-frame: #27342d;
-  }
+  --container-max: 72rem;
+  --header-h: clamp(4.25rem, 6vw, 4.75rem);
+  --gutter: clamp(1.125rem, 4vw, 2.5rem);
+  --transition: 140ms ease;
 }

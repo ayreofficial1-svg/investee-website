@@ -1,18 +1,37 @@
 {
   "skipLink": "Skip to content",
   "homeLabel": "Investee home",
-  "primaryNavLabel": "Primary",
-  "footerNavLabel": "Footer",
-  "menuLabel": "Menu",
-  "downloadLabel": "Download",
+  "primaryNavLabel": "Primary navigation",
+  "footerNavLabel": "Explore Investee",
+  "menuLabel": "Open menu",
+  "closeMenuLabel": "Close menu",
+  "download": {
+    "label": "Get Investee",
+    "href": "#download"
+  },
+  "research": {
+    "label": "Research & risk",
+    "href": "#trust"
+  },
   "nav": [
-    { "label": "Features", "href": "#features" },
-    { "label": "How it works", "href": "#how-it-works" },
-    { "label": "Why Investee", "href": "#why" },
-    { "label": "FAQ", "href": "#faq" }
+    {
+      "label": "Features",
+      "href": "#features"
+    },
+    {
+      "label": "How it works",
+      "href": "#how-it-works"
+    },
+    {
+      "label": "Why Investee",
+      "href": "#why"
+    },
+    {
+      "label": "FAQ",
+      "href": "#faq"
+    }
   ],
   "stores": {
-    "groupLabel": "Download Investee",
-    "comingSoon": "Coming soon"
+    "groupLabel": "Download Investee"
   }
 }

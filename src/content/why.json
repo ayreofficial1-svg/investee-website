@@ -3,28 +3,18 @@
   "items": [
     {
       "icon": "shield",
-      "title": "Research only",
-      "description": "Investee does not place orders or hold your money or securities. You place any trade yourself through your own broker."
+      "title": "You stay in control",
+      "description": "Investee publishes research. Your broker handles orders, funds and securities."
     },
     {
       "icon": "report",
-      "title": "See the record",
-      "description": "The Weekly Report shows picks from past weeks and their reported results. Past results only."
-    },
-    {
-      "icon": "check",
-      "title": "Clear levels",
-      "description": "Every recommendation carries entry, exit and stop-loss levels, with the analyst’s reasoning."
-    },
-    {
-      "icon": "book",
-      "title": "Learn as you go",
-      "description": "Short lessons explain how the stock market works."
+      "title": "A record you can revisit",
+      "description": "The Weekly Report keeps reported outcomes accessible after recommendations close."
     },
     {
       "icon": "sliders",
-      "title": "Light on data",
-      "description": "Investee does not collect your location, contacts or trading account details."
+      "title": "Research without connecting a broker",
+      "description": "You can use Investee without sharing your trading account details, contacts or location."
     }
   ]
 }

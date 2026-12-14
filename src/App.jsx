@@ -8,11 +8,9 @@ import HowItWorks from './components/sections/HowItWorks.jsx';
 import Screens from './components/sections/Screens.jsx';
 import Why from './components/sections/Why.jsx';
 import Trust from './components/sections/Trust.jsx';
-import Access from './components/sections/Access.jsx';
 import Faq from './components/sections/Faq.jsx';
 import FinalCta from './components/sections/FinalCta.jsx';
 
-// Home page: all 12 sections of the plan's Section 5.2, in order (header and footer wrap <main>).
 export default function App() {
   return (
     <>
@@ -26,7 +24,6 @@ export default function App() {
         <Screens />
         <Why />
         <Trust />
-        <Access />
         <Faq />
         <FinalCta />
       </main>

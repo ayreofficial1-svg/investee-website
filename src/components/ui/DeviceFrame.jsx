@@ -3,11 +3,11 @@
  * image: { src, srcSet?, width, height, alt }
  * priority: true for the LCP image (eager + high fetch priority, never lazy).
  */
-export default function DeviceFrame({ image, sizes, priority = false, caption, className = '' }) {
+export default function DeviceFrame({ image, sizes, priority = false, caption }) {
   if (!image) return null;
 
   return (
-    <figure className={`device ${className}`.trim()}>
+    <figure className="device">
       <div className="device__screen">
         <img
           src={image.src}

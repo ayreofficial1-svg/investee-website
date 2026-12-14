@@ -1,36 +1,44 @@
 {
-  "heading": "What you get in the app",
-  "helper": "Entry, exit and stop-loss are indicative price levels, not orders. The market may not trade at them or may jump past them.",
+  "heading": "What you can do with Investee",
   "items": [
     {
-      "icon": "check",
+      "id": "recommendations",
+      "icon": "chart",
       "title": "Recommendations",
-      "description": "Research recommendations with Entry, Exit and Stop levels, plus the analyst’s reasoning behind each pick."
+      "preview": "Stock ideas and indicative price levels",
+      "description": "Review stock ideas with indicative entry, exit and stop-loss levels. Read the analyst’s rationale when it is available."
     },
     {
-      "icon": "note",
-      "title": "Desk notes",
-      "description": "The analyst’s hand-written desk notes, shown as a carousel on the Home tab."
-    },
-    {
+      "id": "weekly-report",
       "icon": "report",
       "title": "Weekly Report",
-      "description": "Picks from past weeks and their reported results: the stocks recommended during each week, with entry and exit prices and whether the target or stop-loss was hit. Past results only."
+      "preview": "Reported outcomes from past weeks",
+      "description": "Review reported outcomes for past recommendations by week, including prices and target or stop-loss outcomes where available."
     },
     {
+      "id": "learn",
       "icon": "book",
       "title": "Learn",
-      "description": "Short courses and lessons on how the stock market works. Filter them by subject to find what you need."
+      "preview": "Short courses and stock market lessons",
+      "description": "Browse short courses and lessons on the stock market. Filter by topic to find the subjects you want to understand."
     },
     {
+      "id": "desk-notes",
+      "icon": "note",
+      "title": "Desk notes",
+      "description": "Read the analyst’s handwritten market notes from the Home tab."
+    },
+    {
+      "id": "alerts",
       "icon": "bell",
       "title": "Alerts",
-      "description": "Alerts for new recommendations, updates and exit calls, by push notification and in an in-app list. Switch them off any time in Settings."
+      "description": "Manage push notifications and in-app alerts for recommendations, updates and exit calls from Settings."
     },
     {
+      "id": "display-settings",
       "icon": "sliders",
-      "title": "Light, dark and text size",
-      "description": "Choose a light, dark or system theme and set the text size. Changes apply across the app straight away."
+      "title": "Display settings",
+      "description": "Choose the app’s appearance and adjust text size to make the research easier to read."
     }
   ]
 }

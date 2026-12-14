@@ -1,5 +1,6 @@
-import { StrictMode } from 'react';
+import { StrictMode, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
+import { isComplete, legalIndex } from './lib/legal.js';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';
@@ -14,23 +15,45 @@ const rootEl = document.getElementById('root');
 const page = rootEl.dataset.page ?? 'home';
 const slug = rootEl.dataset.doc;
 
+function PageRoot({ children }) {
+  useEffect(() => {
+    // Lazy content may arrive after the browser's initial fragment scroll.
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
+
+  return children;
+}
+
 async function load() {
   if (page === 'legal') {
+    const entry = legalIndex.find((item) => item.slug === slug);
     const loadDoc = docLoaders[`./content/legal/${slug}.json`];
-    const [{ default: Legal }, { default: Grievance }, doc] = await Promise.all([
-      import('./components/legal/LegalPage.jsx'),
-      import('./components/legal/GrievancePage.jsx'),
+    const styles = import('./styles/legal.css');
+    if (!entry || !loadDoc || !isComplete(entry)) {
+      const [{ LegalUnavailable }] = await Promise.all([
+        import('./components/legal/LegalShell.jsx'),
+        styles,
+      ]);
+      return <LegalUnavailable entry={entry ?? { title: 'Legal document' }} />;
+    }
+
+    const pageModule = slug === 'grievance'
+      ? import('./components/legal/GrievancePage.jsx')
+      : import('./components/legal/LegalPage.jsx');
+    const [{ default: Page }, doc] = await Promise.all([
+      pageModule,
       loadDoc(),
+      styles,
     ]);
-    await import('./styles/legal.css');
-    const Page = slug === 'grievance' ? Grievance : Legal;
     return <Page doc={doc} />;
   }
-  const { default: App } = await import('./App.jsx');
-  await import('./styles/sections.css');
+  const [{ default: App }] = await Promise.all([import('./App.jsx'), import('./styles/sections.css')]);
   return <App />;
 }
 
 load().then((element) => {
-  createRoot(rootEl).render(<StrictMode>{element}</StrictMode>);
+  createRoot(rootEl).render(
+    <StrictMode><PageRoot>{element}</PageRoot></StrictMode>,
+  );
 });

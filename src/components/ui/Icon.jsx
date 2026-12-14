@@ -1,5 +1,5 @@
 const ICONS = {
-  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  chart: <path d="M4 4v16h16M8 14l4-4 3 3 5-6" />,
   bell: (
     <>
       <path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z" />

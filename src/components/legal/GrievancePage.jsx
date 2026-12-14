@@ -1,12 +1,11 @@
 import ui from '../../content/legal/_ui.json';
 import LegalShell from './LegalShell.jsx';
-import { LegalSection, LegalText, slugify } from './LegalBlocks.jsx';
-import { hasNeeds } from '../ui/NeedsFlag.jsx';
+import { LegalSection, slugify } from './LegalBlocks.jsx';
 import { resolveTokens } from '../../lib/legal.js';
 
 function ContactValue({ contact }) {
   const value = resolveTokens(contact.value);
-  if (hasNeeds(value) || contact.kind === 'text') return <LegalText text={contact.value} />;
+  if (!value) return null;
   if (contact.kind === 'email') return <a href={`mailto:${value}`}>{value}</a>;
   if (contact.kind === 'phone') return <a href={`tel:${value.replace(/[^\d+]/g, '')}`}>{value}</a>;
   if (contact.kind === 'link') {
@@ -25,43 +24,30 @@ function ContactValue({ contact }) {
  */
 export default function GrievancePage({ doc }) {
   return (
-    <LegalShell current={doc.slug}>
-      <h1 className="legal__title">{doc.title}</h1>
-      <p className="legal__intro">{doc.intro}</p>
-      {doc.steps.map((step, i) => {
-        const id = slugify(step.heading, i);
-        return (
-          <section key={id} className="legal-section" aria-labelledby={id}>
-            <h2 id={id} className="legal-section__title">
-              {step.heading}
-            </h2>
-            {step.paragraphs.map((p, j) => (
-              <p key={j}>
-                <LegalText text={p} />
-              </p>
-            ))}
-            <dl className="legal-contacts" aria-label={ui.contactsLabel}>
-              {step.contacts.map((contact, j) => (
-                <div key={j} className="legal-contacts__row">
-                  <dt>
-                    <LegalText text={contact.label} />
-                  </dt>
-                  <dd>
-                    <ContactValue contact={contact} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        );
-      })}
-      {doc.extra.map((section, i) => (
-        <LegalSection
-          key={i}
-          section={{ ...section, bullets: [], closing: [] }}
-          id={slugify(section.heading, doc.steps.length + i)}
-        />
-      ))}
+    <LegalShell doc={doc}>
+      <div className="legal__body">
+        {doc.steps.map((step, i) => {
+          const id = slugify(step.heading, i);
+          return (
+            <section key={id} className="legal-section" aria-labelledby={id}>
+              <h2 id={id} className="legal-section__title">{step.heading}</h2>
+              {step.paragraphs.map((paragraph, j) => <p key={j}>{resolveTokens(paragraph)}</p>)}
+              <dl className="legal-contacts" aria-label={ui.contactsLabel}>
+                {step.contacts.map((contact) => (
+                  <div key={contact.label} className="legal-contacts__row">
+                    <dt>{resolveTokens(contact.label)}</dt>
+                    <dd><ContactValue contact={contact} /></dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          );
+        })}
+        {doc.extra.map((section, i) => {
+          const id = slugify(section.heading, doc.steps.length + i);
+          return <LegalSection key={id} section={section} id={id} />;
+        })}
+      </div>
     </LegalShell>
   );
 }

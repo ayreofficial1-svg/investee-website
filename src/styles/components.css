@@ -1,168 +1,150 @@
-/* Components: icon, buttons, cards, chips, store badges, device frame. Colours from tokens.css only. */
-
 .icon {
   flex: none;
 }
 
-/* Buttons: pill, 28px radius, 55px height */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   min-height: var(--button-height);
-  padding: 0 var(--space-6);
-  border: 1.5px solid transparent;
+  padding: var(--space-2) clamp(var(--space-4), 2vw, var(--space-5));
+  border: 1px solid transparent;
   border-radius: var(--radius-button);
-  font-family: inherit;
   font-size: var(--fs-400);
-  font-weight: 700;
-  line-height: 1.2;
+  font-weight: 800;
+  line-height: 1.3;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition:
-    background-color var(--transition),
-    color var(--transition),
-    border-color var(--transition),
-    transform var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
-.button:active {
-  transform: translateY(1px);
-}
+
 .button--primary {
   background: var(--accent);
   color: var(--on-accent);
 }
+
 .button--primary:hover {
-  background: color-mix(in srgb, var(--accent) 86%, var(--ink));
+  background: color-mix(in srgb, var(--accent) 84%, var(--ink));
 }
+
 .button--secondary {
   background: transparent;
   color: var(--accent);
-  border-color: var(--accent);
+  border-color: var(--rule);
 }
+
 .button--secondary:hover {
+  border-color: var(--accent);
   background: var(--raised);
 }
+
 .button--sm {
   min-height: var(--tap-min);
-  padding: 0 var(--space-5);
+  padding-inline: var(--space-4);
   font-size: var(--fs-300);
 }
 
-/* Card: flat, 1px opaque border, asymmetric silhouette (top-left 8px, others 26px) */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: var(--space-5);
-}
-
-/* Chip: 13px radius */
-.chip {
+.text-link {
   display: inline-flex;
   align-items: center;
-  min-height: 2rem;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-chip);
-  background: var(--raised);
-  font-size: var(--fs-300);
-  font-weight: 600;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  color: var(--accent);
+  font-weight: 800;
+  text-underline-offset: 0.25em;
 }
 
-/* Store badges */
+.text-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.card {
+  padding: clamp(var(--space-5), 3vw, var(--space-6));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.icon-tile {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-chip);
+  background: var(--raised);
+  color: var(--accent);
+}
+
 .store-badges {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
-  gap: var(--space-3) var(--space-4);
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
+
 .store-badge {
-  --badge-h: 56px;
+  --badge-height: 56px;
   display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
-  color: inherit;
+  color: var(--accent);
   text-decoration: none;
 }
+
 .store-badge--compact {
-  --badge-h: 44px;
+  --badge-height: 44px;
 }
+
 .store-badge__art {
-  display: block;
-  height: var(--badge-h);
   width: auto;
-  max-width: none;
+  height: var(--badge-height);
 }
-/* Temporary plain-text badge, used only until official artwork is supplied (M6). */
+
 .store-badge__text {
   display: inline-flex;
   align-items: center;
-  min-height: var(--badge-h);
-  padding: 0 var(--space-5);
+  min-height: var(--badge-height);
+  padding-inline: var(--space-4);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-chip);
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--surface);
   font-size: var(--fs-300);
-  font-weight: 700;
-  white-space: nowrap;
-}
-a.store-badge:hover .store-badge__art,
-a.store-badge:hover .store-badge__text {
-  opacity: 0.88;
-}
-.store-badge.is-disabled .store-badge__face {
-  opacity: 0.6;
-}
-.store-badge__soon {
-  padding: 0 var(--space-2);
-  border-radius: var(--radius-chip);
-  background: var(--neutral-bg);
-  color: var(--neutral-text);
-  font-size: var(--fs-300);
-  font-weight: 700;
+  font-weight: 800;
 }
 
-/* Device frame (phone) */
+.store-badge:hover {
+  opacity: 0.85;
+}
+
 .device {
-  width: min(100%, 280px);
-  margin: 0 auto;
-  padding: 10px;
-  border-radius: 38px;
-  background: var(--device-frame);
-  box-shadow: var(--shadow-hero);
+  width: 100%;
+  margin: 0;
 }
+
 .device__screen {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 9 / 19.5;
-  border-radius: 28px;
+  width: min(100%, var(--device-width, 14.5rem));
+  margin-inline: auto;
+  padding: 6px;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
   background: var(--surface);
+  box-shadow: var(--shadow-device);
 }
+
 .device__screen img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
+  height: auto;
 }
-.device__empty {
-  display: grid;
-  place-content: center;
-  height: 100%;
-  padding: var(--space-4);
-  background: var(--raised);
-  color: var(--muted);
-  font-size: var(--fs-300);
-  text-align: center;
-}
+
 .device__caption {
-  margin-top: var(--space-4);
+  display: grid;
+  row-gap: var(--space-1);
+  max-width: 26ch;
+  margin: var(--space-4) auto 0;
   color: var(--muted);
   font-size: var(--fs-300);
   text-align: center;

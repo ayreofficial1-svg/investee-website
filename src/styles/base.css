@@ -38,8 +38,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: calc(var(--header-h) + var(--space-4));
 }
 
 body {
@@ -67,6 +66,7 @@ h4 {
 h1,
 h2 {
   font-weight: 800;
+  letter-spacing: -0.04em;
 }
 h3,
 h4 {
@@ -126,19 +126,7 @@ textarea {
   border: 0;
 }
 
-/* Visible highlight for unresolved [[NEEDS: …]] values (development only; see NeedsFlag.jsx). */
-.needs-flag {
-  background: var(--neutral-bg);
-  color: var(--neutral-text);
-  padding: 0 var(--space-1);
-  border-radius: 4px;
-  outline: 1px dashed var(--neutral-text);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {

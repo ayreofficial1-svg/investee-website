@@ -1,6 +1,5 @@
 {
   "heading": "A look inside the app",
-  "regionLabel": "App screens, scroll sideways to see more",
   "items": [
     {
       "id": "home",
@@ -12,7 +11,7 @@
     {
       "id": "reports",
       "title": "Reports",
-      "caption": "The Weekly Report lists picks from past weeks and their reported results.",
+      "caption": "The Weekly Report shows reported outcomes for past recommendations by week.",
       "stem": "reports",
       "alt": "Investee Reports tab showing the Weekly Report"
     },

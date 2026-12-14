@@ -1,18 +1,13 @@
-import site from '../../config/site.config.json';
 import about from '../../content/about.json';
+import { raIdentityResolved } from '../../lib/ra.js';
 import Section from '../layout/Section.jsx';
-import { hasNeeds } from '../ui/NeedsFlag.jsx';
 
 export default function About() {
-  // "SEBI-registered" is stated only once a registration number is supplied (M8).
-  const lead = hasNeeds(site.ra.registrationNumber) ? about.leadUnregistered : about.lead;
   return (
-    <Section id="about" title={about.heading}>
+    <Section id="about" title={about.heading} className="about" layout="section__split">
       <div className="about__body">
-        <p className="about__lead">{lead}</p>
-        {about.paragraphs.map((text) => (
-          <p key={text}>{text}</p>
-        ))}
+        <p className="about__lead">{raIdentityResolved ? about.lead : about.leadUnregistered}</p>
+        {about.paragraphs.map((text) => <p key={text}>{text}</p>)}
       </div>
     </Section>
   );

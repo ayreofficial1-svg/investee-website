@@ -1,34 +1,65 @@
-import site from '../../config/site.config.json';
 import hero from '../../content/hero.json';
+import features from '../../content/features.json';
 import { screenshot } from '../../lib/images.js';
-import DeviceFrame from '../ui/DeviceFrame.jsx';
-import StoreBadges from '../ui/StoreBadges.jsx';
-import { hasNeeds } from '../ui/NeedsFlag.jsx';
+import { storeLinks } from '../../lib/stores.js';
+import { raIdentityResolved } from '../../lib/ra.js';
 import Container from '../layout/Container.jsx';
+import Button from '../ui/Button.jsx';
+import DeviceFrame from '../ui/DeviceFrame.jsx';
+import Icon from '../ui/Icon.jsx';
+import Logo from '../ui/Logo.jsx';
 
 export default function Hero() {
-  // The "SEBI-registered" claim is shown only once a registration number is supplied (M8).
-  const eyebrow = hasNeeds(site.ra.registrationNumber) ? hero.eyebrow : hero.eyebrowRegistered;
   const shot = hero.screenshot ? screenshot(hero.screenshot.stem) : null;
-  const image = shot ? { ...shot, alt: hero.screenshot.alt } : null;
+  const primary = storeLinks.length ? hero.downloadAction : hero.primaryAction;
+  const highlights = features.items.filter((item) => item.preview);
 
   return (
-    <section id="top" className="hero" aria-labelledby="hero-title">
+    <section id="top" className="hero" aria-labelledby="hero-title" tabIndex={-1}>
       <Container className="hero__grid">
         <div className="hero__copy">
-          <p className="hero__eyebrow">{eyebrow}</p>
-          <h1 id="hero-title" className="hero__title">
-            {hero.headline}
-          </h1>
+          <p className="hero__eyebrow">{raIdentityResolved ? hero.eyebrowRegistered : hero.eyebrow}</p>
+          <h1 id="hero-title">{hero.headline}</h1>
           <p className="hero__sub">{hero.subhead}</p>
           <div className="hero__actions">
-            <StoreBadges size="large" />
+            <Button href={primary.href}>
+              {primary.label}
+              <Icon name="arrow" size={18} />
+            </Button>
+            <a className="text-link" href={hero.secondaryAction.href}>{hero.secondaryAction.label}</a>
           </div>
           <p className="hero__micro">{hero.microcopy}</p>
         </div>
-        <div className="hero__visual">
-          <DeviceFrame image={image} priority />
-        </div>
+        {shot ? (
+          <div className="hero__visual hero__visual--device">
+            <DeviceFrame
+              image={{ ...shot, alt: hero.screenshot.alt }}
+              sizes="(min-width: 860px) 284px, (min-width: 480px) 252px, 212px"
+              priority
+            />
+          </div>
+        ) : (
+          <div className="hero__visual hero__overview">
+            <div className="hero__overview-heading">
+              <span className="hero__mark"><Logo width={35} /></span>
+              <h2>{hero.overviewHeading}</h2>
+            </div>
+            <ul className="hero__highlights" role="list">
+              {highlights.map((item) => (
+                <li key={item.id}>
+                  <a href={`#${item.id}`}>
+                    <span className="icon-tile"><Icon name={item.icon} size={22} /></span>
+                    <span className="hero__highlight-copy">
+                      <strong>{item.title}</strong>
+                      <span>{item.preview}</span>
+                    </span>
+                    <Icon className="hero__highlight-arrow" name="arrow" size={17} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </Container>
     </section>
   );

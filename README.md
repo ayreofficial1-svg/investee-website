@@ -1,6 +1,6 @@
 # Investee website
 
-Static promotional site for the Investee app. Vite + React (JSX), hand-written CSS, self-hosted fonts. Hosted on Cloudflare Pages (free plan, static assets only). Python is used only as local build-time tooling. Full plan: `website_implementation_plan.md`.
+Static promotional site for the Investee app, built with Vite, React and self-hosted Manrope fonts. The site uses the Flutter app’s light palette on every page. Cloudflare Pages serves the static output. Python is used for local asset and SEO tooling. `website_implementation_plan.md` records the original implementation phases.
 
 ## Run locally
 
@@ -30,26 +30,25 @@ Raw inputs live in `assets-source/` (not deployed). Generated outputs are commit
 
 ## Configuration
 
-`src/config/site.config.json` is the single source of truth: `name`, `tagline`, `siteUrl`, `launchStatus` (`"coming-soon"` | `"live"`), `stores.googlePlay.url`, `stores.appStore.url` / `appId`, `contact.*`, `publisher.legalName`, `ra.*`, `seo.{homeTitle, homeDescription, ogImageAlt}`.
-Unknown values are written as `[[NEEDS: description]]`. Never fill them with guesses. Store URLs stay `null` until real listings exist.
+`src/config/site.config.json` holds the domain, launch status, store listings, support and legal contacts, publisher, Research Analyst details and home metadata. Keep unknown values marked with `[[NEEDS: description]]` and store URLs set to `null` until the listings exist. The download section, store badges and JavaScript-free store links appear from configured store listings when `launchStatus` is `"live"`. The Research Analyst identity appears after the name, registration number and validity have been supplied.
 
 ## Content schemas (`src/content/*.json`)
 
-All copy is data. Components never hard-code text.
+Homepage copy and section labels live in the content files.
 
 | File | Shape |
 |---|---|
-| `hero.json` | `{ eyebrow, headline, subhead, microcopy, screenshot }` (`screenshot`: `null` or `{ src, alt }`) |
-| `about.json` | `{ heading, lead, leadUnregistered, paragraphs: string[] }` (`lead` used only once `ra.registrationNumber` is supplied) |
-| `features.json` | `{ heading, helper, items: [{ icon, title, description }] }` |
+| `hero.json` | Headline, copy, action labels, overview title and optional screenshot `{ stem, alt }` |
+| `about.json` | Heading, registered and general introductions and supporting paragraphs |
+| `features.json` | Feature items with stable `id`, `icon`, `title`, `description` and optional hero `preview` |
 | `how-it-works.json` | `{ heading, steps: [{ title, description }] }` |
-| `screens.json` | `{ heading, regionLabel, items: [{ id, title, caption, stem, alt }] }` |
-| `why.json` | `{ heading, items: [{ title, description }] }` |
-| `trust.json` | `{ heading, intro, doesNotDoHeading, doesNotDo: string[], raHeading, raLabels, sebiDisclaimer, grievance, risk, methodology }` (`methodology`: `null` or string, only if the owner approves it) |
+| `screens.json` | `{ heading, items: [{ id, title, caption, stem, alt }] }` |
+| `why.json` | `{ heading, items: [{ icon, title, description }] }` |
+| `trust.json` | Research limits, risk notice, optional analyst details and legal links |
 | `access.json` | `{ heading, body }` |
-| `faq.json` | `{ heading, items: [{ question, answer, links?, requiresRegistration?, answerUnregistered? }] }` |
-| `cta.json` | `{ heading, body, contactLabel }` |
-| `legal/*.json` | See "Phase 5 notes" below: `{ slug, description, title, intro, showLastUpdated, sections: [{ heading?, paragraphs, bullets, closing }] }`; `{{path}}` tokens resolve from `site.config.json` |
+| `faq.json` | Questions, answers and optional links. Set `requiresLegalLink` for answers that depend on a published document |
+| `cta.json` | Download section heading |
+| `legal/*.json` | Document text and `{{path}}` values resolved from site configuration |
 | `images.manifest.json` | Generated: `{ "file.webp": { width, height } }` |
 
 ## Cloudflare Pages
@@ -60,40 +59,31 @@ All copy is data. Components never hard-code text.
 - Do not use Pages Functions.
 - `public/_headers` sets cache and security headers and `X-Robots-Tag: noindex` on `*.pages.dev` hosts.
 
-### Phase 1 pipeline check
+## App screenshots and badges
 
-1. Create a Git repository from this folder and push it to GitHub.
-2. Cloudflare dashboard -> Workers & Pages -> Create -> Pages -> Connect to Git. Use the settings above.
-3. Deploy. Open the `*.pages.dev` URL: the Investee mark and "Site under construction" should show, in light and dark.
-4. Report the `*.pages.dev` URL and any limitation you hit.
+Save real, full-height portrait captures from the app’s light mode in `assets-source/screenshots/`. Use screens approved for publication and keep personal account details out of view.
 
-## Phase 2 notes
+| File | Capture |
+|---|---|
+| `home.png` | Home tab showing a published recommendation with entry, exit and stop-loss levels for the hero. Include a desk note if it fits on the screen. |
+| `reports.png` | Reports tab showing a populated Weekly Report with reported outcomes. |
+| `learn.png` | Learn tab showing courses and lessons. |
+| `profile.png` | Optional Profile tab showing Settings and Help. |
 
-- **Store badges:** drop the official SVGs into `src/assets/badges/` as `google-play.svg` and `app-store.svg` (keep copies in `assets-source/badges/`). Until then a temporary plain-text badge shows. Store URLs and `launchStatus` live only in `site.config.json`.
-- **Hero screenshot:** save a real capture as `assets-source/screenshots/home.png` (or .jpg/.webp), run `npm run assets`. The hero picks up `home-*.webp` automatically; without it a flagged empty phone frame shows (development only).
-- `src/content/layout.json` (nav, header and store UI strings) and `src/content/footer.json` hold the layout copy.
+`npm run assets` converts the originals to responsive WebP files and records their dimensions. The hero uses `home` when available and otherwise shows product links. The gallery appears when another capture is available and includes the supplied images. The site keeps the original image proportions.
 
-## Phase 3 notes
+Official badges live in `src/assets/badges/` as `google-play.svg` or `.png` and `app-store.svg` or `.png`. `npm run badges` can fetch the artwork when network access is available.
 
-- `npm run badges` downloads the official Google Play and App Store badges into `src/assets/badges/` (and `assets-source/badges/`). It needs internet access; if it fails, save the badges manually as `google-play.svg|png` and `app-store.svg|png`.
-- Gallery screenshots: save real captures as `assets-source/screenshots/{home,reports,learn,profile}.png`, then run `npm run assets`. Until then flagged empty phone frames show (development only).
-
-## Phase 4 notes
-
-- RA details (`ra.*` in `site.config.json`) appear in the Trust section and footer only once name, SEBI registration number and validity are all supplied; in development they always show, flagged.
-- Contact email shows only once `contact.supportEmail` is supplied.
-
-## Phase 5 notes: legal pages
+## Legal pages
 
 - Pages: `/terms/`, `/privacy/`, `/risk-disclosure/`, `/disclosures/` (Research Analyst information), `/mitc/`, `/investor-charter/`, `/grievance/`, plus `404.html`. Each has its own HTML shell (`<dir>/index.html`) and is listed in `vite.config.js`.
 - Text lives in `src/content/legal/<slug>.json`, copied verbatim from `lib/legal/legal_content.dart` in the app. Document shape: `{ slug, description, title, intro, showLastUpdated, sections: [{ heading?, paragraphs[], bullets[], closing[] }] }`. `grievance.json` has `{ title, intro, steps: [{ heading, paragraphs[], contacts: [{ label, value, kind: "email" | "phone" | "link" | "text", href? }] }], extra: [{ heading, paragraphs[] }] }`.
 - Values the app took from `legal_config.dart` are `{{path}}` tokens (for example `{{ra.name}}`, `{{legal.feeStatement}}`) filled from `src/config/site.config.json` (`ra.*`, `contact.*`, `legal.*`). Fill them there; do not edit the legal text.
-- Still-unresolved values show as highlighted `[[NEEDS: …]]` text on the legal pages (never hidden).
-- `src/content/legal/_index.json` lists each page and the config paths it uses (`tokens`). If you add a `{{path}}` to a legal JSON file, add it to that page's `tokens`.
-- Publishing rule: a page with an unresolved value ships with `<meta name="robots" content="noindex">`, is left out of `sitemap.xml` and is not linked from the footer or the "other legal pages" list in production. This is automatic: once every value a page uses is supplied, run `npm run seo` and the page becomes indexable and linked. Nothing is edited by hand.
+- `src/content/legal/_index.json` lists the required configuration paths for each document (`tokens`). Add a path there when a document depends on its value. The Investor Charter’s version date is optional metadata.
+- Routes with unresolved required values show an unavailable message at their existing URL. They stay out of site navigation and the sitemap and use `noindex`. Complete the required values and regenerate SEO metadata to publish them when a production domain is configured.
 - Not mirrored: the monthly complaint-data table (time-sensitive; supply current data to add it) and the account-deletion page (M15, not confirmed).
 
-## Phase 6 notes: SEO, headers, release, launch
+## SEO, headers and release
 
 ### How to edit things
 
@@ -105,7 +95,7 @@ All copy is data. Components never hard-code text.
 
 - Until `siteUrl` is a real https domain (not `*.pages.dev`): every page is `noindex`, has no canonical or `og:image`, `robots.txt` blocks everything, and there is no `sitemap.xml`.
 - Once `siteUrl` is real: the home page is indexable (canonical, `og:*`, `twitter:*`, JSON-LD `SoftwareApplication` with no rating, offer, review or price data). A legal page is indexable only when every config value it uses is supplied; the others stay `noindex` and out of the sitemap. `404.html` is always `noindex`.
-- JSON-LD adds `publisher` only when `publisher.legalName` is supplied. The iOS smart app banner is added only when `stores.appStore.appId` is a number.
+- JSON-LD adds `publisher` once `publisher.legalName` is supplied. The iOS smart app banner requires a live App Store listing and a numeric `stores.appStore.appId`.
 - `npm run og` generates `public/og-image.png` from the Investee mark and light palette. Commit the generated file.
 - The HTML shells and web manifest use the app’s light background for browser chrome. The home page’s JavaScript-free fallback lists store links once their URLs are configured and `launchStatus` is `"live"`.
 
@@ -115,8 +105,8 @@ All copy is data. Components never hard-code text.
 
 ### Release checklist
 
-1. Fill every `[[NEEDS: …]]` in `site.config.json` (domain M7, RA details M8, contacts M9, legal values M11, publisher M16, store URLs M1/M2). Set `launchStatus` to `"live"` only when both store URLs are real.
-2. Add official badges (`npm run badges` or save manually, M6) and real screenshots (M5), then `npm run assets`.
+1. Supply confirmed values in `site.config.json`. Set `launchStatus` to `"live"` when both store listings are available.
+2. Add the real screenshots and run `npm run assets`. Add official badge artwork when linking to the stores.
 3. Set `siteUrl` to the production origin (for example `https://example.com`, no path), then `npm run og` (if the mark changed) and `npm run seo`.
 4. `npm run check`. It must pass. Build with `npm run build`, run `npm run check` again (it then also checks `dist/`: file limits, JS/CSS budgets, third-party requests).
 5. Commit and push to `main`. Cloudflare Pages builds with `npm run build` and publishes `dist/`.
