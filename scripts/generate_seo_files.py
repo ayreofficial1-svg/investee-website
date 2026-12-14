@@ -31,6 +31,7 @@ LEGAL_DIR = ROOT / "src" / "content" / "legal"
 PUBLIC = ROOT / "public"
 
 OG_FILE = "og-image.png"
+LEGAL_OG_DIR = "og"
 OG_WIDTH = 1200
 OG_HEIGHT = 630
 
@@ -115,6 +116,8 @@ class Page:
     complete: bool  # every config value the page uses is supplied
     indexable: bool  # complete and siteUrl is a production domain
     home: bool = False
+    image_file: str = OG_FILE
+    share_summary: str | None = None
 
     @property
     def reason(self) -> str:
@@ -150,6 +153,8 @@ def load_pages(site: dict, base: str | None) -> list[Page]:
                 description=doc["description"],
                 complete=complete,
                 indexable=complete and base is not None,
+                image_file=f"{LEGAL_OG_DIR}/{slug}.png",
+                share_summary=entry.get("summary"),
             )
         )
     return pages
@@ -197,8 +202,8 @@ def render_head(page: Page, site: dict, base: str | None) -> str:
         '<meta property="og:locale" content="en_IN" />',
     ]
     if base:
-        image = f"{base}/{OG_FILE}"
-        alt = seo.get("ogImageAlt", name)
+        image = f"{base}/{page.image_file}"
+        alt = seo.get("ogImageAlt", name) if page.home else page.title
         lines += [
             f'<meta property="og:url" content="{esc(base + page.path)}" />',
             f'<meta property="og:image" content="{esc(image)}" />',
@@ -304,9 +309,11 @@ def main() -> int:
         print("ERROR: every page needs a unique title and description")
         return 1
 
-    if base and not (PUBLIC / OG_FILE).exists():
-        print(f"ERROR: public/{OG_FILE} is missing. Run: npm run og")
-        return 1
+    if base:
+        missing_images = [page.image_file for page in pages if not (PUBLIC / page.image_file).is_file()]
+        if missing_images:
+            print(f"ERROR: missing share images in public/: {', '.join(missing_images)}. Run: npm run og")
+            return 1
 
     try:
         for page in pages:

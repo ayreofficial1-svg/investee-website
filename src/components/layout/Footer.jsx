@@ -4,6 +4,7 @@ import footer from '../../content/footer.json';
 import { isConfigured } from '../../lib/configured.js';
 import { raIdentityResolved } from '../../lib/ra.js';
 import { footerLegalLinks } from '../../lib/legal.js';
+import Icon from '../ui/Icon.jsx';
 import Logo from '../ui/Logo.jsx';
 import StoreBadges from '../ui/StoreBadges.jsx';
 import Container from './Container.jsx';
@@ -42,7 +43,7 @@ export default function Footer({ home = true }) {
               ))}
             </ul>
           </nav>
-          {footerLegalLinks.length || hasSupport ? (
+          {footerLegalLinks.length ? (
             <nav aria-label={footer.legalHeading}>
               <h2 className="site-footer__heading">{footer.legalHeading}</h2>
               <ul className="site-footer__links">
@@ -51,12 +52,20 @@ export default function Footer({ home = true }) {
                     <a href={entry.href}>{entry.title}</a>
                   </li>
                 ))}
-                {hasSupport ? (
-                  <li><a href={`mailto:${contact.supportEmail}`}>{footer.contactLabel}</a></li>
-                ) : null}
               </ul>
             </nav>
           ) : null}
+          <div className="site-footer__contact">
+            {hasSupport ? (
+              <>
+                <h2 className="site-footer__heading">{footer.contactHeading}</h2>
+                <a className="site-footer__email" href={`mailto:${contact.supportEmail}`}>{contact.supportEmail}</a>
+              </>
+            ) : null}
+            <a className="site-footer__back" href={home ? '#top' : '#main'}>
+              {footer.backToTop}<Icon name="arrow" size={16} />
+            </a>
+          </div>
         </div>
         <div className="site-footer__legal">
           <div>

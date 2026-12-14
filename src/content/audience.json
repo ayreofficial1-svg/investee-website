@@ -1,0 +1,19 @@
+{
+  "heading": "Who is Investee for?",
+  "people": [
+    { "icon": "book", "title": "New investors", "description": "Learn what entry, exit and stop-loss mean before you act on a stock idea." },
+    { "icon": "note", "title": "Investors with a busy day", "description": "Review stock ideas and past outcomes in one place when you have time." },
+    { "icon": "chart", "title": "People learning about stocks", "description": "Explore stock market basics and get familiar with common terms in Learn." }
+  ],
+  "comparison": {
+    "heading": "A tip versus research you can review",
+    "tip": {
+      "title": "A tip in a message",
+      "description": "You may get a stock name with little context or no clear way to look back."
+    },
+    "research": {
+      "title": "Research in Investee",
+      "description": "Check the levels, read the reasoning when available and look up past ideas in the Weekly Report."
+    }
+  }
+}

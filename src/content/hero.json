@@ -1,16 +1,12 @@
 {
   "eyebrow": "Research for the Indian stock market",
   "eyebrowRegistered": "Research from a SEBI-registered analyst",
-  "headline": "See the research behind a stock idea",
-  "subhead": "See the entry, exit and stop-loss levels for a stock idea. Open the Weekly Report to see how past ideas turned out.",
-  "microcopy": "General research only. Investing involves risk.",
+  "headline": "Stock ideas you can follow.",
+  "subhead": "Know the entry, exit and stop-loss levels. Read the reasoning, review past ideas and build your knowledge with short lessons.",
+  "microcopy": "Investing involves risk. Investee shares general research.",
   "primaryAction": {
-    "label": "See the app",
+    "label": "Explore the app",
     "href": "#screens"
-  },
-  "secondaryAction": {
-    "label": "Browse features",
-    "href": "#features"
   },
   "downloadAction": {
     "label": "Get Investee",
@@ -21,5 +17,14 @@
     "stem": "home",
     "alt": "Investee Home tab showing recommendations with Entry, Exit and Stop labels",
     "caption": "Stock names and figures are hidden in this preview."
-  }
+  },
+  "previewLabel": "Entry, exit and stop-loss",
+  "previewLink": "How to read the levels",
+  "trustLabel": "What to expect from Investee",
+  "registeredTrustLabel": "SEBI-registered analyst",
+  "trust": [
+    { "icon": "shield", "label": "No broker passwords asked" },
+    { "icon": "sliders", "label": "No access to your trades" },
+    { "icon": "book", "label": "Research and lessons" }
+  ]
 }

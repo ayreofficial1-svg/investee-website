@@ -1,3 +1,6 @@
 {
-  "heading": "Get Investee on your phone"
+  "heading": "Get Investee on your phone",
+  "liveBody": "Choose your app store and explore Investee.",
+  "qrLabel": "Scan with your phone",
+  "stores": { "googlePlay": "Google Play", "appStore": "App Store" }
 }

@@ -5,6 +5,7 @@
   "footerNavLabel": "Explore Investee",
   "menuLabel": "Open menu",
   "closeMenuLabel": "Close menu",
+  "mobileActionLabel": "Get Investee",
   "download": {
     "label": "Get Investee",
     "href": "#download"

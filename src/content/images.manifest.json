@@ -40,27 +40,51 @@
     "width": 640
   },
   "screenshots/home-1080.webp": {
-    "height": 2400,
+    "height": 2260,
     "width": 1080
   },
   "screenshots/home-360.webp": {
-    "height": 800,
+    "height": 753,
     "width": 360
   },
   "screenshots/home-720.webp": {
-    "height": 1600,
+    "height": 1507,
+    "width": 720
+  },
+  "screenshots/learn-1080.webp": {
+    "height": 2260,
+    "width": 1080
+  },
+  "screenshots/learn-360.webp": {
+    "height": 753,
+    "width": 360
+  },
+  "screenshots/learn-720.webp": {
+    "height": 1507,
     "width": 720
   },
   "screenshots/reports-1080.webp": {
-    "height": 2400,
+    "height": 2260,
     "width": 1080
   },
   "screenshots/reports-360.webp": {
-    "height": 800,
+    "height": 753,
     "width": 360
   },
   "screenshots/reports-720.webp": {
-    "height": 1600,
+    "height": 1507,
+    "width": 720
+  },
+  "screenshots/settings-1080.webp": {
+    "height": 2260,
+    "width": 1080
+  },
+  "screenshots/settings-360.webp": {
+    "height": 753,
+    "width": 360
+  },
+  "screenshots/settings-720.webp": {
+    "height": 1507,
     "width": 720
   }
 }

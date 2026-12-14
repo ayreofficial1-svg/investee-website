@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import site from '../../config/site.config.json';
 import layout from '../../content/layout.json';
-import { hasLiveStoreListings } from '../../lib/stores.js';
 import Button from '../ui/Button.jsx';
 import Icon from '../ui/Icon.jsx';
 import Logo from '../ui/Logo.jsx';
@@ -10,14 +9,17 @@ import Container from './Container.jsx';
 export default function Header({ home = true }) {
   const base = home ? '' : '/';
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [current, setCurrent] = useState('');
   const headerRef = useRef(null);
   const toggleRef = useRef(null);
-  const action = hasLiveStoreListings ? layout.download : layout.research;
+  const progressRef = useRef(null);
+  const action = layout.download;
 
   useEffect(() => {
     if (!open) return undefined;
 
-    const desktop = window.matchMedia('(min-width: 920px)');
+    const desktop = window.matchMedia('(min-width: 1040px)');
     const close = () => setOpen(false);
     const onKey = (event) => {
       if (event.key === 'Escape') {
@@ -39,11 +41,41 @@ export default function Header({ home = true }) {
     };
   }, [open]);
 
+  useEffect(() => {
+    const sections = home ? layout.nav.flatMap(({ href }) => {
+      const section = document.getElementById(href.slice(1));
+      return section ? [section] : [];
+    }) : [];
+    let frame;
+    const update = () => {
+      frame = undefined;
+      setScrolled(window.scrollY > 8);
+      if (!home) return;
+
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressRef.current) progressRef.current.value = distance > 0 ? window.scrollY / distance : 0;
+      const threshold = (headerRef.current?.offsetHeight ?? 0) + 36;
+      const active = sections.reduce((last, section) => (
+        section.getBoundingClientRect().top <= threshold ? section : last
+      ), null);
+      setCurrent(active ? `#${active.id}` : '');
+    };
+    const schedule = () => { frame ??= window.requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (frame !== undefined) window.cancelAnimationFrame(frame);
+    };
+  }, [home]);
+
   const close = () => setOpen(false);
 
   return (
     <header
-      className="site-header"
+      className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}
       ref={headerRef}
       onBlur={(event) => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
@@ -69,13 +101,13 @@ export default function Header({ home = true }) {
           <ul className="nav__list">
             {layout.nav.map((item) => (
               <li key={item.href}>
-                <a className="nav__link" href={`${base}${item.href}`} onClick={close}>
+                <a className="nav__link" href={`${base}${item.href}`} aria-current={home && current === item.href ? 'location' : undefined} onClick={close}>
                   {item.label}
                 </a>
               </li>
             ))}
             <li className="nav__action">
-              <Button href={`${base}${action.href}`} variant="secondary" size="sm" onClick={close}>
+              <Button href={`${base}${action.href}`} size="sm" onClick={close}>
                 {action.label}
                 <Icon name="arrow" size={16} />
               </Button>
@@ -83,6 +115,7 @@ export default function Header({ home = true }) {
           </ul>
         </nav>
       </Container>
+      {home ? <progress className="site-header__progress" ref={progressRef} max="1" value="0" aria-hidden="true" /> : null}
     </header>
   );
 }

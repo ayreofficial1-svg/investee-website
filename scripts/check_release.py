@@ -332,8 +332,8 @@ def check_shells(rep: Report, site: dict, base: str | None, pages: list[seo.Page
 
         if base:
             og_image = meta(text, "property", "og:image")
-            if og_image != f"{base}/{seo.OG_FILE}":
-                rep.error(f"{name}: og:image must be {base}/{seo.OG_FILE}")
+            if og_image != f"{base}/{page.image_file}":
+                rep.error(f"{name}: og:image must be {base}/{page.image_file}")
             if meta(text, "property", "og:url") != f"{base}{page.path}":
                 rep.error(f"{name}: og:url must be {base}{page.path}")
             if meta(text, "name", "twitter:image") != og_image:
@@ -543,7 +543,7 @@ def gz_size(path: Path) -> int:
     return len(gzip.compress(path.read_bytes(), compresslevel=9))
 
 
-def check_limits(rep: Report) -> list[str]:
+def check_limits(rep: Report, pages: list[seo.Page]) -> list[str]:
     notes: list[str] = []
     root = DIST if DIST.exists() else PUBLIC
     files = [p for p in root.rglob("*") if p.is_file()]
@@ -562,11 +562,16 @@ def check_limits(rep: Report) -> list[str]:
             if f.stat().st_size > BUDGET_HERO_BYTES:
                 rep.warn(f"{rel(f)}: {f.stat().st_size // 1024} KB exceeds the 150 KB hero image budget")
 
+    share_images = [page.image_file for page in pages]
+    for image in share_images:
+        if not (PUBLIC / image).is_file():
+            rep.error(f"public/{image} is missing. Run: npm run og")
+
     if not DIST.exists():
         notes.append("dist/ not found: run `npm run build`, then check again, to include the build output")
         return notes
 
-    for name in ("_headers", seo.OG_FILE, "robots.txt", "404.html"):
+    for name in ("_headers", "robots.txt", "404.html", *share_images):
         if not (DIST / name).exists():
             rep.error(f"dist/{name} is missing from the build output")
 
@@ -620,7 +625,7 @@ def main() -> int:
     check_seo_files(rep, base, pages)
     check_headers(rep)
     check_project(rep)
-    notes = check_limits(rep)
+    notes = check_limits(rep, pages)
 
     mode = "pre-launch" if args.prelaunch else "release"
     print(f"Investee release check ({mode} mode)")

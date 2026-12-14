@@ -15,7 +15,9 @@ export default function Founder() {
         </span>
         <div>
           <h3>{founder.name}</h3>
-          <p>{founder.role}</p>
+          <p className="founder__role">{founder.role}</p>
+          {founder.bio ? <p className="founder__bio">{founder.bio}</p> : null}
+          {founder.quote ? <blockquote className="founder__quote">{founder.quote}</blockquote> : null}
         </div>
       </div>
     </Section>

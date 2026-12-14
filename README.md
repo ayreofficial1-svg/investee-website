@@ -20,7 +20,8 @@ pip install -r scripts/requirements.txt
 
 npm run assets     # fonts -> public/fonts/*.woff2; images -> src/assets/img/*.webp + src/content/images.manifest.json
 npm run badges     # official store badges -> src/assets/badges/ (needs internet)
-npm run og         # public/og-image.png (1200x630 light-theme link preview)
+npm run og         # homepage and legal-page share images in public/
+npm run qr         # local QR codes for configured, live store listings
 npm run seo        # SEO <head> blocks in every HTML shell, noscript store links, public/robots.txt, public/sitemap.xml
 npm run check      # release guard: fails on anything unfinished or forbidden (run before every production deploy)
 npm run check:prelaunch   # same guard for *.pages.dev previews: owner items are warnings, site must be noindex
@@ -30,7 +31,7 @@ Raw inputs live in `assets-source/` (not deployed). Generated outputs are commit
 
 ## Configuration
 
-`src/config/site.config.json` holds the domain, launch status, store listings, support and legal contacts, publisher, Research Analyst details and home metadata. Leave each store’s listing `url` set to `null` until the listing exists. The public store links open the configured `storefrontUrl` while a listing is pending. Each link switches to the app’s listing once its `url` is supplied and `launchStatus` is `"live"`. The Research Analyst identity appears after the name, registration number and validity have been supplied.
+`src/config/site.config.json` holds the domain, launch status, store listings, support and legal contacts, publisher, Research Analyst details and home metadata. The website and app are intended to launch together. Set both confirmed listing `url` values and `launchStatus` to `"live"` before the public launch. The current storefront URLs provide working links during setup. The Research Analyst identity appears after the name, registration number and validity have been supplied.
 
 ## Content schemas (`src/content/*.json`)
 
@@ -42,9 +43,10 @@ Homepage copy and section labels live in the content files.
 | `about.json` | Heading, registered and general introductions and supporting paragraphs |
 | `features.json` | Feature items with stable `id`, `icon`, `title`, `description` and optional hero `preview` |
 | `how-it-works.json` | `{ heading, steps: [{ title, description }] }` |
-| `screens.json` | The product walkthrough with explanations and matching screenshot options for Home and Reports |
+| `screens.json` | Product walkthrough, price-level example, and screenshot options for the app tabs |
 | `why.json` | `{ heading, items: [{ icon, title, description }] }` |
-| `founder.json` | Founder name and role. Set `portrait` to the site path of the headshot after adding the file to `public/`. |
+| `founder.json` | Founder name, role, bio, and optional approved quote. Set `portrait` to the site path of the headshot after adding the file to `public/`. |
+| `audience.json` | Audience descriptions and comparison of a tip with research people can review |
 | `trust.json` | Research limits, risk notice, optional analyst details and legal links |
 | `access.json` | `{ heading, body }` |
 | `faq.json` | Questions, answers and optional links. Set `requiresLegalLink` for answers that depend on a published document |
@@ -62,17 +64,19 @@ Homepage copy and section labels live in the content files.
 
 ## App screenshots and badges
 
-Save real, full-height portrait captures from the app’s light mode in `assets-source/screenshots/`. Use screens approved for publication and keep personal account details out of view.
+Save approved portrait captures from the app’s light mode in `assets-source/screenshots/`. Keep personal account details out of view and trim any phone system chrome that distracts from the app.
 
 | File | Capture |
 |---|---|
 | `home.png` | Home tab scrolled to Recommendations. This is the current hero image. |
 | `reports.png` | Weekly Report showing how entry, exit and outcomes are presented. |
 | `recommendation-detail.png` | Optional close-up of a recommendation, for the explanation of entry, exit and stop-loss. |
+| `settings.png` | Settings screen showing alert and display controls. |
+| `learn.png` | Learning Hub screen. The website labels the example topics separately from the app’s lesson library. |
 
 The current Home and Weekly Report images are Android screenshots with identifying details and figures covered for the public preview. Only put the public versions in `assets-source/screenshots/`. `npm run assets` converts these to responsive WebP files while keeping the original proportions. `src/content/hero.json` selects the hero screenshot, and `src/content/screens.json` pairs the other captures with the matching feature explanations.
 
-Official badges live in `src/assets/badges/` as `google-play.svg` or `.png` and `app-store.svg` or `.png`. `npm run badges` can fetch the artwork when network access is available.
+Official badges live in `src/assets/badges/` as `google-play.svg` or `.png` and `app-store.svg` or `.png`. `npm run badges` can fetch the artwork when network access is available. After confirming the live listing URLs, run `npm run qr` and commit the generated images and `src/content/store-qr.json`. A QR code appears only when it matches the active listing URL.
 
 ## Legal pages
 
@@ -96,7 +100,7 @@ Official badges live in `src/assets/badges/` as `google-play.svg` or `.png` and 
 - Until `siteUrl` is a real https domain (not `*.pages.dev`): every page is `noindex`, has no canonical or `og:image`, `robots.txt` blocks everything, and there is no `sitemap.xml`.
 - Once `siteUrl` is real: the home page is indexable (canonical, `og:*`, `twitter:*`, JSON-LD `SoftwareApplication` with no rating, offer, review or price data). A legal page is indexable only when every config value it uses is supplied; the others stay `noindex` and out of the sitemap. `404.html` is always `noindex`.
 - JSON-LD adds `publisher` once `publisher.legalName` is supplied. The iOS smart app banner requires a live App Store listing and a numeric `stores.appStore.appId`.
-- `npm run og` generates `public/og-image.png` from the Investee mark and light palette. Commit the generated file.
+- `npm run og` generates `public/og-image.png` and a separate share card for each legal document in `public/og/`. With the production origin set, the pages use those images for large link previews. Commit the generated files.
 - The HTML shells and web manifest use the app’s light background for browser chrome. The home page’s JavaScript-free fallback uses the same storefront and live listing destinations.
 
 ### Security headers
@@ -107,7 +111,7 @@ Official badges live in `src/assets/badges/` as `google-play.svg` or `.png` and 
 
 1. Supply confirmed values in `site.config.json`. Set `launchStatus` to `"live"` when both store listings are available.
 2. Add the real screenshots and run `npm run assets`. Add official badge artwork when linking to the stores.
-3. Set `siteUrl` to the production origin (for example `https://example.com`, no path), then `npm run og` (if the mark changed) and `npm run seo`.
+3. Set `siteUrl` to the production origin (for example `https://example.com`, no path), then run `npm run qr`, `npm run og`, and `npm run seo`.
 4. `npm run check`. It must pass. Build with `npm run build`, run `npm run check` again (it then also checks `dist/`: file limits, JS/CSS budgets, third-party requests).
 5. Commit and push to `main`. Cloudflare Pages builds with `npm run build` and publishes `dist/`.
 6. In the Pages dashboard: Custom domains -> add the domain (subdomain via CNAME; apex needs the zone on Cloudflare DNS). Keep `NODE_VERSION` = `22`.

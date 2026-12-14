@@ -1,44 +1,47 @@
 {
-  "heading": "What’s in the app",
+  "heading": "What you’ll find inside",
+  "intro": "A stock tip is easy to share. The reasoning and history are harder to find. Investee gives you a place to look for both.",
   "items": [
     {
       "id": "recommendations",
       "icon": "chart",
       "title": "Stock ideas",
       "preview": "Entry, exit and stop-loss levels",
-      "description": "See entry, exit and stop-loss levels. Read why the analyst chose a stock when they include a note."
+      "description": "Read the entry, exit and stop-loss levels. When the analyst includes a note, you can also read the reasoning.",
+      "capture": "home",
+      "href": "#recommendation-preview",
+      "linkLabel": "Read a recommendation"
     },
     {
       "id": "weekly-report",
       "icon": "report",
       "title": "Weekly Report",
-      "preview": "See how past ideas turned out",
-      "description": "See the reported results week by week. When available, the report shows prices and whether an idea reached its target or stop-loss."
+      "preview": "Review past ideas by week",
+      "description": "Compare the entry and exit shown for past ideas, and see if the target or stop-loss was reached.",
+      "capture": "reports",
+      "href": "#weekly-report-preview",
+      "linkLabel": "Open the report preview"
     },
     {
       "id": "learn",
       "icon": "book",
       "title": "Learn",
       "preview": "Short lessons about stocks",
-      "description": "Build your stock market knowledge with short courses and lessons. Pick a topic to get started."
-    },
-    {
-      "id": "desk-notes",
-      "icon": "note",
-      "title": "Desk notes",
-      "description": "Read the analyst’s handwritten market notes on the Home tab."
+      "description": "Learn is where short lessons on stocks and common market terms appear.",
+      "href": "#learn-preview",
+      "linkLabel": "See the Learn tab"
     },
     {
       "id": "alerts",
       "icon": "bell",
       "title": "Alerts",
-      "description": "Choose which alerts you get on your phone and in the app. Use Settings to manage alerts for stock ideas, updates and exits."
+      "description": "Choose whether to get push and in-app alerts for new ideas and updates. Find the controls in Settings."
     },
     {
       "id": "display-settings",
       "icon": "sliders",
       "title": "Display settings",
-      "description": "Change how the app looks and choose a text size that’s easy to read."
+      "description": "Adjust the app’s appearance and text size."
     }
   ]
 }

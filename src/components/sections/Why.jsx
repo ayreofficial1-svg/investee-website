@@ -4,11 +4,11 @@ import Icon from '../ui/Icon.jsx';
 
 export default function Why() {
   return (
-    <Section id="why" title={why.heading} className="why" layout="section__split">
+    <Section id="why" title={why.heading} className="why" variant="raised">
       <ul className="why-list" role="list">
         {why.items.map((item) => (
           <li key={item.title}>
-            <span className="icon-tile"><Icon name={item.icon} size={23} /></span>
+            <span className="why__art"><Icon name={item.icon} size={40} /></span>
             <div>
               <h3>{item.title}</h3>
               <p>{item.description}</p>

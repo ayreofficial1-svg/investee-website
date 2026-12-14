@@ -1,10 +1,6 @@
-"""Compose public/og-image.png (1200 x 630) for link previews.
+"""Create branded 1200 × 630 social cards for the homepage and legal pages.
 
-Content: the Investee brand mark (assets-source/brand, resized only, never redrawn) and the name "Investee"
-set in Manrope ExtraBold, on the light-theme background. Colours are read from
-src/styles/tokens.css. No claims, figures, ratings or other text.
-
-Local tool only. Requires: Pillow (scripts/requirements.txt). Run: npm run og
+Requires Pillow (scripts/requirements.txt). Run locally with npm run og.
 """
 from __future__ import annotations
 
@@ -14,57 +10,151 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(__file__).resolve().parent.parent
+from generate_seo_files import OG_HEIGHT, OG_WIDTH, PUBLIC, ROOT, load_pages, load_site
+
 MARK = ROOT / "assets-source" / "brand" / "investee_mark_on_light.png"
-FONT = ROOT / "assets-source" / "fonts" / "Manrope-ExtraBold.ttf"
+FONTS = ROOT / "assets-source" / "fonts"
 TOKENS = ROOT / "src" / "styles" / "tokens.css"
-OUT = ROOT / "public" / "og-image.png"
 
-WIDTH, HEIGHT = 1200, 630
-MARK_HEIGHT = 230
-GAP = 56
-NAME = "Investee"
-FONT_SIZE = 132
+WIDTH, HEIGHT = OG_WIDTH, OG_HEIGHT
 
 
-def read_token(name: str) -> tuple[int, int, int]:
+def read_palette() -> dict[str, str]:
     css = TOKENS.read_text(encoding="utf-8")
-    match = re.search(rf"--{re.escape(name)}:\s*#([0-9a-fA-F]{{6}})\s*;", css)
-    if not match:
-        raise SystemExit(f"Token --{name} not found in tokens.css")
-    value = match.group(1)
-    return tuple(int(value[i : i + 2], 16) for i in (0, 2, 4))  # type: ignore[return-value]
+    return {
+        name: f"#{value}"
+        for name, value in re.findall(r"--([\w-]+):\s*#([0-9a-fA-F]{6})\s*;", css)
+    }
+
+
+def font(weight: str, size: int) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(str(FONTS / f"Manrope-{weight}.ttf"), size)
+
+
+def wrap_text(
+    text: str, draw: ImageDraw.ImageDraw, face: ImageFont.FreeTypeFont, width: int
+) -> str:
+    lines: list[str] = []
+    line = ""
+    for word in text.split():
+        next_line = f"{line} {word}" if line else word
+        if line and draw.textlength(next_line, font=face) > width:
+            lines.append(line)
+            line = word
+        else:
+            line = next_line
+    if line:
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def draw_stage(canvas: Image.Image, palette: dict[str, str], home: bool) -> None:
+    stage_width, stage_height = 374, 496
+    panel = Image.new("RGB", (stage_width, stage_height), palette["raised"])
+    panel_draw = ImageDraw.Draw(panel)
+    panel_draw.polygon(
+        [(0, 376), (stage_width, 271), (stage_width, stage_height), (0, stage_height)],
+        fill=palette["mast"],
+    )
+    panel_draw.line([(0, 376), (stage_width, 271)], fill=palette["rule"], width=2)
+
+    if home:
+        # A simple overview of the app, with no mock prices or market data.
+        label = font("Bold", 25)
+        for index, title in enumerate(("Stock ideas", "Weekly Report", "Learn")):
+            top = 88 + 103 * index
+            left = 35 + 12 * index
+            panel_draw.rounded_rectangle(
+                (left, top, left + 256, top + 77),
+                radius=18,
+                fill=palette["surface"],
+                outline=palette["border"],
+                width=2,
+            )
+            panel_draw.rounded_rectangle(
+                (left + 20, top + 24, left + 46, top + 50),
+                radius=7,
+                fill=palette["highlight"] if index == 0 else palette["mast"],
+            )
+            panel_draw.text(
+                (left + 62, top + 37), title, font=label, fill=palette["accent"], anchor="lm"
+            )
+    else:
+        panel_draw.rounded_rectangle(
+            (88, 117, 263, 367), radius=24, fill=palette["mast"], outline=palette["rule"], width=2
+        )
+        panel_draw.rounded_rectangle(
+            (105, 97, 280, 350), radius=24, fill=palette["surface"], outline=palette["rule"], width=2
+        )
+        panel_draw.polygon([(132, 135), (197, 122), (197, 141), (132, 154)], fill=palette["highlight"])
+        for row, width in enumerate((122, 102, 113, 72)):
+            top = 180 + row * 32
+            panel_draw.rounded_rectangle(
+                (132, top, 132 + width, top + 6), radius=3, fill=palette["mast"]
+            )
+
+    panel_mask = Image.new("L", (stage_width, stage_height), 0)
+    ImageDraw.Draw(panel_mask).rounded_rectangle(
+        (0, 0, stage_width - 1, stage_height - 1), radius=48, fill=255
+    )
+    canvas.paste(panel, (750, 67), panel_mask)
+
+
+def render_card(
+    name: str,
+    mark: Image.Image,
+    title: str,
+    description: str,
+    palette: dict[str, str],
+    *,
+    home: bool,
+) -> Image.Image:
+    canvas = Image.new("RGB", (WIDTH, HEIGHT), palette["bg"])
+    draw_stage(canvas, palette, home)
+    draw = ImageDraw.Draw(canvas)
+
+    canvas.paste(mark, (74, 73), mark)
+    draw.text((74 + mark.width + 13, 95), name, font=font("ExtraBold", 34), fill=palette["accent"], anchor="lm")
+
+    draw.text(
+        (74, 166),
+        "MARKET RESEARCH" if home else "LEGAL INFORMATION",
+        font=font("ExtraBold", 20),
+        fill=palette["accent"],
+    )
+    heading_face = font("ExtraBold", 81 if home else 65)
+    heading = wrap_text(title, draw, heading_face, 630)
+    position = (71, 207)
+    draw.multiline_text(position, heading, font=heading_face, spacing=4, fill=palette["ink"])
+
+    # Use the rendered text height so even the longest legal title leaves room for its summary.
+    title_bottom = draw.multiline_textbbox(position, heading, font=heading_face, spacing=4)[3]
+    description_face = font("SemiBold", 27)
+    body = wrap_text(description, draw, description_face, 590)
+    draw.multiline_text((75, title_bottom + 24), body, font=description_face, spacing=7, fill=palette["muted"])
+    return canvas
 
 
 def main() -> int:
-    for needed in (MARK, FONT, TOKENS):
-        if not needed.exists():
-            print(f"ERROR: missing {needed.relative_to(ROOT)}")
-            return 1
+    site = load_site()
+    name = site["name"]
+    palette = read_palette()
+    with Image.open(MARK) as source_mark:
+        mark = source_mark.convert("RGBA")
+        mark.thumbnail((65, 43), Image.Resampling.LANCZOS)
 
-    background = read_token("bg")
-    ink = read_token("ink")
-
-    canvas = Image.new("RGBA", (WIDTH, HEIGHT), background + (255,))
-
-    mark = Image.open(MARK).convert("RGBA")
-    mark_width = round(mark.width * MARK_HEIGHT / mark.height)
-    mark = mark.resize((mark_width, MARK_HEIGHT), Image.Resampling.LANCZOS)
-
-    font = ImageFont.truetype(str(FONT), FONT_SIZE)
-    draw = ImageDraw.Draw(canvas)
-    text_width = round(draw.textlength(NAME, font=font))
-
-    group_width = mark_width + GAP + text_width
-    left = (WIDTH - group_width) // 2
-    top = (HEIGHT - MARK_HEIGHT) // 2
-
-    canvas.alpha_composite(mark, (left, top))
-    draw.text((left + mark_width + GAP, HEIGHT // 2), NAME, font=font, fill=ink + (255,), anchor="lm")
-
-    OUT.parent.mkdir(exist_ok=True)
-    canvas.convert("RGB").save(OUT, format="PNG", optimize=True)
-    print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size // 1024} KB, {WIDTH}x{HEIGHT})")
+    for page in load_pages(site, None):
+        if page.home:
+            title = "Stock ideas with context."
+            description = "Research on Indian stocks, weekly reports and short market lessons."
+        else:
+            title = page.title.removesuffix(f" — {name}")
+            description = page.share_summary or page.description
+        canvas = render_card(name, mark, title, description, palette, home=page.home)
+        output = PUBLIC / page.image_file
+        output.parent.mkdir(parents=True, exist_ok=True)
+        canvas.save(output, format="PNG", optimize=True)
+        print(f"wrote {output.relative_to(ROOT)} ({output.stat().st_size // 1024} KB, {WIDTH}x{HEIGHT})")
     return 0
 
 

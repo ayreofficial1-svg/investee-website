@@ -1,21 +1,34 @@
 {
-  "heading": "How Investee works",
+  "heading": "From a stock idea to a weekly review",
+  "intro": "Choose a step to explore how people use Investee.",
+  "previewLabel": "App preview",
   "steps": [
     {
+      "id": "sign-in",
+      "icon": "profile-silhouette",
       "title": "Sign in",
-      "description": "Create an account or sign in with your email."
+      "description": "Use your email to sign in or create an account."
     },
     {
+      "id": "home",
+      "icon": "chart",
       "title": "Read the research",
-      "description": "Open Home to find stock ideas and desk notes."
+      "description": "Open Home for stock ideas, their price levels and any reasoning the analyst shares.",
+      "screenshot": { "stem": "home", "alt": "The recommendations section in the Investee Home tab", "caption": "Stock names and figures are hidden in this preview." }
     },
     {
-      "title": "Follow updates",
-      "description": "Choose the alerts you want to get."
+      "id": "updates",
+      "icon": "bell",
+      "title": "Choose your alerts",
+      "description": "Use Settings to manage push and in-app alerts for new ideas and updates.",
+      "screenshot": { "stem": "settings", "alt": "Investee settings with options for alerts and text size" }
     },
     {
+      "id": "review",
+      "icon": "report",
       "title": "Review and learn",
-      "description": "Open Reports to see past results and Learn for short lessons."
+      "description": "Open Reports to review past ideas. Use Learn to explore a topic.",
+      "screenshot": { "stem": "reports", "alt": "The Weekly Report in Investee", "caption": "Stock names and figures are hidden in this preview." }
     }
   ]
 }

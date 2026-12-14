@@ -11,6 +11,7 @@
     "assets": "python scripts/prepare_fonts.py && python scripts/optimize_images.py",
     "badges": "python scripts/fetch_badges.py",
     "og": "python scripts/generate_og_image.py",
+    "qr": "python scripts/generate_store_qr.py",
     "seo": "python scripts/generate_seo_files.py",
     "check": "python scripts/check_release.py",
     "check:prelaunch": "python scripts/check_release.py --prelaunch"

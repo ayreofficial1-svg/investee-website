@@ -1,57 +1,119 @@
 {
-  "heading": "See how the research works",
+  "heading": "Look inside Investee",
+  "intro": "Use an example to explore price levels, then take a look at the real app.",
+  "tabLabel": "Investee app preview",
+  "playPreview": "Play app preview",
+  "stopPreview": "Stop preview",
   "items": [
     {
       "id": "recommendation-preview",
-      "title": "Read a stock recommendation",
-      "description": "Open Home for stock ideas. You’ll see the levels the analyst is watching, with a short note when one is available.",
+      "tab": "Home",
+      "title": "What do these prices mean?",
+      "description": "A stock idea can show three prices the analyst is watching. Each price tells you something different about the idea.",
       "details": [
         {
+          "label": "Stop",
+          "description": "The price where the analyst would rethink the idea."
+        },
+        {
           "label": "Entry",
-          "description": "The starting price for the idea."
+          "description": "The price the analyst uses as a starting point."
         },
         {
           "label": "Exit",
-          "description": "The target price for the idea."
-        },
-        {
-          "label": "Stop",
-          "description": "The level to watch if the price moves against the idea."
+          "description": "The price the analyst is watching as a target."
         }
       ],
       "captures": [
         {
           "stem": "recommendation-detail",
-          "alt": "An Investee recommendation with Entry, Exit and Stop levels",
-          "caption": "Stock names and figures are hidden in this preview."
-        },
-        {
-          "stem": "home",
-          "alt": "The Recommendations section on Investee’s Home tab",
-          "caption": "Stock names and figures are hidden in this preview."
+          "alt": "Investee recommendation with Entry, Exit and Stop levels",
+          "caption": "Real Investee screen. Stock names and figures are hidden."
         }
-      ]
+      ],
+      "diagram": {
+        "title": "Try the price levels",
+        "exampleLabel": "Practice example",
+        "description": "This tool lets you practice reading a stock idea that expects the price to rise. Move a slider or drag a dot to change one of the three prices. The example updates as you move it.",
+        "units": "Price units",
+        "chartLabel": "Interactive line marking the stop, entry and exit levels",
+        "controlsLabel": "Adjust the three price levels",
+        "levels": {
+          "stop": "Stop",
+          "entry": "Entry",
+          "exit": "Exit"
+        },
+        "riskLabel": "Distance down to Stop",
+        "rewardLabel": "Distance up to Exit",
+        "gaugeLabel": "Risk compared with reward",
+        "example": "From Entry at {entry}, a drop to Stop at {stop} is {risk} units. A rise to Exit at {exit} is {reward} units. The gauge compares the sizes of those two moves.",
+        "reset": "Reset example",
+        "note": "These prices are only for practice. Real prices can go past any of these levels."
+      }
     },
     {
       "id": "weekly-report-preview",
-      "title": "See how past ideas turned out",
-      "description": "The Weekly Report shows past stock ideas and how they ended. Switch between weeks when more than one report is available.",
+      "tab": "Reports",
+      "title": "Review how ideas ended",
+      "description": "The Weekly Report shows the entry, exit and reported outcome for past ideas. Browse the available weeks in the app.",
       "details": [
         {
           "label": "Entry and exit",
-          "description": "Compare the prices shown at the start and end of an idea."
+          "description": "Compare the recorded prices at the beginning and end of an idea."
         },
         {
-          "label": "Outcome",
-          "description": "See whether it reached the target or the stop-loss level."
+          "label": "Target hit",
+          "description": "The idea reached its exit target."
+        },
+        {
+          "label": "Stop-loss hit",
+          "description": "The idea reached its stop level."
         }
       ],
       "note": "Past results don’t predict future returns.",
       "captures": [
         {
           "stem": "reports",
-          "alt": "Investee’s Weekly Report showing entry, exit and outcomes",
-          "caption": "Stock names, dates and figures are hidden in this preview."
+          "alt": "Investee’s Weekly Report showing the entry, exit and outcome fields",
+          "caption": "Real Investee screen. Stock names, dates and figures are hidden."
+        }
+      ]
+    },
+    {
+      "id": "learn-preview",
+      "tab": "Learn",
+      "title": "Start with the stock market basics",
+      "description": "The Learning Hub is the place for short lessons in Investee. Here are a few useful terms to get started.",
+      "details": [
+        { "label": "Shares", "description": "A share represents a small piece of ownership in a company." },
+        { "label": "Price levels", "description": "Entry, exit and stop-loss are reference prices in a stock idea." },
+        { "label": "Market risk", "description": "Stock prices can fall as well as rise, and you can lose money." }
+      ],
+      "note": "These are example topics. Open Learn in the app to check the lesson library.",
+      "captures": [
+        {
+          "stem": "learn",
+          "alt": "The Investee Learning Hub with subject and course counts and an empty lesson library",
+          "caption": "The real Learning Hub. The lesson library was empty in this capture."
+        }
+      ]
+    },
+    {
+      "id": "profile-preview",
+      "tab": "Profile",
+      "title": "Choose how the app works for you",
+      "description": "Open Settings to change the text size, display theme or recommendations alerts.",
+      "optional": true,
+      "captures": [
+        {
+          "stem": "settings",
+          "alt": "Investee’s Settings screen showing text size and alert preferences",
+          "caption": "Real Investee Settings screen."
+        },
+        {
+          "stem": "profile",
+          "alt": "Investee’s Profile screen with app preferences",
+          "caption": "Real Investee Profile screen."
         }
       ]
     }
