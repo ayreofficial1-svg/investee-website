@@ -42,10 +42,10 @@ All copy is data. Components never hard-code text.
 | `how-it-works.json` | `{ heading, steps: [{ title, description }] }` |
 | `screens.json` | `{ heading, regionLabel, items: [{ id, title, caption, stem, alt }] }` |
 | `why.json` | `{ heading, items: [{ title, description }] }` |
-| `trust.json` | `{ heading, doesNotDo: string[], sebiDisclaimer, methodology }` (`methodology`: `null` or string) |
+| `trust.json` | `{ heading, intro, doesNotDoHeading, doesNotDo: string[], raHeading, raLabels, sebiDisclaimer, grievance, risk, methodology }` (`methodology`: `null` or string, only if the owner approves it) |
 | `access.json` | `{ heading, body }` |
-| `faq.json` | `{ heading, items: [{ question, answer }] }` |
-| `cta.json` | `{ heading, body }` |
+| `faq.json` | `{ heading, items: [{ question, answer, links?, requiresRegistration?, answerUnregistered? }] }` |
+| `cta.json` | `{ heading, body, contactLabel }` |
 | `legal/*.json` | Phase 5: `{ title, lastUpdated, blocks: [{ type: "h2" | "p" | "ul", … }] }` |
 | `images.manifest.json` | Generated: `{ "file.webp": { width, height } }` |
 
@@ -74,3 +74,8 @@ All copy is data. Components never hard-code text.
 
 - `npm run badges` downloads the official Google Play and App Store badges into `src/assets/badges/` (and `assets-source/badges/`). It needs internet access; if it fails, save the badges manually as `google-play.svg|png` and `app-store.svg|png`.
 - Gallery screenshots: save real captures as `assets-source/screenshots/{home,reports,learn,profile}.png`, then run `npm run assets`. Until then flagged empty phone frames show (development only).
+
+## Phase 4 notes
+
+- RA details (`ra.*` in `site.config.json`) appear in the Trust section and footer only once name, SEBI registration number and validity are all supplied; in development they always show, flagged.
+- Contact email shows only once `contact.supportEmail` is supplied.

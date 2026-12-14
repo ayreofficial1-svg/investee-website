@@ -21,8 +21,7 @@ export default function Hero() {
             {hero.headline}
           </h1>
           <p className="hero__sub">{hero.subhead}</p>
-          {/* id="download" moves to the final CTA section in Phase 4. */}
-          <div id="download" className="hero__actions">
+          <div className="hero__actions">
             <StoreBadges size="large" />
           </div>
           <p className="hero__micro">{hero.microcopy}</p>

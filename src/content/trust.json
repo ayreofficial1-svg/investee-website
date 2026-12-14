@@ -1,6 +1,36 @@
 {
-  "heading": "",
-  "doesNotDo": [],
-  "sebiDisclaimer": "",
+  "heading": "Trust and transparency",
+  "intro": "Investee is a research service. Here is what that means, and what it does not do.",
+  "doesNotDoHeading": "What Investee does not do",
+  "doesNotDo": [
+    "It does not let you buy or sell stocks. Investee only publishes research and does not place orders or hold money or securities.",
+    "It does not give personal advice. Signals are general research published to all users.",
+    "It does not guarantee returns.",
+    "It does not treat price levels as orders. Entry, exit and stop-loss are indicative, and the market may not trade at them or may jump past them.",
+    "It does not show live market prices.",
+    "The Research Analyst never asks for your passwords, OTPs or money."
+  ],
+  "raHeading": "Research Analyst details",
+  "raLabels": {
+    "name": "Research Analyst",
+    "registrationNumber": "SEBI registration no.",
+    "registrationValidity": "Validity",
+    "raasbEnlistment": "RAASB enlistment",
+    "nismCertification": "NISM certification",
+    "address": "Address",
+    "email": "Email",
+    "phone": "Phone"
+  },
+  "sebiDisclaimer": "Registration granted by SEBI, enlistment with RAASB and certification from NISM in no way guarantee the performance of the Research Analyst or provide any assurance of returns to investors.",
+  "grievance": {
+    "text": "Have a concern? See how to raise a complaint, starting with the Research Analyst.",
+    "linkLabel": "Grievance redressal",
+    "href": "/grievance/"
+  },
+  "risk": {
+    "text": "Read the risks before you act on any research.",
+    "linkLabel": "Risk disclosure",
+    "href": "/risk-disclosure/"
+  },
   "methodology": null
 }

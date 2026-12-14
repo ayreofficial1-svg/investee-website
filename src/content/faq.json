@@ -1,4 +1,69 @@
 {
-  "heading": "",
-  "items": []
+  "heading": "Frequently asked questions",
+  "items": [
+    {
+      "question": "What is Investee?",
+      "answer": "Investee is a research service run by an individual SEBI-registered Research Analyst. It publishes research recommendations on listed Indian stocks, a record of closed recommendations, market notes and learning articles.",
+      "requiresRegistration": true,
+      "answerUnregistered": "Investee is a research service. It publishes research recommendations on listed Indian stocks, a record of closed recommendations, market notes and learning articles."
+    },
+    {
+      "question": "Is the Research Analyst registered with SEBI?",
+      "answer": "Yes. The registration number, validity and related details are on the Research Analyst information page. You can also verify them on SEBI’s website. Registration granted by SEBI, enlistment with RAASB and certification from NISM in no way guarantee the performance of the Research Analyst or provide any assurance of returns to investors.",
+      "links": [{ "label": "Research Analyst information", "href": "/disclosures/" }],
+      "requiresRegistration": true
+    },
+    {
+      "question": "Can I buy or sell stocks in the app?",
+      "answer": "No. Investee only publishes research. It does not place orders or hold your money or securities. You place any trade yourself through your own broker."
+    },
+    {
+      "question": "Is a signal personal advice for me?",
+      "answer": "No. Signals are general research published to all users. They are not based on your finances or risk appetite, so consider your own situation before acting."
+    },
+    {
+      "question": "Are returns guaranteed?",
+      "answer": "No. Nobody can guarantee returns in the securities market. Any assured-return offer is prohibited and should be reported to SEBI."
+    },
+    {
+      "question": "What do entry, exit and stop-loss mean?",
+      "answer": "They are indicative price levels from the research: where the idea was considered, a level where profit may be booked, and a level at which the idea is considered wrong. They are not orders, and the market may not trade at them or may jump past them."
+    },
+    {
+      "question": "What is the Weekly Report?",
+      "answer": "It records recommendations closed in a week, with entry and exit prices and whether the target or stop-loss was hit. Returns are per share and before costs and taxes. It shows past results only and does not indicate future performance."
+    },
+    {
+      "question": "Does the app show live prices?",
+      "answer": "No. The app does not show market prices. The levels in a recommendation were set by the Research Analyst when it was published and may differ from where the stock trades now. Check your broker’s live price before placing any order."
+    },
+    {
+      "question": "Does Investee use artificial intelligence?",
+      "answer": "See the Research Analyst information page for the Research Analyst’s disclosure on the use of AI tools.",
+      "links": [{ "label": "Research Analyst information", "href": "/disclosures/" }]
+    },
+    {
+      "question": "What data does the app collect?",
+      "answer": "Your name, e-mail address and password (held by Google Firebase Authentication), a notification token if you allow push, and basic technical logs. It does not collect your location, contacts or trading account details. Read the Privacy Policy for details and your rights.",
+      "links": [{ "label": "Privacy Policy", "href": "/privacy/" }]
+    },
+    {
+      "question": "How do I stop notifications?",
+      "answer": "In the app, open Profile > Settings and turn off push notifications or new-signal alerts. You can also change notification permission in your phone’s settings."
+    },
+    {
+      "question": "How do I close my account or have my data erased?",
+      "answer": "Write to the privacy contact in the Privacy Policy. Records that SEBI regulations require the Research Analyst to keep will be retained for the required period.",
+      "links": [{ "label": "Privacy Policy", "href": "/privacy/" }]
+    },
+    {
+      "question": "Will the Research Analyst ever ask for my passwords, OTPs or money?",
+      "answer": "Never. Do not share your trading, demat or bank credentials or OTPs with anyone, and do not hand over money for investing."
+    },
+    {
+      "question": "How do I make a complaint?",
+      "answer": "Write to the Research Analyst first. If it is not resolved, escalate to SEBI SCORES and the SMART ODR portal. Steps and contacts are on the Grievance redressal page.",
+      "links": [{ "label": "Grievance redressal", "href": "/grievance/" }]
+    }
+  ]
 }

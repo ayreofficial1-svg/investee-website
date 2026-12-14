@@ -7,8 +7,12 @@ import Features from './components/sections/Features.jsx';
 import HowItWorks from './components/sections/HowItWorks.jsx';
 import Screens from './components/sections/Screens.jsx';
 import Why from './components/sections/Why.jsx';
+import Trust from './components/sections/Trust.jsx';
+import Access from './components/sections/Access.jsx';
+import Faq from './components/sections/Faq.jsx';
+import FinalCta from './components/sections/FinalCta.jsx';
 
-// Home page composition in the plan's Section 5.2 order. Trust, Access, FAQ and Final CTA arrive in Phase 4.
+// Home page: all 12 sections of the plan's Section 5.2, in order (header and footer wrap <main>).
 export default function App() {
   return (
     <>
@@ -21,10 +25,10 @@ export default function App() {
         <HowItWorks />
         <Screens />
         <Why />
-        {/* Zero-height anchors so footer links resolve until the Phase 4 sections exist. */}
-        <div id="trust" />
-        <div id="access" />
-        <div id="faq" />
+        <Trust />
+        <Access />
+        <Faq />
+        <FinalCta />
       </main>
       <Footer />
     </>

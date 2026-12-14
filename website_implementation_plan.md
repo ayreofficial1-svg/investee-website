@@ -855,12 +855,24 @@ One `h1` per page; logical heading order; focus visible; keyboard path through a
 - **Remaining for next phases:** Phases 4-6 as planned.
 
 ### Phase 4 — Trust, FAQ and conversion sections
-- **Status:** Not started
-- **Completed:** —
-- **Files created / modified:** —
-- **Decisions made / deviations:** —
-- **Open owner items:** —
-- **Remaining for next phases:** —
+- **Status:** Code complete, awaiting owner acceptance (14 Dec 2026). Nothing built, run or tested by the implementer.
+- **Completed:** `Trust`, `Access`, `Faq` (+ `Accordion`), `FinalCta`; full `Footer`; `App.jsx` now has all 12 sections in order; first full `<noscript>` draft in `index.html`.
+- **Files created / modified:**
+  - New: `src/components/sections/{Trust,Access,Faq,FinalCta}.jsx`, `src/components/ui/Accordion.jsx`, `src/lib/ra.js`.
+  - Modified: `src/App.jsx`, `src/components/layout/Footer.jsx`, `src/components/sections/Hero.jsx` (`id="download"` moved to the final CTA), `src/content/{trust,access,faq,cta,footer}.json`, `src/styles/sections.css`, `index.html`, `README.md`, this plan.
+- **Decisions made / deviations:**
+  - **FAQ:** all 14 Q&As from `kLegalFaqs` are in `faq.json`, wording preserved, Dart interpolations resolved. In-app navigation replaced with website links (`/disclosures/`, `/privacy/`, `/grievance/`; pages arrive in Phase 5). "Open Profile > Settings" kept as in-app instruction ("In the app, open …").
+  - **Registration claims (M8):** Q1 falls back to an unregistered wording and Q2 ("Is the Research Analyst registered with SEBI?") is hidden in production until name, registration number and validity are supplied; both always show in development. The trust RA block and the footer registration line follow the same rule.
+  - **Open conflict (M12):** FAQ Q1 and Q7 are verbatim from the app and say the Weekly Report records recommendations "closed" in a week, while the owner stated the report shows stocks recommended during that week (Phase 3 copy). The site now shows both wordings. Owner to reconcile the app text and site text; neither was altered silently.
+  - **AI (M13):** the FAQ question "Does Investee use artificial intelligence?" only points to the Research Analyst information page; no AI claim (or "no AI" claim) is made anywhere.
+  - **Methodology (N9):** `trust.json.methodology` is `null`. Proposed wording for owner approval: research combines "rule-based screening of price and volume data" with the analyst's review.
+  - **Pricing (M10/D-5):** Access section states only that a subscription bought through the store unlocks recommendations and renews automatically until cancelled in the store account (F10). No price, plan or trial.
+  - Trust section uses the champagne tokens (not red). Disclaimers N8 are verbatim in Trust and the footer. The "What Investee does not do" list is built from N1-N6.
+  - Final CTA: badges (large) and support email (shown only when supplied). Header Download button now scrolls to the final CTA; hero keeps its own large badges. Compact badges are in the footer (header has the Download button, per Phase 2).
+  - `<noscript>` is static text (name, description without registration claim, risk line); no store links because URLs are `null`. Revisit in Phase 6 once URLs exist.
+  - Footer legal-page links intentionally not added until Phase 5.
+- **Open owner items:** M8 RA details; M9 contact emails; M16 publisher name; M10 pricing (optional); M12/M13 as above; approve or reject N9 methodology line.
+- **Remaining for next phases:** Phases 5-6 as planned.
 
 ### Phase 5 — Legal and policy pages
 - **Status:** Not started

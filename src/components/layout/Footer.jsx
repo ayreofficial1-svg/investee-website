@@ -1,12 +1,13 @@
 import site from '../../config/site.config.json';
 import layout from '../../content/layout.json';
 import footer from '../../content/footer.json';
+import { raIdentityResolved, showValue } from '../../lib/ra.js';
 import Logo from '../ui/Logo.jsx';
 import StoreBadges from '../ui/StoreBadges.jsx';
 import NeedsFlag, { hasNeeds } from '../ui/NeedsFlag.jsx';
 import Container from './Container.jsx';
 
-// Shell version (Phase 2). Registration line, contact and legal links are added in Phases 4-5.
+// Legal-page links are added in Phase 5 to avoid dead links.
 export default function Footer() {
   const year = new Date().getFullYear();
   const legalName = site.publisher.legalName;
@@ -15,6 +16,13 @@ export default function Footer() {
   ) : (
     legalName
   );
+
+  const registrationLine = footer.registrationLine
+    .replace('{name}', site.ra.name)
+    .replace('{number}', site.ra.registrationNumber)
+    .replace('{validity}', site.ra.registrationValidity);
+  const showRegistration = raIdentityResolved || import.meta.env.DEV;
+  const email = site.contact.supportEmail;
 
   return (
     <footer className="site-footer">
@@ -35,11 +43,23 @@ export default function Footer() {
                   <a href={item.href}>{item.label}</a>
                 </li>
               ))}
+              {showValue(email) ? (
+                <li>
+                  {hasNeeds(email) ? (
+                    <NeedsFlag value={email} />
+                  ) : (
+                    <a href={`mailto:${email}`}>
+                      {footer.contactLabel}: {email}
+                    </a>
+                  )}
+                </li>
+              ) : null}
             </ul>
           </nav>
         </div>
         <div className="site-footer__legal">
           <p>{footer.notice}</p>
+          {showRegistration ? <p>{registrationLine}</p> : null}
           <p>{footer.sebiDisclaimer}</p>
           <p className="site-footer__copy">
             © {year} {owner}
