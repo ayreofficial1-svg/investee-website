@@ -38,5 +38,29 @@
   "investee-mark-on-light-640.webp": {
     "height": 471,
     "width": 640
+  },
+  "screenshots/home-1080.webp": {
+    "height": 2400,
+    "width": 1080
+  },
+  "screenshots/home-360.webp": {
+    "height": 800,
+    "width": 360
+  },
+  "screenshots/home-720.webp": {
+    "height": 1600,
+    "width": 720
+  },
+  "screenshots/reports-1080.webp": {
+    "height": 2400,
+    "width": 1080
+  },
+  "screenshots/reports-360.webp": {
+    "height": 800,
+    "width": 360
+  },
+  "screenshots/reports-720.webp": {
+    "height": 1600,
+    "width": 720
   }
 }

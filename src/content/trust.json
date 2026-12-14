@@ -1,12 +1,12 @@
 {
   "heading": "Research and risk",
   "points": [
-    "Signals are general research shared with users. They are not tailored to your finances, goals or risk tolerance.",
-    "Entry, exit and stop-loss levels are indicative. They are not orders, and market prices can move through them.",
-    "Investee does not stream live prices. Check current prices with your broker before trading."
+    "Signals are general research. Everyone sees the same research, whatever their finances, goals or comfort with risk.",
+    "Entry, exit and stop-loss are prices to watch. The market can move past them. You place any orders through your own broker.",
+    "Check live prices with your broker before trading. Investee does not show live prices."
   ],
   "riskHeading": "Investing involves risk",
-  "riskNotice": "Returns are not guaranteed. Past results do not indicate future performance.",
+  "riskNotice": "Returns are not guaranteed. Past results can’t tell you what will happen next.",
   "raHeading": "Research Analyst details",
   "raLabels": {
     "name": "Research Analyst",

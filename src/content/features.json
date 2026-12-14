@@ -1,44 +1,44 @@
 {
-  "heading": "What you can do with Investee",
+  "heading": "What’s in the app",
   "items": [
     {
       "id": "recommendations",
       "icon": "chart",
-      "title": "Recommendations",
-      "preview": "Stock ideas and indicative price levels",
-      "description": "Review stock ideas with indicative entry, exit and stop-loss levels. Read the analyst’s rationale when it is available."
+      "title": "Stock ideas",
+      "preview": "Entry, exit and stop-loss levels",
+      "description": "See entry, exit and stop-loss levels. Read why the analyst chose a stock when they include a note."
     },
     {
       "id": "weekly-report",
       "icon": "report",
       "title": "Weekly Report",
-      "preview": "Reported outcomes from past weeks",
-      "description": "Review reported outcomes for past recommendations by week, including prices and target or stop-loss outcomes where available."
+      "preview": "See how past ideas turned out",
+      "description": "See the reported results week by week. When available, the report shows prices and whether an idea reached its target or stop-loss."
     },
     {
       "id": "learn",
       "icon": "book",
       "title": "Learn",
-      "preview": "Short courses and stock market lessons",
-      "description": "Browse short courses and lessons on the stock market. Filter by topic to find the subjects you want to understand."
+      "preview": "Short lessons about stocks",
+      "description": "Build your stock market knowledge with short courses and lessons. Pick a topic to get started."
     },
     {
       "id": "desk-notes",
       "icon": "note",
       "title": "Desk notes",
-      "description": "Read the analyst’s handwritten market notes from the Home tab."
+      "description": "Read the analyst’s handwritten market notes on the Home tab."
     },
     {
       "id": "alerts",
       "icon": "bell",
       "title": "Alerts",
-      "description": "Manage push notifications and in-app alerts for recommendations, updates and exit calls from Settings."
+      "description": "Choose which alerts you get on your phone and in the app. Use Settings to manage alerts for stock ideas, updates and exits."
     },
     {
       "id": "display-settings",
       "icon": "sliders",
       "title": "Display settings",
-      "description": "Choose the app’s appearance and adjust text size to make the research easier to read."
+      "description": "Change how the app looks and choose a text size that’s easy to read."
     }
   ]
 }

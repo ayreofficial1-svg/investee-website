@@ -1,33 +1,59 @@
 {
-  "heading": "A look inside the app",
+  "heading": "See how the research works",
   "items": [
     {
-      "id": "home",
-      "title": "Home",
-      "caption": "Recommendations with Entry, Exit and Stop levels, and the analyst’s desk notes.",
-      "stem": "home",
-      "alt": "Investee Home tab showing recommendations"
+      "id": "recommendation-preview",
+      "title": "Read a stock recommendation",
+      "description": "Open Home for stock ideas. You’ll see the levels the analyst is watching, with a short note when one is available.",
+      "details": [
+        {
+          "label": "Entry",
+          "description": "The starting price for the idea."
+        },
+        {
+          "label": "Exit",
+          "description": "The target price for the idea."
+        },
+        {
+          "label": "Stop",
+          "description": "The level to watch if the price moves against the idea."
+        }
+      ],
+      "captures": [
+        {
+          "stem": "recommendation-detail",
+          "alt": "An Investee recommendation with Entry, Exit and Stop levels",
+          "caption": "Stock names and figures are hidden in this preview."
+        },
+        {
+          "stem": "home",
+          "alt": "The Recommendations section on Investee’s Home tab",
+          "caption": "Stock names and figures are hidden in this preview."
+        }
+      ]
     },
     {
-      "id": "reports",
-      "title": "Reports",
-      "caption": "The Weekly Report shows reported outcomes for past recommendations by week.",
-      "stem": "reports",
-      "alt": "Investee Reports tab showing the Weekly Report"
-    },
-    {
-      "id": "learn",
-      "title": "Learn",
-      "caption": "Short courses and lessons on how the stock market works.",
-      "stem": "learn",
-      "alt": "Investee Learn tab showing courses and lessons"
-    },
-    {
-      "id": "profile",
-      "title": "Profile",
-      "caption": "Your account, alerts, settings, help and legal pages.",
-      "stem": "profile",
-      "alt": "Investee Profile tab showing account and help options"
+      "id": "weekly-report-preview",
+      "title": "See how past ideas turned out",
+      "description": "The Weekly Report shows past stock ideas and how they ended. Switch between weeks when more than one report is available.",
+      "details": [
+        {
+          "label": "Entry and exit",
+          "description": "Compare the prices shown at the start and end of an idea."
+        },
+        {
+          "label": "Outcome",
+          "description": "See whether it reached the target or the stop-loss level."
+        }
+      ],
+      "note": "Past results don’t predict future returns.",
+      "captures": [
+        {
+          "stem": "reports",
+          "alt": "Investee’s Weekly Report showing entry, exit and outcomes",
+          "caption": "Stock names, dates and figures are hidden in this preview."
+        }
+      ]
     }
   ]
 }

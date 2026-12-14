@@ -36,8 +36,9 @@ export default function Hero() {
           <div className="hero__visual hero__visual--device">
             <DeviceFrame
               image={{ ...shot, alt: hero.screenshot.alt }}
-              sizes="(min-width: 860px) 284px, (min-width: 480px) 252px, 212px"
+              sizes="(min-width: 860px) 264px, (min-width: 480px) 236px, 208px"
               priority
+              caption={hero.screenshot.caption}
             />
           </div>
         ) : (

@@ -1,30 +1,30 @@
 {
-  "heading": "Frequently asked questions",
+  "heading": "Common questions",
   "supportLabel": "Email Investee support",
   "items": [
     {
       "question": "Can I buy or sell stocks in the app?",
-      "answer": "Investee publishes research. You place trades independently through your broker, who handles your orders, funds and securities."
+      "answer": "Investee provides research. You buy and sell through your own broker, who handles your trades, money and shares."
     },
     {
       "question": "What do entry, exit and stop-loss mean?",
-      "answer": "Entry is the indicative price level where an idea is considered, exit is the target level, and stop-loss is the level at which the idea is considered invalid. These are research levels. The market may skip or move through them."
+      "answer": "Entry is the price used to assess an idea. Exit is the target price. Stop-loss is the price where the analyst would drop the idea. These are prices to watch, and the market can move past them."
     },
     {
       "question": "What is the Weekly Report?",
-      "answer": "The Weekly Report shows reported outcomes for recommendations grouped by week. Reported figures are per share and before costs and taxes. Past results do not indicate future performance."
+      "answer": "It shows the reported results of past stock ideas, week by week. Figures are per share, before costs and taxes. Past results can’t tell you what will happen next."
     },
     {
       "question": "Is a signal personal advice?",
-      "answer": "Signals are general research. They are not based on your finances, goals or risk tolerance."
+      "answer": "Signals are general research. Everyone sees the same research, whatever their finances, goals or comfort with risk."
     },
     {
       "question": "Does the app show live prices?",
-      "answer": "No. The price levels in a recommendation may differ from where the stock trades now. Check current prices with your broker before trading."
+      "answer": "No. The price in a stock idea may differ from the price you can trade at today. Check live prices with your broker."
     },
     {
       "question": "How do I change my notifications?",
-      "answer": "In the app, open Profile → Settings to manage push notifications, in-app alerts and signal alerts. You can also change app notification permissions in your phone’s settings."
+      "answer": "Open Profile → Settings to choose which alerts you get in the app and on your phone. You can also change notification permissions in your phone’s settings."
     },
     {
       "question": "How do I delete my account?",
@@ -38,7 +38,7 @@
     },
     {
       "question": "What data does the app use?",
-      "answer": "The app uses your name, email address and Google Firebase Authentication for your account, basic technical logs, and a notification token if you allow push notifications.",
+      "answer": "The app uses your name and email address for your account. Google Firebase handles sign-in. Investee also uses basic technical logs and an ID for push alerts if you allow them.",
       "links": [
         {
           "label": "Privacy Policy",
@@ -47,12 +47,12 @@
       ]
     },
     {
-      "question": "Will Investee ask for my trading passwords or OTPs?",
-      "answer": "Never share your trading, demat or bank credentials or OTPs with Investee. Your broker handles funds used for investing."
+      "question": "Will Investee ask for my trading passwords or one-time codes?",
+      "answer": "No. Keep your trading, demat and bank logins and one-time codes private. Your broker handles money you use to invest."
     },
     {
       "question": "Is the Research Analyst registered with SEBI?",
-      "answer": "Registration details and validity are listed on the Research Analyst information page.",
+      "answer": "See the Research Analyst information page for the registration details and how long they are valid.",
       "links": [
         {
           "label": "Research Analyst information",
@@ -64,7 +64,7 @@
     },
     {
       "question": "Does Investee use artificial intelligence?",
-      "answer": "The Research Analyst information page includes the disclosure on the use of AI tools.",
+      "answer": "See the Research Analyst information page for its statement on AI tools.",
       "links": [
         {
           "label": "Research Analyst information",
@@ -75,7 +75,7 @@
     },
     {
       "question": "How do I make a complaint?",
-      "answer": "The grievance redressal page explains how to contact the Research Analyst and how to escalate an unresolved complaint.",
+      "answer": "The Grievance redressal page shows how to contact the analyst and what to do if your complaint is still open.",
       "links": [
         {
           "label": "Grievance redressal",

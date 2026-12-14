@@ -147,8 +147,7 @@
   --device-width: 13.875rem;
   display: grid;
   place-items: center;
-  min-height: 100%;
-  padding: clamp(var(--space-5), 4vw, var(--space-7));
+  padding: clamp(var(--space-4), 3vw, var(--space-6));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -187,7 +186,7 @@
 
 @media (min-width: 480px) {
   .hero__visual--device {
-    --device-width: 16.375rem;
+    --device-width: 15.625rem;
   }
 }
 
@@ -207,7 +206,7 @@
   }
 
   .hero__visual--device {
-    --device-width: 18.375rem;
+    --device-width: 17.375rem;
   }
 }
 
@@ -245,7 +244,8 @@
 }
 
 .feature-card .icon-tile {
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
+  background: var(--mast);
 }
 
 .feature-card h3,
@@ -382,17 +382,100 @@
 
 .screens__list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: clamp(var(--space-5), 4vw, var(--space-7)) var(--space-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: var(--space-5);
+}
+
+.screens__item {
+  display: grid;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.screens__copy {
+  padding: clamp(var(--space-4), 5vw, var(--space-7));
+}
+
+.screens__copy p {
+  max-width: 46ch;
+  color: var(--muted);
 }
 
 .screens__title {
+  margin: 0 0 var(--space-3);
   color: var(--accent);
-  font-size: var(--fs-400);
-  font-weight: 800;
+  font-size: var(--fs-700);
+}
+
+.screens__details {
+  display: grid;
+  max-width: 30rem;
+  margin: var(--space-5) 0 0;
+}
+
+.screens__details > div {
+  display: grid;
+  grid-template-columns: clamp(5rem, 12vw, 7rem) 1fr;
+  align-items: baseline;
+  gap: var(--space-2);
+  border-top: 1px solid var(--border);
+  padding-block: var(--space-2);
+}
+
+.screens__details dt {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.screens__details dd {
+  margin: 0;
+  font-size: var(--fs-300);
+  color: var(--muted);
+}
+
+.screens__copy .screens__note {
+  margin: var(--space-4) 0 0;
+  font-size: var(--fs-300);
+}
+
+.screens__visual {
+  --device-width: min(68vw, 15.5rem);
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  background: var(--mast);
+}
+
+@media (min-width: 760px) {
+  .screens__list--text {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 880px) {
+  .screens__item--illustrated {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-areas: 'copy visual';
+    align-items: center;
+  }
+
+  .screens__item--illustrated:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-areas: 'visual copy';
+  }
+
+  .screens__item--illustrated .screens__copy {
+    grid-area: copy;
+  }
+
+  .screens__visual {
+    --device-width: 17.5rem;
+    grid-area: visual;
+    align-self: stretch;
+    padding: var(--space-6);
+  }
 }
 
 .why {
@@ -548,7 +631,9 @@
 }
 
 .faq__list {
-  border-top: 1px solid var(--rule);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
 }
 
 .accordion {
@@ -561,7 +646,7 @@
   justify-content: space-between;
   gap: var(--space-4);
   min-height: var(--tap-min);
-  padding: var(--space-4) var(--space-2);
+  padding: var(--space-4) clamp(var(--space-4), 3vw, var(--space-5));
   color: var(--ink);
   font-weight: 800;
   cursor: pointer;
@@ -572,6 +657,23 @@
 .accordion__summary:hover {
   color: var(--accent);
   background: var(--raised);
+}
+
+.accordion:first-child .accordion__summary {
+  border-radius: 8px 26px 0 0;
+}
+
+.accordion:last-child {
+  border-bottom: 0;
+}
+
+.accordion:last-child:not([open]) .accordion__summary {
+  border-end-start-radius: 26px;
+  border-end-end-radius: 26px;
+}
+
+.accordion__summary:focus-visible {
+  outline-offset: -3px;
 }
 
 .accordion__summary::-webkit-details-marker {
@@ -595,7 +697,7 @@
 }
 
 .accordion__panel {
-  padding: 0 var(--space-6) var(--space-4) var(--space-2);
+  padding: 0 var(--space-6) var(--space-4) clamp(var(--space-4), 3vw, var(--space-5));
   color: var(--muted);
 }
 
@@ -621,7 +723,7 @@
 }
 
 .faq__support {
-  margin-top: var(--space-3);
+  margin: var(--space-2) clamp(var(--space-4), 3vw, var(--space-5));
 }
 
 .final-cta .section__split {

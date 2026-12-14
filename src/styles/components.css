@@ -163,3 +163,11 @@
   font-size: var(--fs-300);
   text-align: center;
 }
+
+.device__link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  min-height: var(--tap-min);
+  font-weight: 800;
+}

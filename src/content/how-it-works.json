@@ -6,16 +6,16 @@
       "description": "Create an account or sign in with your email."
     },
     {
-      "title": "Explore the research",
-      "description": "Start on Home to find recommendations and desk notes."
+      "title": "Read the research",
+      "description": "Open Home to find stock ideas and desk notes."
     },
     {
       "title": "Follow updates",
-      "description": "Set your alert preferences for recommendations and updates."
+      "description": "Choose the alerts you want to get."
     },
     {
       "title": "Review and learn",
-      "description": "Visit Reports for past outcomes and Learn for market lessons."
+      "description": "Open Reports to see past results and Learn for short lessons."
     }
   ]
 }

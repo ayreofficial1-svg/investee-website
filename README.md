@@ -38,11 +38,11 @@ Homepage copy and section labels live in the content files.
 
 | File | Shape |
 |---|---|
-| `hero.json` | Headline, copy, action labels, overview title and optional screenshot `{ stem, alt }` |
+| `hero.json` | Headline, copy, action labels, overview title and optional screenshot `{ stem, alt, caption }` |
 | `about.json` | Heading, registered and general introductions and supporting paragraphs |
 | `features.json` | Feature items with stable `id`, `icon`, `title`, `description` and optional hero `preview` |
 | `how-it-works.json` | `{ heading, steps: [{ title, description }] }` |
-| `screens.json` | `{ heading, items: [{ id, title, caption, stem, alt }] }` |
+| `screens.json` | The product walkthrough with explanations and matching screenshot options for Home and Reports |
 | `why.json` | `{ heading, items: [{ icon, title, description }] }` |
 | `founder.json` | Founder name and role. Set `portrait` to the site path of the headshot after adding the file to `public/`. |
 | `trust.json` | Research limits, risk notice, optional analyst details and legal links |
@@ -66,12 +66,11 @@ Save real, full-height portrait captures from the app’s light mode in `assets-
 
 | File | Capture |
 |---|---|
-| `home.png` | Home tab showing a published recommendation with entry, exit and stop-loss levels for the hero. Include a desk note if it fits on the screen. |
-| `reports.png` | Reports tab showing a populated Weekly Report with reported outcomes. |
-| `learn.png` | Learn tab showing courses and lessons. |
-| `profile.png` | Optional Profile tab showing Settings and Help. |
+| `home.png` | Home tab scrolled to Recommendations. This is the current hero image. |
+| `reports.png` | Weekly Report showing how entry, exit and outcomes are presented. |
+| `recommendation-detail.png` | Optional close-up of a recommendation, for the explanation of entry, exit and stop-loss. |
 
-`npm run assets` converts the originals to responsive WebP files and records their dimensions. The hero uses `home` when available and otherwise shows product links. The gallery appears when another capture is available and includes the supplied images. The site keeps the original image proportions.
+The current Home and Weekly Report images are Android screenshots with identifying details and figures covered for the public preview. Only put the public versions in `assets-source/screenshots/`. `npm run assets` converts these to responsive WebP files while keeping the original proportions. `src/content/hero.json` selects the hero screenshot, and `src/content/screens.json` pairs the other captures with the matching feature explanations.
 
 Official badges live in `src/assets/badges/` as `google-play.svg` or `.png` and `app-store.svg` or `.png`. `npm run badges` can fetch the artwork when network access is available.
 

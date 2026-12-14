@@ -21,7 +21,18 @@ export default function DeviceFrame({ image, sizes, priority = false, caption })
           decoding="async"
         />
       </div>
-      {caption ? <figcaption className="device__caption">{caption}</figcaption> : null}
+      <figcaption className="device__caption">
+        {caption ? <span>{caption}</span> : null}
+        <a
+          className="device__link"
+          href={image.src}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View larger image of ${image.alt}`}
+        >
+          View larger image
+        </a>
+      </figcaption>
     </figure>
   );
 }

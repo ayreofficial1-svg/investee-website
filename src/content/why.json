@@ -4,16 +4,16 @@
     {
       "icon": "shield",
       "title": "You stay in control",
-      "description": "Investee publishes research. Your broker handles orders, funds and securities."
+      "description": "Investee gives you the research. Your broker handles your trades, money and shares."
     },
     {
       "icon": "report",
-      "title": "A record you can revisit",
-      "description": "The Weekly Report keeps reported outcomes accessible after recommendations close."
+      "title": "Look back at past ideas",
+      "description": "See how past recommendations turned out in the Weekly Report."
     },
     {
       "icon": "sliders",
-      "title": "Research without connecting a broker",
+      "title": "Keep your broker separate",
       "description": "You can use Investee without sharing your trading account details, contacts or location."
     }
   ]

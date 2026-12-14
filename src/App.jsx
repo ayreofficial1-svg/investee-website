@@ -19,10 +19,10 @@ export default function App() {
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
+        <Screens />
         <About />
         <Features />
         <HowItWorks />
-        <Screens />
         <Why />
         <Founder />
         <Trust />

@@ -1,8 +1,8 @@
 {
   "navHeading": "Explore",
   "legalHeading": "Legal and support",
-  "description": "Research, reported outcomes and lessons for the Indian stock market.",
-  "notice": "Signals are general research, not personal advice. Returns are not guaranteed. Past results do not indicate future performance.",
+  "description": "Stock ideas, past results and short lessons for the Indian market.",
+  "notice": "Signals are general research for everyone. They are not personal advice. Returns are not guaranteed. Past results can’t tell you what will happen next.",
   "sebiDisclaimer": "Registration granted by SEBI, enlistment with RAASB and certification from NISM in no way guarantee the performance of the Research Analyst or provide any assurance of returns to investors.",
   "registrationLine": "Research Analyst: {name}. SEBI registration no. {number}. Validity: {validity}.",
   "contactLabel": "Email support"
