@@ -6,11 +6,19 @@ const storeHosts = {
   appStore: 'apps.apple.com',
 };
 
-export const storeLinks = Object.entries(storeHosts).flatMap(([store, host]) => {
-  const value = site.stores?.[store]?.url;
-  const prefix = `https://${host}/`;
-  if (site.launchStatus !== 'live' || !isConfigured(value)) return [];
+function storeUrl(value, host) {
+  if (!isConfigured(value)) return null;
 
+  const prefix = `https://${host}/`;
   const url = value.trim();
-  return url.startsWith(prefix) && url.length > prefix.length ? [{ store, url }] : [];
+  return url.startsWith(prefix) && url.length > prefix.length ? url : null;
+}
+
+export const storeLinks = Object.entries(storeHosts).flatMap(([store, host]) => {
+  const entry = site.stores?.[store];
+  const listing = site.launchStatus === 'live' ? storeUrl(entry?.url, host) : null;
+  const url = listing ?? storeUrl(entry?.storefrontUrl, host);
+  return url ? [{ store, url, isListing: Boolean(listing) }] : [];
 });
+
+export const hasLiveStoreListings = storeLinks.some(({ isListing }) => isListing);

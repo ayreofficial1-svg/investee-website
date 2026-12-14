@@ -67,13 +67,18 @@ def config_value(site: dict, path: str):
     return cur
 
 
-def live_store_url(site: dict, store: str, host: str) -> str | None:
-    value = config_value(site, f"stores.{store}.url")
-    if site.get("launchStatus") != "live" or not is_configured(value):
+def store_url(value, host: str) -> str | None:
+    if not is_configured(value):
         return None
     url = value.strip()
     prefix = f"https://{host}/"
     return url if url.startswith(prefix) and len(url) > len(prefix) else None
+
+
+def live_store_url(site: dict, store: str, host: str) -> str | None:
+    if site.get("launchStatus") != "live":
+        return None
+    return store_url(config_value(site, f"stores.{store}.url"), host)
 
 
 def load_site() -> dict:
@@ -229,13 +234,17 @@ def render_head(page: Page, site: dict, base: str | None) -> str:
 def render_noscript_links(site: dict) -> str:
     lines = [NS_BEGIN]
     name = esc(site["name"])
-    gp = live_store_url(site, "googlePlay", "play.google.com")
-    ap = live_store_url(site, "appStore", "apps.apple.com")
+    stores = (
+        ("googlePlay", "play.google.com", f"Get {name} on Google Play", "Open Google Play"),
+        ("appStore", "apps.apple.com", f"Download {name} on the App Store", "Open the App Store"),
+    )
     links = []
-    if gp:
-        links.append(f'<a href="{esc(gp)}">Get {name} on Google Play</a>')
-    if ap:
-        links.append(f'<a href="{esc(ap)}">Download {name} on the App Store</a>')
+    for store, host, listing_label, browse_label in stores:
+        listing = live_store_url(site, store, host)
+        url = listing or store_url(config_value(site, f"stores.{store}.storefrontUrl"), host)
+        if url:
+            label = listing_label if listing else browse_label
+            links.append(f'<a href="{esc(url)}">{label}</a>')
     if links:
         lines.append("<p>" + " &middot; ".join(links) + "</p>")
     lines.append(NS_END)

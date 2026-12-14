@@ -93,6 +93,7 @@
   display: inline-flex;
   color: var(--accent);
   text-decoration: none;
+  border-radius: var(--radius-chip);
 }
 
 .store-badge--compact {
@@ -102,21 +103,34 @@
 .store-badge__art {
   width: auto;
   height: var(--badge-height);
+  transition: opacity var(--transition);
 }
 
 .store-badge__text {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-2);
   min-height: var(--badge-height);
-  padding-inline: var(--space-4);
+  padding: var(--space-2) var(--space-4);
   border: 1px solid var(--rule);
   border-radius: var(--radius-chip);
   background: var(--surface);
   font-size: var(--fs-300);
   font-weight: 800;
+  line-height: 1.3;
+  transition: background-color var(--transition), border-color var(--transition);
 }
 
-.store-badge:hover {
+.store-badge__mark {
+  flex: none;
+}
+
+.store-badge:hover .store-badge__text {
+  border-color: var(--accent);
+  background: var(--raised);
+}
+
+.store-badge:hover .store-badge__art {
   opacity: 0.85;
 }
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import site from '../../config/site.config.json';
 import layout from '../../content/layout.json';
-import { storeLinks } from '../../lib/stores.js';
+import { hasLiveStoreListings } from '../../lib/stores.js';
 import Button from '../ui/Button.jsx';
 import Icon from '../ui/Icon.jsx';
 import Logo from '../ui/Logo.jsx';
@@ -12,12 +12,12 @@ export default function Header({ home = true }) {
   const [open, setOpen] = useState(false);
   const headerRef = useRef(null);
   const toggleRef = useRef(null);
-  const action = storeLinks.length ? layout.download : layout.research;
+  const action = hasLiveStoreListings ? layout.download : layout.research;
 
   useEffect(() => {
     if (!open) return undefined;
 
-    const desktop = window.matchMedia('(min-width: 860px)');
+    const desktop = window.matchMedia('(min-width: 920px)');
     const close = () => setOpen(false);
     const onKey = (event) => {
       if (event.key === 'Escape') {

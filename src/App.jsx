@@ -7,6 +7,7 @@ import Features from './components/sections/Features.jsx';
 import HowItWorks from './components/sections/HowItWorks.jsx';
 import Screens from './components/sections/Screens.jsx';
 import Why from './components/sections/Why.jsx';
+import Founder from './components/sections/Founder.jsx';
 import Trust from './components/sections/Trust.jsx';
 import Faq from './components/sections/Faq.jsx';
 import FinalCta from './components/sections/FinalCta.jsx';
@@ -23,6 +24,7 @@ export default function App() {
         <HowItWorks />
         <Screens />
         <Why />
+        <Founder />
         <Trust />
         <Faq />
         <FinalCta />

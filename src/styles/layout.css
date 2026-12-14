@@ -167,6 +167,7 @@ main:focus,
   font-size: var(--fs-300);
   font-weight: 700;
   text-decoration: none;
+  transition: background-color var(--transition), color var(--transition);
 }
 
 .nav__link:hover {
@@ -178,7 +179,13 @@ main:focus,
   margin-top: var(--space-2);
 }
 
-@media (min-width: 860px) {
+@media (max-width: 919px) and (prefers-reduced-motion: no-preference) {
+  .nav.is-open {
+    animation: enter-softly 180ms var(--ease-out) both;
+  }
+}
+
+@media (min-width: 920px) {
   .menu-toggle {
     display: none;
   }

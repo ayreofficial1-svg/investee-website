@@ -27,11 +27,15 @@
       "href": "#why"
     },
     {
+      "label": "Founder",
+      "href": "#founder"
+    },
+    {
       "label": "FAQ",
       "href": "#faq"
     }
   ],
   "stores": {
-    "groupLabel": "Download Investee"
+    "groupLabel": "App stores"
   }
 }

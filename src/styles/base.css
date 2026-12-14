@@ -126,6 +126,24 @@ textarea {
   border: 0;
 }
 
+@keyframes enter-softly {
+  from {
+    opacity: 0.8;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

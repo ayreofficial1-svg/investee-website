@@ -7,9 +7,9 @@ export default function StoreBadges({ size = 'large' }) {
 
   return (
     <ul className="store-badges" aria-label={layout.stores.groupLabel}>
-      {storeLinks.map(({ store, url }) => (
+      {storeLinks.map(({ store, url, isListing }) => (
         <li key={store}>
-          <StoreBadge store={store} url={url} size={size} />
+          <StoreBadge store={store} url={url} isListing={isListing} size={size} />
         </li>
       ))}
     </ul>

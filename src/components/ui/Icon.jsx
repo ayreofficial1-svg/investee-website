@@ -1,5 +1,11 @@
 const ICONS = {
   chart: <path d="M4 4v16h16M8 14l4-4 3 3 5-6" />,
+  'profile-silhouette': (
+    <g fill="currentColor" stroke="none">
+      <circle cx="12" cy="7.25" r="3.75" />
+      <path d="M4.5 20v-1.5a7.5 7.5 0 0 1 15 0V20z" />
+    </g>
+  ),
   bell: (
     <>
       <path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z" />

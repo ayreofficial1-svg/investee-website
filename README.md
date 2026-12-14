@@ -30,7 +30,7 @@ Raw inputs live in `assets-source/` (not deployed). Generated outputs are commit
 
 ## Configuration
 
-`src/config/site.config.json` holds the domain, launch status, store listings, support and legal contacts, publisher, Research Analyst details and home metadata. Keep unknown values marked with `[[NEEDS: description]]` and store URLs set to `null` until the listings exist. The download section, store badges and JavaScript-free store links appear from configured store listings when `launchStatus` is `"live"`. The Research Analyst identity appears after the name, registration number and validity have been supplied.
+`src/config/site.config.json` holds the domain, launch status, store listings, support and legal contacts, publisher, Research Analyst details and home metadata. Leave each store’s listing `url` set to `null` until the listing exists. The public store links open the configured `storefrontUrl` while a listing is pending. Each link switches to the app’s listing once its `url` is supplied and `launchStatus` is `"live"`. The Research Analyst identity appears after the name, registration number and validity have been supplied.
 
 ## Content schemas (`src/content/*.json`)
 
@@ -44,6 +44,7 @@ Homepage copy and section labels live in the content files.
 | `how-it-works.json` | `{ heading, steps: [{ title, description }] }` |
 | `screens.json` | `{ heading, items: [{ id, title, caption, stem, alt }] }` |
 | `why.json` | `{ heading, items: [{ icon, title, description }] }` |
+| `founder.json` | Founder name and role. Set `portrait` to the site path of the headshot after adding the file to `public/`. |
 | `trust.json` | Research limits, risk notice, optional analyst details and legal links |
 | `access.json` | `{ heading, body }` |
 | `faq.json` | Questions, answers and optional links. Set `requiresLegalLink` for answers that depend on a published document |
@@ -97,7 +98,7 @@ Official badges live in `src/assets/badges/` as `google-play.svg` or `.png` and 
 - Once `siteUrl` is real: the home page is indexable (canonical, `og:*`, `twitter:*`, JSON-LD `SoftwareApplication` with no rating, offer, review or price data). A legal page is indexable only when every config value it uses is supplied; the others stay `noindex` and out of the sitemap. `404.html` is always `noindex`.
 - JSON-LD adds `publisher` once `publisher.legalName` is supplied. The iOS smart app banner requires a live App Store listing and a numeric `stores.appStore.appId`.
 - `npm run og` generates `public/og-image.png` from the Investee mark and light palette. Commit the generated file.
-- The HTML shells and web manifest use the app’s light background for browser chrome. The home page’s JavaScript-free fallback lists store links once their URLs are configured and `launchStatus` is `"live"`.
+- The HTML shells and web manifest use the app’s light background for browser chrome. The home page’s JavaScript-free fallback uses the same storefront and live listing destinations.
 
 ### Security headers
 

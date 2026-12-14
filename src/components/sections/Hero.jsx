@@ -1,17 +1,18 @@
 import hero from '../../content/hero.json';
 import features from '../../content/features.json';
 import { screenshot } from '../../lib/images.js';
-import { storeLinks } from '../../lib/stores.js';
+import { hasLiveStoreListings } from '../../lib/stores.js';
 import { raIdentityResolved } from '../../lib/ra.js';
 import Container from '../layout/Container.jsx';
 import Button from '../ui/Button.jsx';
 import DeviceFrame from '../ui/DeviceFrame.jsx';
 import Icon from '../ui/Icon.jsx';
 import Logo from '../ui/Logo.jsx';
+import StoreBadges from '../ui/StoreBadges.jsx';
 
 export default function Hero() {
   const shot = hero.screenshot ? screenshot(hero.screenshot.stem) : null;
-  const primary = storeLinks.length ? hero.downloadAction : hero.primaryAction;
+  const primary = hasLiveStoreListings ? hero.downloadAction : hero.primaryAction;
   const highlights = features.items.filter((item) => item.preview);
 
   return (
@@ -28,6 +29,7 @@ export default function Hero() {
             </Button>
             <a className="text-link" href={hero.secondaryAction.href}>{hero.secondaryAction.label}</a>
           </div>
+          {hasLiveStoreListings ? null : <StoreBadges size="compact" />}
           <p className="hero__micro">{hero.microcopy}</p>
         </div>
         {shot ? (

@@ -9,8 +9,8 @@
   "siteUrl": "[[NEEDS: production domain]]",
   "launchStatus": "coming-soon",
   "stores": {
-    "googlePlay": { "url": null },
-    "appStore": { "url": null, "appId": null }
+    "googlePlay": { "url": null, "storefrontUrl": "https://play.google.com/store/apps" },
+    "appStore": { "url": null, "appId": null, "storefrontUrl": "https://apps.apple.com/in/iphone/apps" }
   },
   "contact": {
     "supportEmail": "support@ayrescanner.app",
