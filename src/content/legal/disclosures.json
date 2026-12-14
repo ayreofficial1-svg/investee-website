@@ -1,0 +1,90 @@
+{
+  "slug": "disclosures",
+  "description": "Research Analyst registration details and disclosures for Investee.",
+  "title": "Research Analyst information",
+  "intro": "The registration details for the SEBI-registered Research Analyst behind this app.",
+  "showLastUpdated": true,
+  "sections": [
+    {
+      "heading": "Registration",
+      "paragraphs": [],
+      "bullets": [
+        "Research Analyst: {{ra.name}}",
+        "SEBI registration number: {{ra.registrationNumber}}",
+        "Validity: {{ra.registrationValidity}}",
+        "RAASB enlistment: {{ra.raasbEnlistment}}",
+        "NISM certification: {{ra.nismCertification}}",
+        "Address: {{ra.address}}",
+        "Contact: {{ra.email}}, {{ra.phone}}",
+        "Other SEBI registrations: {{legal.otherRegistrations}}"
+      ],
+      "closing": [
+        "Registration granted by SEBI, enlistment with RAASB and certification from NISM in no way guarantee the performance of the Research Analyst or provide any assurance of returns to investors.",
+        "Investments in the securities market are subject to market risks. Read all the related documents carefully before investing."
+      ]
+    },
+    {
+      "heading": "Nature of the business",
+      "paragraphs": [
+        "The Research Analyst publishes research reports and recommendations on listed securities. The Research Analyst does not execute trades, hold client money or securities, or manage portfolios, and is not a broker or investment adviser through this app."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "How research is produced",
+      "paragraphs": [
+        "Recommendations come from the Research Analyst’s own research process. It combines rule-based screening of price and volume data of listed Indian equities with the Research Analyst’s review and judgement, and recommendations are published only after that review. The detailed parameters are proprietary and are not published. Each recommendation carries a rationale, and the Research Analyst keeps a record of the basis for it as SEBI requires.",
+        "Research is based on publicly available information. Recommendations are made independently and are not influenced by any company covered."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "Use of artificial intelligence",
+      "paragraphs": ["{{legal.aiDisclosure}}"],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "Financial interest and conflicts of interest",
+      "paragraphs": [
+        "The Research Analyst, and persons associated with the Research Analyst, may hold or may have held positions in, or may have traded in, securities mentioned in the app. {{legal.holdingsDisclosure}}",
+        "The Research Analyst follows SEBI’s conflict-of-interest and trading-restriction requirements for research analysts, which include restrictions on dealing in a security around the publication of research on it. The Research Analyst aims to identify, disclose and avoid or manage conflicts of interest.",
+        "{{legal.compensationDisclosure}}"
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "Disciplinary history",
+      "paragraphs": ["{{legal.disciplinaryHistory}}"],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "Records, audit and fairness",
+      "paragraphs": [
+        "The Research Analyst maintains the records SEBI requires, including the rationale for recommendations and records of client communications, and is subject to the annual audit and periodic reporting SEBI requires of research analysts. Research is distributed to all users without discrimination, and the Research Analyst does not selectively give advance information to any user."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "Performance information",
+      "paragraphs": [
+        "Information about past recommendations is shown only as a record of those recommendations. It is not an advertisement of future returns, a guarantee, or a measure of what you would earn. See the Risk Disclosure."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "Not investment advice",
+      "paragraphs": [
+        "Nothing in the app is a personalised recommendation or a representation that any investment or strategy suits your circumstances, and nothing in it is legal, tax or accounting advice. It is not an offer or solicitation to buy or sell securities."
+      ],
+      "bullets": [],
+      "closing": []
+    }
+  ]
+}

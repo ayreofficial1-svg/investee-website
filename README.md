@@ -46,7 +46,7 @@ All copy is data. Components never hard-code text.
 | `access.json` | `{ heading, body }` |
 | `faq.json` | `{ heading, items: [{ question, answer, links?, requiresRegistration?, answerUnregistered? }] }` |
 | `cta.json` | `{ heading, body, contactLabel }` |
-| `legal/*.json` | Phase 5: `{ title, lastUpdated, blocks: [{ type: "h2" | "p" | "ul", … }] }` |
+| `legal/*.json` | See "Phase 5 notes" below: `{ slug, description, title, intro, showLastUpdated, sections: [{ heading?, paragraphs, bullets, closing }] }`; `{{path}}` tokens resolve from `site.config.json` |
 | `images.manifest.json` | Generated: `{ "file.webp": { width, height } }` |
 
 ## Cloudflare Pages
@@ -79,3 +79,13 @@ All copy is data. Components never hard-code text.
 
 - RA details (`ra.*` in `site.config.json`) appear in the Trust section and footer only once name, SEBI registration number and validity are all supplied; in development they always show, flagged.
 - Contact email shows only once `contact.supportEmail` is supplied.
+
+## Phase 5 notes: legal pages
+
+- Pages: `/terms/`, `/privacy/`, `/risk-disclosure/`, `/disclosures/` (Research Analyst information), `/mitc/`, `/investor-charter/`, `/grievance/`, plus `404.html`. Each has its own HTML shell (`<dir>/index.html`) and is listed in `vite.config.js`.
+- Text lives in `src/content/legal/<slug>.json`, copied verbatim from `lib/legal/legal_content.dart` in the app. Document shape: `{ slug, description, title, intro, showLastUpdated, sections: [{ heading?, paragraphs[], bullets[], closing[] }] }`. `grievance.json` has `{ title, intro, steps: [{ heading, paragraphs[], contacts: [{ label, value, kind: "email" | "phone" | "link" | "text", href? }] }], extra: [{ heading, paragraphs[] }] }`.
+- Values the app took from `legal_config.dart` are `{{path}}` tokens (for example `{{ra.name}}`, `{{legal.feeStatement}}`) filled from `src/config/site.config.json` (`ra.*`, `contact.*`, `legal.*`). Fill them there; do not edit the legal text.
+- Still-unresolved values show as highlighted `[[NEEDS: …]]` text on the legal pages (never hidden).
+- `src/content/legal/_index.json` lists each page and the config paths it uses (`tokens`). If you add a `{{path}}` to a legal JSON file, add it to that page's `tokens`.
+- Publishing rule: a page with an unresolved value ships with `<meta name="robots" content="noindex">` in its shell and is not linked from the footer or the "other legal pages" list in production. When every value of a page is supplied, remove its `noindex` meta and its entry in `NOINDEX_PAGES` in `scripts/generate_seo_files.py`.
+- Not mirrored: the monthly complaint-data table (time-sensitive; supply current data to add it) and the account-deletion page (M15, not confirmed).

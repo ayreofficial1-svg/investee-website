@@ -1,0 +1,93 @@
+{
+  "slug": "risk-disclosure",
+  "description": "Risk Disclosure: the risks of investing in securities and of using research signals.",
+  "title": "Risk Disclosure",
+  "intro": "Investments in the securities market are subject to market risks. Read all the related documents carefully before investing. Registration granted by SEBI, enlistment with RAASB and certification from NISM in no way guarantee the performance of the Research Analyst or provide any assurance of returns to investors.",
+  "showLastUpdated": true,
+  "sections": [
+    {
+      "heading": "Market risk",
+      "paragraphs": [
+        "The value of securities rises and falls. You can lose some or all of the money you invest, and in leveraged products such as futures and options you can lose more than you put in. Invest only money you can afford to lose."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "Signals are research, not certainty",
+      "paragraphs": [],
+      "bullets": [
+        "A signal is the Research Analyst’s view at the time it was added. It may prove wrong. No method of analysis, however carefully applied, predicts markets reliably.",
+        "Entry, exit (target) and stop-loss levels are indicative. The price may never reach an entry or target level, or may move through it quickly.",
+        "A stop-loss limits risk only if it is executed. Gaps at the open, trading halts, circuit limits, low liquidity and fast markets can cause execution far from the level shown, with larger losses than planned.",
+        "Signals are general research and are not matched to your circumstances. A stock that suits one investor may not suit another.",
+        "Positions concentrated in few stocks, or taken without following the stop-loss, carry greater risk."
+      ],
+      "closing": []
+    },
+    {
+      "heading": "Derivatives (futures and options)",
+      "paragraphs": [
+        "Some entries in the Weekly Report may describe trades in options or other derivatives. Derivatives are leveraged and complex, can lose value very quickly, and options can expire worthless. SEBI’s own studies have found that a large majority of individual traders in equity derivatives incurred net losses. A derivative trade described in the app is not an offer or invitation to trade it, and may not suit you."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "Weekly Report and past results",
+      "paragraphs": [],
+      "bullets": [
+        "The Weekly Report shows results of past recommendations. Past performance is not indicative of future results.",
+        "Figures are per share and before brokerage, taxes, charges and slippage. Your own results would differ depending on when and at what price you entered and exited, and whether you acted at all.",
+        "The Weekly Report covers the period shown only and does not represent the return of any user, portfolio or strategy.",
+        "{{legal.weeklyReportScope}}"
+      ],
+      "closing": []
+    },
+    {
+      "heading": "Historical and back-tested information",
+      "paragraphs": [
+        "The Research Analyst may test ideas on historical data. Such tests are hypothetical: they are built with hindsight, ignore costs and the effect of real-time trading, and do not represent actual trading. Historical or back-tested results, if ever shown, are not actual performance and are no guide to future results."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "Notes and articles",
+      "paragraphs": [],
+      "bullets": [
+        "Market notes and educational articles are general information and are not recommendations to buy or sell."
+      ],
+      "closing": []
+    },
+    {
+      "heading": "Technology risk",
+      "paragraphs": [
+        "Apps, networks, servers and third-party services can fail or be delayed. Notifications may arrive late or not at all, and the content you see may be out of date. Always check the current position before acting."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "Other risks",
+      "paragraphs": [],
+      "bullets": [
+        "Liquidity risk: you may be unable to sell at a fair price or at all.",
+        "Company and sector risk: results, news, regulation or fraud can change a stock’s value suddenly.",
+        "Tax and costs: brokerage, taxes and other charges reduce returns.",
+        "Behavioural risk: acting on tips, rumours or fear of missing out often leads to losses. Beware of anyone who guarantees returns."
+      ],
+      "closing": []
+    },
+    {
+      "heading": "Protect yourself",
+      "paragraphs": [],
+      "bullets": [
+        "Deal only with SEBI-registered intermediaries and check the registration on SEBI’s website.",
+        "Never share your trading, demat or bank passwords or OTPs. Never give money to a Research Analyst for investing.",
+        "Report any assured-return offer to SEBI."
+      ],
+      "closing": []
+    }
+  ]
+}

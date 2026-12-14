@@ -231,7 +231,7 @@ main:focus {
 }
 @media (min-width: 768px) {
   .site-footer__top {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr auto auto;
     gap: var(--space-8);
   }
 }

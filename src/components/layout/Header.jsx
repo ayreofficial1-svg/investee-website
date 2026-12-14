@@ -6,7 +6,9 @@ import Icon from '../ui/Icon.jsx';
 import Logo from '../ui/Logo.jsx';
 import Container from './Container.jsx';
 
-export default function Header() {
+/** home=false on other pages: in-page anchors and the brand link point back to the home page. */
+export default function Header({ home = true }) {
+  const base = home ? '' : '/';
   const [open, setOpen] = useState(false);
   const headerRef = useRef(null);
   const toggleRef = useRef(null);
@@ -52,7 +54,7 @@ export default function Header() {
   return (
     <header className="site-header" ref={headerRef}>
       <Container className="site-header__bar">
-        <a className="brand" href="#top" aria-label={layout.homeLabel}>
+        <a className="brand" href={home ? '#top' : '/'} aria-label={layout.homeLabel}>
           <Logo width={48} />
           <span className="brand__name">{site.name}</span>
         </a>
@@ -66,19 +68,19 @@ export default function Header() {
           <ul className="nav__list">
             {layout.nav.map((item) => (
               <li key={item.href}>
-                <a className="nav__link" href={item.href} onClick={close}>
+                <a className="nav__link" href={`${base}${item.href}`} onClick={close}>
                   {item.label}
                 </a>
               </li>
             ))}
           </ul>
-          <Button href="#download" size="sm" className="nav__cta" onClick={close}>
+          <Button href={`${base}#download`} size="sm" className="nav__cta" onClick={close}>
             {layout.downloadLabel}
           </Button>
         </nav>
 
         <div className="site-header__actions">
-          <Button href="#download" size="sm" className="header-cta">
+          <Button href={`${base}#download`} size="sm" className="header-cta">
             {layout.downloadLabel}
           </Button>
           <button

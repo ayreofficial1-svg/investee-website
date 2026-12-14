@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "terms",
+    "href": "/terms/",
+    "title": "Terms and Conditions",
+    "group": "Using Investee",
+    "summary": "The terms for using this app",
+    "tokens": [
+      "contact.grievanceEmail",
+      "legal.feeStatement",
+      "legal.jurisdictionCity",
+      "legal.lastUpdated",
+      "legal.weeklyReportScope",
+      "ra.address",
+      "ra.email",
+      "ra.name",
+      "ra.phone",
+      "ra.registrationNumber"
+    ]
+  },
+  {
+    "slug": "privacy",
+    "href": "/privacy/",
+    "title": "Privacy Policy",
+    "group": "Using Investee",
+    "summary": "How your information is handled",
+    "tokens": [
+      "contact.privacyEmail",
+      "legal.hostingRegion",
+      "legal.lastUpdated",
+      "ra.address",
+      "ra.name",
+      "ra.registrationNumber"
+    ]
+  },
+  {
+    "slug": "risk-disclosure",
+    "href": "/risk-disclosure/",
+    "title": "Risk Disclosure",
+    "group": "Using Investee",
+    "summary": "The risks of investing in securities",
+    "tokens": ["legal.lastUpdated", "legal.weeklyReportScope"]
+  },
+  {
+    "slug": "disclosures",
+    "href": "/disclosures/",
+    "title": "Research Analyst information",
+    "group": "Research Analyst",
+    "summary": "Our registration details and standard disclaimer",
+    "tokens": [
+      "legal.aiDisclosure",
+      "legal.compensationDisclosure",
+      "legal.disciplinaryHistory",
+      "legal.holdingsDisclosure",
+      "legal.lastUpdated",
+      "legal.otherRegistrations",
+      "ra.address",
+      "ra.email",
+      "ra.name",
+      "ra.nismCertification",
+      "ra.phone",
+      "ra.raasbEnlistment",
+      "ra.registrationNumber",
+      "ra.registrationValidity"
+    ]
+  },
+  {
+    "slug": "mitc",
+    "href": "/mitc/",
+    "title": "Most Important Terms and Conditions",
+    "group": "Research Analyst",
+    "summary": "The MITC for research services",
+    "tokens": ["legal.feeStatement", "legal.lastUpdated"]
+  },
+  {
+    "slug": "investor-charter",
+    "href": "/investor-charter/",
+    "title": "Investor Charter",
+    "group": "Research Analyst",
+    "summary": "Your rights and our duties as an analyst",
+    "tokens": ["legal.lastUpdated"]
+  },
+  {
+    "slug": "grievance",
+    "href": "/grievance/",
+    "title": "Grievance redressal",
+    "group": "Research Analyst",
+    "summary": "How to make a complaint, step by step",
+    "tokens": [
+      "contact.grievanceEmail",
+      "contact.grievancePhone",
+      "contact.privacyEmail",
+      "contact.raasbComplaintEmail",
+      "ra.address",
+      "ra.name"
+    ]
+  }
+]

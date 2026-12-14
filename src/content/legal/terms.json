@@ -1,0 +1,173 @@
+{
+  "slug": "terms",
+  "description": "Terms and Conditions for the Investee app and its research content.",
+  "title": "Terms and Conditions",
+  "intro": "These Terms and Conditions govern your use of the Investee app and the research content in it. Please read them with the Risk Disclosure, the Most Important Terms and Conditions (MITC) and the Privacy Policy, all available under Legal in your Profile. By creating an account, signing in or using the app you confirm that you have read and accepted them.",
+  "showLastUpdated": true,
+  "sections": [
+    {
+      "heading": "1. Who provides this service",
+      "paragraphs": [
+        "Investee is operated by {{ra.name}}, an individual registered with the Securities and Exchange Board of India (SEBI) as a Research Analyst under the SEBI (Research Analysts) Regulations, 2014, registration number {{ra.registrationNumber}}. In these Terms, “the Research Analyst”, “the RA” and “Investee” mean that individual acting as sole proprietor of the Investee service. No company, LLP or partnership is involved.",
+        "Registered address: {{ra.address}}. Contact: {{ra.email}}, {{ra.phone}}."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "2. What the app provides",
+      "paragraphs": ["The app is a research service. It gives you:"],
+      "bullets": [
+        "Signals: research recommendations on listed Indian equities, each with a short rationale and, where published, indicative entry, exit (target) and stop-loss price levels, a direction (bullish or bearish) and the date it was added.",
+        "Weekly Report: a record of recommendations that were closed during a week, showing entry and exit prices, the outcome (target or stop-loss) and the resulting return per share.",
+        "Market Insight: short written notes from the Research Analyst.",
+        "Learn: educational articles about markets and investing.",
+        "Alerts: in-app and push notifications about new signals and other messages from the Research Analyst."
+      ],
+      "closing": []
+    },
+    {
+      "heading": "3. What the app does not provide",
+      "paragraphs": [],
+      "bullets": [
+        "The app does not execute trades, place orders, hold money or securities, or operate your trading or demat account. The Research Analyst cannot carry out any trade on your behalf.",
+        "The app is not a broker, a portfolio manager or an investment adviser, and does not provide personalised investment advice. Research is published for all users alike and is not prepared for your personal financial situation, goals or risk appetite.",
+        "The app does not offer, and the Research Analyst does not promise, any assured, guaranteed or fixed return, or any risk-free investment. Such schemes are prohibited by law.",
+        "The Research Analyst will never ask you for the login credentials or OTPs of your trading, demat or bank account, or for money to be transferred to the Research Analyst for investing."
+      ],
+      "closing": []
+    },
+    {
+      "heading": "4. Eligibility and your account",
+      "paragraphs": [],
+      "bullets": [
+        "You must be an adult (18 or over) and legally able to enter into a contract in India.",
+        "You create your own account in the app with your name, e-mail address and a password, and sign in with your e-mail and password. Give accurate details. Your password is personal to you; do not share it. You are responsible for activity under your account.",
+        "Verifying your e-mail address is requested but is not currently required to use the app. This may change, in which case the app will tell you.",
+        "Tell the Research Analyst promptly if you think your account has been compromised, change your password, and keep your contact details up to date.",
+        "The app is intended for use in India and concerns securities listed on Indian exchanges."
+      ],
+      "closing": []
+    },
+    {
+      "heading": "5. How to use the research",
+      "paragraphs": [
+        "Recommendations are one input to your own decision. Before acting you should read the rationale, consider your own objectives, finances and risk tolerance, and where needed take advice from a qualified professional. Any investment you make is your own decision and at your own risk.",
+        "Price levels shown with a signal (entry, exit/target, stop-loss) are indicative research levels, not orders and not promises that the price will reach them. Markets can gap, halt or hit circuit limits, so a stop-loss may not be executed at the level shown."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "6. Signals, updates and withdrawal",
+      "paragraphs": [],
+      "bullets": [
+        "A signal is shown only while it is active. The Research Analyst may change, close, withdraw or replace a signal at any time, and an updated or withdrawn signal may not always be accompanied by a notification. Check the app before you act.",
+        "The date shown against a signal is the date it was added to the app. Prices move after publication, so a level that was reasonable when published may no longer be.",
+        "Notifications depend on your device, network and settings and may be delayed or not delivered. Do not rely on a notification alone."
+      ],
+      "closing": []
+    },
+    {
+      "heading": "7. Weekly Report and past results",
+      "paragraphs": [
+        "The Weekly Report records recommendations that were closed in the period shown, with entry and exit prices and outcomes as recorded by the Research Analyst. {{legal.weeklyReportScope}}",
+        "Returns shown are per share, before brokerage, taxes, charges and slippage, and do not represent what any user earned. Past results are not an indication of future performance. See the Risk Disclosure for more."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "8. Third-party content",
+      "paragraphs": [
+        "The app does not show live or delayed market prices, index levels or similar market data. Entry, exit and stop-loss levels are typed by the Research Analyst when a recommendation is published. Company logos are bundled with the app with attribution to AllInvestView."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "9. Fees",
+      "paragraphs": [
+        "{{legal.feeStatement}}",
+        "No payment is collected inside the app. Any fee is paid only through banking channels (cheque, online bank transfer, UPI and similar); cash is not accepted. Fees for individual and HUF clients are subject to the limits set by SEBI. See the MITC for details."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "10. Acceptable use and confidentiality of content",
+      "paragraphs": ["Research is provided for your own use. You must not:"],
+      "bullets": [
+        "copy, forward, publish, sell or share signals, reports or other app content with others, including on social media or messaging groups;",
+        "present the content as your own research or use it to offer research or advisory services to others;",
+        "attempt to access accounts, systems or data you are not authorised to use, interfere with the app or its servers, or reverse engineer the app or its backend;",
+        "use automated tools to scrape or collect content from the app."
+      ],
+      "closing": []
+    },
+    {
+      "heading": "11. Intellectual property",
+      "paragraphs": [
+        "The app, its design, software, research content and the Investee name and mark belong to the Research Analyst or its licensors and are protected by law. You receive a personal, non-exclusive, non-transferable right to view the content in the app for your own use for as long as your access continues. Third-party names, logos and data remain the property of their owners."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "12. Suspension and ending access",
+      "paragraphs": [
+        "You may stop using the app at any time and may ask for your account to be closed (see the Privacy Policy). The Research Analyst may suspend or end access if these Terms are breached, if required by law or a regulator, or if the service is changed or discontinued. Where fees have been paid for a period not yet delivered, any refund will follow the terms agreed with you and applicable SEBI requirements."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "13. Liability",
+      "paragraphs": [
+        "Investments in securities are subject to market risk, and losses can result from following or not following any recommendation. To the extent permitted by law, the Research Analyst is not liable for losses that arise from market movements, from your investment decisions, or from delays, interruptions or errors in data, networks, devices or third-party services outside the Research Analyst’s reasonable control.",
+        "Nothing in these Terms excludes or limits liability for fraud or wilful misconduct, or any duty or liability the Research Analyst has under the SEBI Act, the SEBI (Research Analysts) Regulations, 2014 or other law that cannot lawfully be excluded, and nothing here limits your right to complain to SEBI or to seek remedies before the appropriate forum.",
+        "The service is provided on an “as available” basis. The Research Analyst does not guarantee that the app will be uninterrupted or error-free."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "14. Privacy",
+      "paragraphs": [
+        "How personal data is handled is set out in the Privacy Policy, which forms part of these Terms."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "15. Complaints and dispute resolution",
+      "paragraphs": [
+        "If you have a complaint, first write to the Research Analyst at {{contact.grievanceEmail}}. The Research Analyst will try to resolve it quickly and in any case within the period SEBI prescribes. If you are not satisfied you can escalate through SEBI’s SCORES portal and the SMART ODR (online dispute resolution) portal. The Grievance Redressal screen under Legal gives the full steps. Nothing in these Terms prevents you from using these routes."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "16. Governing law",
+      "paragraphs": [
+        "These Terms are governed by the laws of India. Subject to the dispute resolution routes above and to any right you have to approach a consumer or other forum with jurisdiction over you, the courts at {{legal.jurisdictionCity}} have jurisdiction."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "17. Changes to these Terms",
+      "paragraphs": [
+        "The Terms may be updated, for example when the law or SEBI’s requirements change or the service changes. The date of the latest version is shown at the top. Material changes will be notified in the app. If you keep using the app after a change, you accept the updated Terms; if you do not agree, stop using the app and ask for your account to be closed."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "18. Contact",
+      "paragraphs": ["{{ra.name}}, {{ra.address}}. E-mail {{ra.email}}. Phone {{ra.phone}}."],
+      "bullets": [],
+      "closing": []
+    }
+  ]
+}

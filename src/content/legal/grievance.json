@@ -1,0 +1,52 @@
+{
+  "slug": "grievance",
+  "description": "Grievance redressal: how to complain about the Investee research service, step by step, through the Research Analyst, SEBI SCORES and SMART ODR.",
+  "title": "Grievance redressal",
+  "intro": "If you have a complaint about the research service, follow these steps in order. You do not have to pay to complain.",
+  "steps": [
+    {
+      "heading": "Step 1: the Research Analyst",
+      "paragraphs": [
+        "Write or call first. The Research Analyst will strive to resolve the complaint immediately and not later than 21 days from receiving it. Please include the e-mail address of your account, what happened and what you would like done."
+      ],
+      "contacts": [
+        { "label": "Complaints e-mail", "value": "{{contact.grievanceEmail}}", "kind": "email" },
+        { "label": "Complaints phone", "value": "{{contact.grievancePhone}}", "kind": "phone" },
+        { "label": "{{ra.name}}", "value": "{{ra.address}}", "kind": "text" }
+      ]
+    },
+    {
+      "heading": "Step 2: SEBI SCORES",
+      "paragraphs": [
+        "If you are not satisfied, or have had no reply in 21 days, lodge the complaint on SEBI’s SCORES portal (SCORES 2.0). SCORES first routes a complaint about a Research Analyst to RAASB for review, and then to SEBI if still unresolved. You can also write to RAASB at {{contact.raasbComplaintEmail}}."
+      ],
+      "contacts": [
+        { "label": "Open the SCORES portal", "value": "scores.sebi.gov.in", "kind": "link", "href": "https://scores.sebi.gov.in" },
+        { "label": "SEBI investor helpline", "value": "1800 22 7575 / 1800 266 7575", "kind": "text" }
+      ]
+    },
+    {
+      "heading": "Step 3: SMART ODR",
+      "paragraphs": [
+        "If the matter is still not resolved, you can use the SMART ODR (Online Dispute Resolution) portal for online conciliation or arbitration."
+      ],
+      "contacts": [
+        { "label": "Open the SMART ODR portal", "value": "smartodr.in", "kind": "link", "href": "https://smartodr.in" }
+      ]
+    }
+  ],
+  "extra": [
+    {
+      "heading": "Write to SEBI",
+      "paragraphs": [
+        "Office of Investor Assistance and Education, Securities and Exchange Board of India, SEBI Bhavan, Plot No. C4-A, G Block, Bandra-Kurla Complex, Bandra (East), Mumbai – 400 051"
+      ]
+    },
+    {
+      "heading": "Complaints about personal data",
+      "paragraphs": [
+        "For privacy requests and complaints about your personal data, write to {{ra.name}} at {{contact.privacyEmail}}. See the Privacy Policy for your rights and for further complaint routes."
+      ]
+    }
+  ]
+}

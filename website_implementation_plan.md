@@ -875,13 +875,25 @@ One `h1` per page; logical heading order; focus visible; keyboard path through a
 - **Remaining for next phases:** Phases 5-6 as planned.
 
 ### Phase 5 — Legal and policy pages
-- **Status:** Not started
-- **Legal documents found in the app's Legal hub:** —
-- **Mirrored / deferred (with reason):** —
-- **Files created / modified:** —
-- **Decisions made / deviations:** —
-- **Open owner items:** —
-- **Remaining for next phases:** —
+- **Status:** Code complete, awaiting owner acceptance (14 Dec 2026). Nothing built, run or tested by the implementer.
+- **Legal documents found in the app's Legal hub (`legal_hub_screen.dart`):** Using Investee: Terms and Conditions, Privacy Policy, Risk Disclosure. Research Analyst: Registration and disclosures (screen "Research Analyst information"), Most Important Terms and Conditions (MITC), Investor Charter. Outside the hub: Grievance redressal (`grievance_screen.dart`, under Help on Profile) and the FAQ (already on the home page, Phase 4).
+- **Mirrored / deferred (with reason):** Mirrored: all six hub documents and Grievance redressal (7 pages). Deferred: monthly complaint-data table (time-sensitive, no data supplied); account-deletion page (M15 unconfirmed, and the app has no in-app route for it).
+- **Files created / modified:**
+  - New: `{privacy,terms,risk-disclosure,disclosures,mitc,investor-charter,grievance}/index.html`, `404.html`; `src/content/legal/{terms,privacy,risk-disclosure,disclosures,mitc,investor-charter,grievance}.json`, `src/content/legal/_index.json`, `src/content/legal/_ui.json`; `src/components/legal/{LegalShell,LegalPage,GrievancePage,LegalBlocks}.jsx`; `src/lib/legal.js`.
+  - Modified: `vite.config.js`, `src/main.jsx` (lazy page and document chunks), `src/styles/{legal,layout}.css`, `src/components/layout/{Header,Footer}.jsx` (`home` prop, legal links), `src/content/footer.json`, `src/config/site.config.json` (new `legal.*` block), `scripts/generate_seo_files.py`, `README.md`, this plan.
+- **Decisions made / deviations:**
+  - **Verbatim text:** documents were transcribed by hand from `legal_content.dart`; wording, numbering and order unchanged, including references that only make sense in the app ("under Legal in your Profile", "the Grievance Redressal screen under Legal"). **Flagged for the owner:** these in-app references read oddly on the website; the implementer did not reword them.
+  - **Placeholders:** Dart constants became `{{path}}` tokens resolved from `site.config.json`; new `legal.*` fields added (last updated, jurisdiction city, fee statement, Weekly Report scope, holdings, compensation, disciplinary history, AI disclosure, other registrations, hosting region), all `[[NEEDS: …]]`. No value was filled by the implementer. Unresolved text is always visible (highlighted) on legal pages, never hidden.
+  - **Publishing rule:** all pages currently ship `noindex` and are excluded from the sitemap; in production the footer and "other legal pages" list link only to pages with no unresolved config value (computed from `_index.json` tokens). All links are shown in development. Phase 6 `check_release.py` must verify this.
+  - **Extra pages:** `/mitc/` and `/investor-charter/` added beyond the plan's list, because both are in the app's Legal hub. The RA page uses the slug `/disclosures/` (the home FAQ already links there) and the app screen's title.
+  - **Canonical URL:** not added to the shells until the domain is known (M7); each shell has a comment marking the line to add in Phase 6.
+  - **Conflicts found in app text (not changed):** Terms s.2/s.7, Risk and MITC say the Weekly Report records recommendations "closed" in a week, while the owner stated it shows stocks recommended during the week (M12). Terms s.9 and MITC item 2 depend on `feeStatement`, while the site Access section says subscriptions are bought through the stores; the owner should reconcile the fee statement with the store subscription model. Privacy s.6 says fonts may load from Google's servers; the website self-hosts its fonts (the app text is unchanged).
+  - **Grievance page:** steps (analyst, SCORES, SMART ODR), SEBI address and personal-data complaint note mirrored; contacts become mailto/tel links once supplied; SEBI helpline numbers and portal URLs copied from the app and not re-verified (see `LEGAL_NOTES.md` item 5).
+  - **"Mirrors the app" note (item 9):** omitted, wording not approved.
+  - **Architecture:** `main.jsx` now loads each page type and each legal document as a lazy chunk, so the home page does not download legal text. `404.html` is static (no JavaScript), uses the shared token stylesheets and a `noindex` meta.
+  - Header and Footer take a `home` prop; on other pages in-page links point to `/#section`.
+- **Open owner items:** M11 (all legal values listed above, incl. last-updated date); M9 (contact emails, RAASB email, grievance phone); M8 (RA identity, NISM/RAASB details); M12 and M10 reconciliation as above; M13 (AI statement); M15 (account deletion); decision on the in-app wording references; review `LEGAL_NOTES.md` section B with a securities lawyer.
+- **Remaining for next phases:** Phase 6 as planned (canonical/OG metadata, release guard incl. noindex/sitemap/footer-link checks, CSP, audits, deployment).
 
 ### Phase 6 — SEO, performance, accessibility, release and launch
 - **Status:** Not started

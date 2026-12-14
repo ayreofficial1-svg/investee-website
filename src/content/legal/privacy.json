@@ -1,0 +1,132 @@
+{
+  "slug": "privacy",
+  "description": "Privacy Policy: what personal data the Investee app handles, why, who sees it and your rights.",
+  "title": "Privacy Policy",
+  "intro": "This policy explains what personal data the Investee app handles, why, who sees it, how long it is kept, and the choices and rights you have. It is written to meet India’s Digital Personal Data Protection Act, 2023 and the rules made under it, as they come into force, and other applicable Indian law.",
+  "showLastUpdated": true,
+  "sections": [
+    {
+      "heading": "1. Who is responsible",
+      "paragraphs": [
+        "{{ra.name}}, an individual SEBI-registered Research Analyst ({{ra.registrationNumber}}) operating Investee as a sole proprietor, decides why and how your personal data is handled and is the “Data Fiduciary”. Address: {{ra.address}}.",
+        "Privacy contact: {{ra.name}}, {{contact.privacyEmail}}."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "2. What data is handled",
+      "paragraphs": ["The app is designed to collect as little as possible."],
+      "bullets": [
+        "Account data: the name, e-mail address and password you give when you register. Accounts are provided by Google Firebase Authentication. Your password is stored by Firebase in protected form; the Research Analyst and the app’s server do not see or store it. Whether your e-mail address is verified is also recorded. If you edit your profile name, the new name is saved on your account.",
+        "Sign-in session: while you are signed in, the app keeps a sign-in on your device and sends a short-lived token with its requests so the server can confirm you are a signed-in user. The server reads the token but does not store your account details.",
+        "E-mails from the service: Firebase sends the e-mail verification and password-reset messages you request.",
+        "Notification data: if push notifications are on, your device’s Firebase Cloud Messaging token, the platform (Android or iOS), the app version, and the times it was registered and last seen. The token is stored on the server together with an internal account identifier, so notifications can be tied to a signed-in account, but not with your name or e-mail address.",
+        "Data kept on your device: your settings (alerts, text size, theme), a list of alerts the app has recorded, which signals you have seen, and cached research content (recommendations, articles, notes and reports) so screens load quickly. Alerts, seen-signal records and cached articles are cleared when you sign out or a different account signs in.",
+        "Technical data: like most online services, the server and hosting provider record technical information about requests, such as IP address, time, device or app type and errors, for security and fault finding.",
+        "Messages to support: anything you send when you write to the Research Analyst, such as your e-mail address and message.",
+        "Client records: if you become a client of the Research Analyst, onboarding, KYC, agreement, payment and communication records are collected through the Research Analyst’s onboarding process, outside the app, and are handled under this policy and SEBI’s record-keeping requirements."
+      ],
+      "closing": []
+    },
+    {
+      "heading": "3. What the app does not collect",
+      "paragraphs": [
+        "The app does not collect your location, contacts, photos, camera or microphone data, trading or demat account details, bank details, PAN or Aadhaar. It contains no advertising or analytics tracking software and does not sell personal data."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "4. Why it is used",
+      "paragraphs": [],
+      "bullets": [
+        "To create your account, let you sign in and use the app, and send you verification and password-reset e-mails.",
+        "To deliver notifications you have chosen to receive (push token).",
+        "To keep the app secure, find faults and prevent misuse (technical data).",
+        "To respond to your queries and complaints.",
+        "To meet legal and regulatory duties, including SEBI’s record keeping and audit requirements for research analysts."
+      ],
+      "closing": []
+    },
+    {
+      "heading": "5. Consent and choices",
+      "paragraphs": [
+        "Your data is handled with your consent or for another purpose the law allows, such as complying with the law. You can switch off push notifications or new-signal alerts in Settings at any time; switching push off removes your device token from the server. Withdrawing consent may mean some features stop working, and does not affect handling that was lawful before you withdrew. You can also ask to close your account (see section 9)."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "6. Who else receives data",
+      "paragraphs": [],
+      "bullets": [
+        "Google (Firebase Authentication) keeps your account and sends verification and password-reset e-mails.",
+        "Google (Firebase Cloud Messaging) delivers push notifications and receives the device token and message content for that purpose.",
+        "The hosting provider that runs the app’s servers processes data on the Research Analyst’s behalf. Servers are hosted in {{legal.hostingRegion}}.",
+        "The app’s fonts may be downloaded from Google’s font servers, which can see your device’s IP address when that happens.",
+        "Regulators, courts, law-enforcement or other authorities where the law requires disclosure."
+      ],
+      "closing": ["Personal data is not sold or shared for advertising."]
+    },
+    {
+      "heading": "7. Transfers outside India",
+      "paragraphs": [
+        "Some service providers, such as Google for sign-in and notifications, may process data on servers outside India. Such transfers are made only as the law permits."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "8. How long data is kept",
+      "paragraphs": [],
+      "bullets": [
+        "Device tokens are kept while push is on and removed when you turn push off, or when the notification service reports the token is no longer valid.",
+        "Account data is kept in Firebase while your account is active. Device tokens are linked to your account identifier until they are removed as described above.",
+        "Technical logs are kept only as long as needed for security and fault finding, and for any minimum period the law requires.",
+        "Records the Research Analyst must keep by SEBI regulation, including client and recommendation records, are kept for the period required (currently five years) even if you ask for erasure, and are not used for other purposes.",
+        "Data on your device is under your control and is removed when you clear app data or uninstall."
+      ],
+      "closing": []
+    },
+    {
+      "heading": "9. Your rights and how to use them",
+      "paragraphs": ["You may:"],
+      "bullets": [
+        "ask for a summary of the personal data held about you and how it is used;",
+        "ask for correction, completion or updating of your data;",
+        "ask for erasure of your data (subject to legal retention above) and for your account to be closed;",
+        "withdraw consent;",
+        "nominate another person to exercise your rights if you die or become unable to act;",
+        "complain about how your data is handled."
+      ],
+      "closing": [
+        "Write to {{contact.privacyEmail}} from the contact details you gave the Research Analyst, saying what you want. The aim is to reply within 30 days and always within the time the law allows. If you are not satisfied with the response, you may complain to the Data Protection Board of India as provided in the Digital Personal Data Protection Act, 2023, after first using this grievance route."
+      ]
+    },
+    {
+      "heading": "10. Security",
+      "paragraphs": [
+        "Reasonable safeguards are used, including encrypted (HTTPS) transmission between the app and the server, restricted access to administration functions, and limiting what is collected. No system is completely secure. If a personal data breach affects you, you and the Data Protection Board will be informed as the law requires. Use a strong password that you do not use elsewhere, protect your device, and sign out on shared devices."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "11. Children",
+      "paragraphs": [
+        "The app is for adults. It is not directed at anyone under 18 and accounts are not created for them."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "12. Changes to this policy",
+      "paragraphs": [
+        "This policy may be updated when the app or the law changes. The date of the latest version is shown at the top, and material changes will be notified in the app."
+      ],
+      "bullets": [],
+      "closing": []
+    }
+  ]
+}

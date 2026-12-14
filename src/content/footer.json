@@ -1,5 +1,7 @@
 {
   "navHeading": "Explore",
+  "legalHeading": "Legal and disclosures",
+  "legalNavLabel": "Legal",
   "notice": "Signals are general research, not personal advice. Returns are not guaranteed. Past results are not an indication of future performance.",
   "sebiDisclaimer": "Registration granted by SEBI, enlistment with RAASB and certification from NISM in no way guarantee the performance of the Research Analyst or provide any assurance of returns to investors.",
   "registrationLine": "Research Analyst: {name}. SEBI registration no. {number}. Validity: {validity}.",

@@ -17,6 +17,18 @@
   "publisher": {
     "legalName": "[[NEEDS: publisher / owner legal name for the copyright line]]"
   },
+  "legal": {
+    "lastUpdated": "[[NEEDS: legal documents last-updated date, DD Month YYYY]]",
+    "jurisdictionCity": "[[NEEDS: city for court jurisdiction]]",
+    "feeStatement": "[[NEEDS: fees, billing period and payment channel, or \"No fee is charged for access to the app.\"]]",
+    "weeklyReportScope": "[[NEEDS: whether the Weekly Report includes every recommendation closed during the week]]",
+    "holdingsDisclosure": "[[NEEDS: how the RA discloses any holding or financial interest in a recommended stock]]",
+    "compensationDisclosure": "[[NEEDS: whether the RA or associates received any compensation from a company covered in the past 12 months]]",
+    "disciplinaryHistory": "[[NEEDS: disciplinary history, or \"None.\"]]",
+    "aiDisclosure": "[[NEEDS: statement on the use of artificial intelligence in producing research]]",
+    "otherRegistrations": "[[NEEDS: other SEBI registrations, or \"None.\"]]",
+    "hostingRegion": "[[NEEDS: hosting region of the backend servers]]"
+  },
   "ra": {
     "name": "[[NEEDS: RA full name as on SEBI certificate]]",
     "registrationNumber": "[[NEEDS: SEBI registration no. INH…]]",

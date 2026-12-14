@@ -12,10 +12,21 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "src" / "config" / "site.config.json"
 PUBLIC = ROOT / "public"
 
-# Routes that exist. Phase 5 adds the legal pages.
-PAGES = ["/"]
-# Routes that carry <meta name="robots" content="noindex">; excluded from the sitemap.
-NOINDEX_PAGES: list[str] = []
+# Routes that exist (404.html is not a route).
+PAGES = [
+    "/",
+    "/terms/",
+    "/privacy/",
+    "/risk-disclosure/",
+    "/disclosures/",
+    "/mitc/",
+    "/investor-charter/",
+    "/grievance/",
+]
+# Routes that carry <meta name="robots" content="noindex"; excluded from the sitemap.
+# Legal pages stay here until none of their values is a [[NEEDS: …]] placeholder (M11); then remove the page
+# from this list AND delete the noindex meta from its HTML shell.
+NOINDEX_PAGES: list[str] = [p for p in PAGES if p != "/"]
 
 
 def main() -> int:

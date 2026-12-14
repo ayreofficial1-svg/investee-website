@@ -1,0 +1,27 @@
+{
+  "slug": "mitc",
+  "description": "Most Important Terms and Conditions (MITC) for the Investee research service.",
+  "title": "Most Important Terms and Conditions",
+  "intro": "These are the most important terms of the research service, set out as SEBI requires Research Analysts to disclose them to clients. They apply alongside the full Terms and Conditions. If anything here differs from the Terms and Conditions, this document and SEBI’s requirements prevail.",
+  "showLastUpdated": true,
+  "sections": [
+    {
+      "paragraphs": [],
+      "bullets": [
+        "1. These terms and the consent given to them are for the research services provided by the Research Analyst (RA). The RA cannot execute or carry out any trade (purchase or sale) on behalf of the client.",
+        "2. The RA’s fee is subject to the ceiling prescribed by SEBI, presently ₹1,51,000 per annum per family of client for all research services, excluding statutory charges. This ceiling applies to individual and HUF clients. Fee for this service: {{legal.feeStatement}}",
+        "3. The RA may charge fees in advance if the client agrees. Advance fees cannot exceed the period SEBI stipulates, presently one quarter.",
+        "4. Fees may be paid by cheque, online bank transfer, UPI and similar banking channels. Cash payment is not allowed. Payment may also be made through the CeFCoM mechanism available through BSE Limited, if the client so chooses.",
+        "5. The RA must comply with SEBI regulations on the disclosure and mitigation of any actual or potential conflict of interest.",
+        "6. Assured, guaranteed or fixed-return schemes and similar schemes are prohibited by law. No such scheme is offered.",
+        "7. The RA cannot guarantee returns, profits, accuracy or risk-free investments from the use of the RA’s research services.",
+        "8. Investments made on the basis of recommendations in research reports are subject to market risks. Losses from market movements do not give rise to a claim against the RA merely because a recommendation did not work.",
+        "9. SEBI registration, enlistment with RAASB and NISM certification do not guarantee the RA’s performance or assure any returns to the client.",
+        "10. For any grievance, first contact the RA. If it is not resolved, approach SEBI’s SCORES portal or the SMART ODR portal. See Grievance Redressal.",
+        "11. The client should keep contact details with the RA up to date.",
+        "12. The RA will never ask for the client’s login credentials or OTPs for the client’s trading account, demat account or bank account."
+      ],
+      "closing": []
+    }
+  ]
+}

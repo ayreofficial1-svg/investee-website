@@ -1,0 +1,110 @@
+{
+  "slug": "investor-charter",
+  "description": "Investor Charter for Research Analysts, based on the charter prescribed by SEBI.",
+  "title": "Investor Charter",
+  "intro": "Investor Charter for Research Analysts, based on the charter prescribed by SEBI.",
+  "showLastUpdated": true,
+  "sections": [
+    {
+      "heading": "Vision",
+      "paragraphs": ["Invest with knowledge and safety."],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "Mission",
+      "paragraphs": [
+        "Every investor should be able to access the products and services suited to them, manage and monitor their investments to meet their goals, receive the research they are entitled to, and attain financial wellness."
+      ],
+      "bullets": [],
+      "closing": []
+    },
+    {
+      "heading": "Business transacted by a Research Analyst",
+      "paragraphs": [],
+      "bullets": [
+        "Publish research reports based on research activities.",
+        "Provide an independent and unbiased view on securities.",
+        "Offer unbiased recommendations, disclosing financial interests.",
+        "Base research recommendations on analysis of publicly available information.",
+        "Conduct an audit annually.",
+        "Ensure that all advertisements adhere to the Advertisement Code.",
+        "Maintain records of interactions with clients."
+      ],
+      "closing": []
+    },
+    {
+      "heading": "Services provided to investors",
+      "paragraphs": [],
+      "bullets": [
+        "Onboard clients, share the terms and conditions and complete KYC.",
+        "Disclose material information, disciplinary history and conflicts of interest.",
+        "Disclose the extent of use of artificial intelligence tools in providing research services.",
+        "Distribute research reports without discrimination.",
+        "Maintain confidentiality of a research report until it is published.",
+        "Protect the privacy of client data.",
+        "Provide service timelines and adhere to them.",
+        "Offer guidance on complex and high-risk products.",
+        "Treat all clients with honesty and integrity, and keep client information confidential except where law requires otherwise."
+      ],
+      "closing": []
+    },
+    {
+      "heading": "Rights of investors",
+      "paragraphs": [],
+      "bullets": [
+        "Right to privacy and confidentiality.",
+        "Right to transparent practices.",
+        "Right to fair and equitable treatment.",
+        "Right to adequate information.",
+        "Right to initial and continuing disclosure.",
+        "Right to statutory and regulatory disclosures.",
+        "Right to fair advertising.",
+        "Right to awareness of service parameters and turnaround times.",
+        "Right to timely grievance redressal.",
+        "Right to exit from the service as per the agreed terms.",
+        "Right to guidance on complex and high-risk products.",
+        "Right to accessibility for differently abled persons.",
+        "Right to give feedback.",
+        "Right against coercive, unfair and one-sided clauses."
+      ],
+      "closing": []
+    },
+    {
+      "heading": "Responsibilities of investors: do’s",
+      "paragraphs": [],
+      "bullets": [
+        "Deal only with SEBI-registered Research Analysts.",
+        "Check that the Research Analyst has a valid registration certificate and note the SEBI registration number.",
+        "Pay attention to the disclosures made.",
+        "Pay only through banking channels and keep signed receipts.",
+        "Review recommendations before you trade.",
+        "Ask all relevant questions and clear your doubts.",
+        "Seek clarification on complex products.",
+        "Know your right to discontinue the service and to give feedback.",
+        "Reject clauses that are not compliant with regulations.",
+        "Report offers of guaranteed returns to SEBI."
+      ],
+      "closing": []
+    },
+    {
+      "heading": "Responsibilities of investors: don’ts",
+      "paragraphs": [],
+      "bullets": [
+        "Do not provide funds for investment to the Research Analyst.",
+        "Do not fall for misleading advertisements, rumours or tips.",
+        "Do not be swayed by limited-period discounts or incentive offers.",
+        "Do not share login credentials or passwords."
+      ],
+      "closing": []
+    },
+    {
+      "heading": "Grievance redressal",
+      "paragraphs": [
+        "Approach the Research Analyst first. The Research Analyst will strive to resolve the grievance immediately and not later than 21 days from receipt. If it is not resolved, you can escalate to SEBI’s SCORES portal and use the SMART ODR portal for online conciliation or arbitration. The Grievance Redressal screen under Legal gives contacts and steps."
+      ],
+      "bullets": [],
+      "closing": []
+    }
+  ]
+}
