@@ -1,0 +1,23 @@
+{
+  "name": "investee-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Investee promotional website (static, Vite + React).",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "assets": "python scripts/prepare_fonts.py && python scripts/optimize_images.py",
+    "seo": "python scripts/generate_seo_files.py",
+    "check": "python scripts/check_release.py"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.2"
+  }
+}

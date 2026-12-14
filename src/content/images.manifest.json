@@ -1,0 +1,42 @@
+{
+  "app-icon-on-dark-256.webp": {
+    "height": 256,
+    "width": 256
+  },
+  "app-icon-on-dark-512.webp": {
+    "height": 512,
+    "width": 512
+  },
+  "app-icon-on-light-256.webp": {
+    "height": 256,
+    "width": 256
+  },
+  "app-icon-on-light-512.webp": {
+    "height": 512,
+    "width": 512
+  },
+  "investee-mark-on-dark-160.webp": {
+    "height": 118,
+    "width": 160
+  },
+  "investee-mark-on-dark-320.webp": {
+    "height": 235,
+    "width": 320
+  },
+  "investee-mark-on-dark-640.webp": {
+    "height": 471,
+    "width": 640
+  },
+  "investee-mark-on-light-160.webp": {
+    "height": 118,
+    "width": 160
+  },
+  "investee-mark-on-light-320.webp": {
+    "height": 235,
+    "width": 320
+  },
+  "investee-mark-on-light-640.webp": {
+    "height": 471,
+    "width": 640
+  }
+}

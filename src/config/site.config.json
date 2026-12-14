@@ -1,0 +1,30 @@
+{
+  "name": "Investee",
+  "tagline": "Investee: market research and signals.",
+  "siteUrl": "[[NEEDS: production domain]]",
+  "launchStatus": "coming-soon",
+  "stores": {
+    "googlePlay": { "url": null },
+    "appStore": { "url": null, "appId": null }
+  },
+  "contact": {
+    "supportEmail": "[[NEEDS: support email]]",
+    "grievanceEmail": "[[NEEDS: grievance email]]",
+    "grievancePhone": "[[NEEDS: grievance phone number]]",
+    "privacyEmail": "[[NEEDS: privacy / data requests email]]",
+    "raasbComplaintEmail": "[[NEEDS: RAASB complaint email, copied from the RAASB website]]"
+  },
+  "publisher": {
+    "legalName": "[[NEEDS: publisher / owner legal name for the copyright line]]"
+  },
+  "ra": {
+    "name": "[[NEEDS: RA full name as on SEBI certificate]]",
+    "registrationNumber": "[[NEEDS: SEBI registration no. INH…]]",
+    "registrationValidity": "[[NEEDS: registration validity]]",
+    "raasbEnlistment": "[[NEEDS: RAASB enlistment no. / details]]",
+    "nismCertification": "[[NEEDS: NISM certificate no. and validity]]",
+    "address": "[[NEEDS: registered address of the Research Analyst]]",
+    "email": "[[NEEDS: RA contact email]]",
+    "phone": "[[NEEDS: RA contact phone number]]"
+  }
+}
