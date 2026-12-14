@@ -1,4 +1,8 @@
 {
-  "heading": "",
-  "paragraphs": []
+  "heading": "What is Investee?",
+  "lead": "Investee is a research service run by an individual SEBI-registered Research Analyst. It publishes research recommendations on listed Indian stocks, a weekly record of past recommendations, market notes and learning articles.",
+  "leadUnregistered": "Investee is a research service. It publishes research recommendations on listed Indian stocks, a weekly record of past recommendations, market notes and learning articles.",
+  "paragraphs": [
+    "Investee only publishes research. It does not place orders or hold your money or securities. You place any trade yourself through your own broker."
+  ]
 }

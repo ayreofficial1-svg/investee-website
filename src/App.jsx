@@ -1,29 +1,32 @@
-import site from './config/site.config.json';
-import NeedsFlag from './components/ui/NeedsFlag.jsx';
-import markDark160 from './assets/img/investee-mark-on-dark-160.webp';
-import markDark320 from './assets/img/investee-mark-on-dark-320.webp';
-import markLight160 from './assets/img/investee-mark-on-light-160.webp';
-import markLight320 from './assets/img/investee-mark-on-light-320.webp';
+import Header from './components/layout/Header.jsx';
+import Footer from './components/layout/Footer.jsx';
+import SkipLink from './components/layout/SkipLink.jsx';
+import Hero from './components/sections/Hero.jsx';
+import About from './components/sections/About.jsx';
+import Features from './components/sections/Features.jsx';
+import HowItWorks from './components/sections/HowItWorks.jsx';
+import Screens from './components/sections/Screens.jsx';
+import Why from './components/sections/Why.jsx';
 
-// Temporary Phase 1 placeholder. Replaced by Header → Hero → … → Footer in Phase 2+.
+// Home page composition in the plan's Section 5.2 order. Trust, Access, FAQ and Final CTA arrive in Phase 4.
 export default function App() {
   return (
-    <main className="placeholder">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcSet={`${markDark160} 160w, ${markDark320} 320w`} sizes="160px" />
-        <img
-          src={markLight160}
-          srcSet={`${markLight160} 160w, ${markLight320} 320w`}
-          sizes="160px"
-          width="160"
-          height="118"
-          alt={`${site.name} logo`}
-        />
-      </picture>
-      <h1>Site under construction</h1>
-      <p>
-        <NeedsFlag value={site.tagline} />
-      </p>
-    </main>
+    <>
+      <SkipLink />
+      <Header />
+      <main id="main" tabIndex={-1}>
+        <Hero />
+        <About />
+        <Features />
+        <HowItWorks />
+        <Screens />
+        <Why />
+        {/* Zero-height anchors so footer links resolve until the Phase 4 sections exist. */}
+        <div id="trust" />
+        <div id="access" />
+        <div id="faq" />
+      </main>
+      <Footer />
+    </>
   );
 }

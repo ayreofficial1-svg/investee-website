@@ -819,21 +819,40 @@ One `h1` per page; logical heading order; focus visible; keyboard path through a
 - **Remaining for next phases:** Phases 2-6 as planned.
 
 ### Phase 2 — Design system, layout shell, hero and store badges
-- **Status:** Not started
-- **Completed:** —
-- **Files created / modified:** —
-- **Decisions made / deviations:** —
-- **Open owner items:** —
-- **Remaining for next phases:** —
+- **Status:** Code complete, awaiting owner acceptance (14 Dec 2026). Nothing built, run or tested by the implementer.
+- **Completed:** `layout.css`, `components.css`, hero rules in `sections.css`; `Container`, `Section`, `SkipLink`, `Header` (sticky, accessible mobile menu), `Footer` (shell); `Logo`, `Button`, `Icon` (check, bell, report, book, shield, sliders, mail, arrow, menu, close), `DeviceFrame`, `StoreBadge`, `StoreBadges`; `Hero` driven by `hero.json`; `App.jsx` = SkipLink, Header, Hero, zero-height anchors, Footer.
+- **Files created / modified:**
+  - New: `src/components/layout/{Container,Section,SkipLink,Header,Footer}.jsx`, `src/components/ui/{Button,Icon,Logo,DeviceFrame,StoreBadge,StoreBadges}.jsx`, `src/components/sections/Hero.jsx`, `src/lib/images.js`, `src/content/layout.json`, `src/content/footer.json`.
+  - Modified: `src/App.jsx`, `src/main.jsx` (imports the three new stylesheets), `src/content/hero.json`, `src/styles/{tokens,base,layout,components,sections}.css`, `README.md`, this plan. `index.html` and `site.webmanifest` reviewed: already complete, unchanged.
+- **Decisions made / deviations:**
+  - Added `layout.json` and `footer.json` (not in Section 8) so all copy stays in JSON.
+  - Added tokens `--device-frame` (light `#15211B`, dark `#27342D`) and `--header-h`. Removed the Phase 1 `.placeholder` CSS from `base.css`.
+  - **M6 open:** no official badge artwork supplied, so `StoreBadge` renders a temporary plain-text badge. It auto-uses `src/assets/badges/google-play.svg` and `app-store.svg` when present. Badge `<img>` gets a `height` but no `width` (official aspect ratios are unknown; no guessing). Blocks release.
+  - Badge state: `live` + URL = link; otherwise non-link with visible "Coming soon" when `launchStatus` is `coming-soon`; a flagged `[[NEEDS: … URL]]` note shows in development when the URL is null.
+  - Hero eyebrow: `RESEARCH SIGNALS AND LESSONS` while `ra.registrationNumber` is unresolved; switches automatically to `RESEARCH FROM A SEBI-REGISTERED ANALYST` once it is supplied (M8). Proposed hero copy (A4) used as written, awaiting owner approval.
+  - Hero screenshot: loaded by stem `home` from `images.manifest.json`; flagged empty phone frame until M5 supplies a capture. Hero image is eager, `fetchpriority=high`, explicit width/height. Analyst must approve any recommendation visible in a screenshot.
+  - Header: compact Download button in the bar from 480px; below 480px it moves into the menu panel. Compact badges are in the footer, not the header. Menu closes on link click, Escape (focus returns to the toggle) and outside press.
+  - `id="download"` sits on the hero badge wrapper until the Phase 4 final CTA takes it over. Zero-height anchors (`#about … #faq`) keep nav links resolving until their sections exist.
+  - Footer shell carries the verbatim SEBI disclaimer (N8) and the not-personal-advice / not-guaranteed / past-results line; copyright owner falls back to "Investee" in production while M16 is unresolved.
+- **Open owner items:** M6 badges (blocking release); M5 `home` screenshot; approve hero copy (A4); M4 launch state.
+- **Remaining for next phases:** Phases 3-6 as planned.
 
 ### Phase 3 — Product content sections
-- **Status:** Not started
-- **Completed:** —
-- **Files created / modified:** —
-- **Feature → source mapping:** —
-- **Decisions made / deviations:** —
-- **Open owner items:** —
-- **Remaining for next phases:** —
+- **Status:** Code complete, awaiting owner acceptance (14 Dec 2026). Nothing built, run or tested by the implementer.
+- **Completed:** `About`, `Features`, `HowItWorks`, `Screens`, `Why` sections and content JSON; wired into `App.jsx` in Section 5.2 order; styles in `sections.css`; badge fetch script.
+- **Files created / modified:**
+  - New: `src/components/sections/{About,Features,HowItWorks,Screens,Why}.jsx`, `scripts/fetch_badges.py`.
+  - Modified: `src/App.jsx`, `src/content/{about,features,how-it-works,screens,why}.json`, `src/styles/sections.css`, `src/components/ui/Icon.jsx` (added `note` icon), `src/components/ui/StoreBadge.jsx` (accepts `.svg` or `.png` badge files), `package.json` (`badges` script), `README.md`, this plan.
+- **Feature → source mapping:** Recommendations: F2, F10 · Desk notes: F3 · Weekly Report: F4 + owner statement (below) · Learn: F5 · Alerts: F6 · Light/dark/text size: F7 · Helper line (indicative levels): N4 (FAQ "What do entry, exit and stop-loss mean?") · About: C3, N1 · How it works: F9, F10, F2, F3, F6, F4, F5 · Screens captions: `tour_content.dart` · Why: N1, F4, F2/N4, F5, N7.
+- **Decisions made / deviations:**
+  - **Weekly Report scope (M12, partly answered by owner, 14 Dec 2026):** the report shows the stocks recommended during that week. Copy says "the stocks recommended during each week" and avoids "every"/"all". **Flag:** the app's own FAQ, `legal_content.dart` and `LEGAL_NOTES.md` describe it as recommendations "closed" in a week. Owner to reconcile the app text and the site text; the website copy was not changed to match the app silently.
+  - About lead says "SEBI-registered" only once `ra.registrationNumber` is supplied (M8); otherwise `leadUnregistered` is shown. About says "a weekly record of past recommendations" (not "closed").
+  - How it works step 1 uses neutral "sign in with your email" (D-6/M14); step 2 states the subscription without price, plan or trial (D-5/M10).
+  - Screens gallery: scroll region (`role="region"`, `tabindex="0"`, labelled) on mobile/tablet; four phones side by side from 1024px. Screenshots are looked up by stem (`home`, `reports`, `learn`, `profile`); none exist yet, so flagged empty frames show in development. M5 stays open and blocks release.
+  - **Badges (M6):** the implementer sandbox has no access to Google/Apple domains, so official badges could not be downloaded. `npm run badges` (`scripts/fetch_badges.py`) fetches them from the stores' own badge URLs on the owner's machine; URLs not verified from here. Badges must be used unmodified and checked against each store's guidelines. Until fetched the temporary text badge shows. Still blocking release.
+  - No images were processed this phase (no screenshots supplied).
+- **Open owner items:** run `npm run badges` (or save badges manually); M5 screenshots; M12 reconciliation noted above; M14; M10.
+- **Remaining for next phases:** Phases 4-6 as planned.
 
 ### Phase 4 — Trust, FAQ and conversion sections
 - **Status:** Not started

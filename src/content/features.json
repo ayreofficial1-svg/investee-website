@@ -1,5 +1,36 @@
 {
-  "heading": "",
-  "helper": "",
-  "items": []
+  "heading": "What you get in the app",
+  "helper": "Entry, exit and stop-loss are indicative price levels, not orders. The market may not trade at them or may jump past them.",
+  "items": [
+    {
+      "icon": "check",
+      "title": "Recommendations",
+      "description": "Research recommendations with Entry, Exit and Stop levels, plus the analyst’s reasoning behind each pick."
+    },
+    {
+      "icon": "note",
+      "title": "Desk notes",
+      "description": "The analyst’s hand-written desk notes, shown as a carousel on the Home tab."
+    },
+    {
+      "icon": "report",
+      "title": "Weekly Report",
+      "description": "Picks from past weeks and their reported results: the stocks recommended during each week, with entry and exit prices and whether the target or stop-loss was hit. Past results only."
+    },
+    {
+      "icon": "book",
+      "title": "Learn",
+      "description": "Short courses and lessons on how the stock market works. Filter them by subject to find what you need."
+    },
+    {
+      "icon": "bell",
+      "title": "Alerts",
+      "description": "Alerts for new recommendations, updates and exit calls, by push notification and in an in-app list. Switch them off any time in Settings."
+    },
+    {
+      "icon": "sliders",
+      "title": "Light, dark and text size",
+      "description": "Choose a light, dark or system theme and set the text size. Changes apply across the app straight away."
+    }
+  ]
 }

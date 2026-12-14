@@ -1,7 +1,11 @@
 {
-  "eyebrow": "[[NEEDS: eyebrow copy (approve proposed text; registration claim only once M8 is supplied)]]",
-  "headline": "",
-  "subhead": "",
-  "microcopy": "",
-  "screenshot": null
+  "eyebrow": "RESEARCH SIGNALS AND LESSONS",
+  "eyebrowRegistered": "RESEARCH FROM A SEBI-REGISTERED ANALYST",
+  "headline": "Your research, in one place.",
+  "subhead": "Recommendations with entry, exit and stop-loss levels, a record of past weeks’ results, and short lessons on how the market works.",
+  "microcopy": "Signals are general research, not personal advice. Past results are not an indication of future performance.",
+  "screenshot": {
+    "stem": "home",
+    "alt": "Investee Home tab showing recommendations"
+  }
 }

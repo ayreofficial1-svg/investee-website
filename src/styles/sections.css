@@ -1,1 +1,229 @@
-/* sections.css — populated in a later phase. */
+/* Section-specific rules. Hero (Phase 2); later sections append below. */
+
+.hero {
+  padding-block: var(--space-7) var(--space-8);
+}
+.hero__grid {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  color: var(--accent);
+  font-size: var(--fs-300);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+/* Small saffron notch echoing the mark: a brand accent, never text. */
+.hero__eyebrow::before {
+  content: '';
+  flex: none;
+  width: 28px;
+  height: 10px;
+  background: var(--highlight);
+  clip-path: polygon(0 25%, 100% 0, 100% 75%, 0 100%);
+}
+.hero__title {
+  max-width: 14ch;
+  margin-bottom: var(--space-4);
+}
+.hero__sub {
+  max-width: 52ch;
+  font-size: var(--fs-500);
+}
+.hero__actions {
+  margin-top: var(--space-6);
+}
+.hero__micro {
+  max-width: 52ch;
+  margin: var(--space-5) 0 0;
+  color: var(--muted);
+  font-size: var(--fs-300);
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding-block: var(--space-8);
+  }
+  .hero__grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--space-8);
+  }
+}
+
+/* About */
+.about__body {
+  max-width: 68ch;
+}
+.about__lead {
+  font-size: var(--fs-500);
+  font-weight: 600;
+}
+
+/* Icon tile shared by feature and why cards */
+.icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-chip);
+  background: var(--raised);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+.section--raised .icon-tile {
+  background: var(--bg);
+}
+
+/* Features */
+.feature-grid,
+.why-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr;
+}
+.feature-card h3,
+.why-card h3 {
+  font-size: var(--fs-500);
+  margin-bottom: var(--space-2);
+}
+.feature-card p,
+.why-card p {
+  margin: 0;
+  color: var(--muted);
+}
+.callout {
+  max-width: none;
+  margin: var(--space-6) 0 0;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-chip);
+  background: var(--neutral-bg);
+  color: var(--neutral-text);
+  font-size: var(--fs-300);
+  font-weight: 600;
+}
+
+/* How it works */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: 1fr;
+  counter-reset: step;
+}
+.steps__item {
+  position: relative;
+  padding-top: var(--space-7);
+  counter-increment: step;
+}
+.steps__item::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 800;
+}
+.steps__item h3 {
+  font-size: var(--fs-500);
+  margin-bottom: var(--space-2);
+}
+.steps__item p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Screens: scroll-snap gallery */
+.screens__scroller {
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  padding-bottom: var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  -webkit-overflow-scrolling: touch;
+}
+.screens__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: var(--space-6);
+  width: max-content;
+}
+.screens__item {
+  flex: none;
+  width: 240px;
+  scroll-snap-align: start;
+}
+.screens__item .device {
+  width: 100%;
+}
+.screens__title {
+  display: block;
+  color: var(--ink);
+  font-size: var(--fs-400);
+  font-weight: 700;
+}
+.screens__caption {
+  display: block;
+}
+
+/* Why */
+.why-card {
+  height: 100%;
+}
+
+@media (min-width: 480px) {
+  .feature-grid,
+  .why-grid {
+    gap: var(--space-5);
+  }
+}
+@media (min-width: 768px) {
+  .feature-grid,
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .feature-grid,
+  .why-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+  .steps {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-5);
+  }
+  .screens__scroller {
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow-x: visible;
+  }
+  .screens__list {
+    width: auto;
+    justify-content: center;
+  }
+}

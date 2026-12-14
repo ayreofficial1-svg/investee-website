@@ -1,4 +1,34 @@
 {
-  "heading": "",
-  "items": []
+  "heading": "A look inside the app",
+  "regionLabel": "App screens, scroll sideways to see more",
+  "items": [
+    {
+      "id": "home",
+      "title": "Home",
+      "caption": "Recommendations with Entry, Exit and Stop levels, and the analyst’s desk notes.",
+      "stem": "home",
+      "alt": "Investee Home tab showing recommendations"
+    },
+    {
+      "id": "reports",
+      "title": "Reports",
+      "caption": "The Weekly Report lists picks from past weeks and their reported results.",
+      "stem": "reports",
+      "alt": "Investee Reports tab showing the Weekly Report"
+    },
+    {
+      "id": "learn",
+      "title": "Learn",
+      "caption": "Short courses and lessons on how the stock market works.",
+      "stem": "learn",
+      "alt": "Investee Learn tab showing courses and lessons"
+    },
+    {
+      "id": "profile",
+      "title": "Profile",
+      "caption": "Your account, alerts, settings, help and legal pages.",
+      "stem": "profile",
+      "alt": "Investee Profile tab showing account and help options"
+    }
+  ]
 }

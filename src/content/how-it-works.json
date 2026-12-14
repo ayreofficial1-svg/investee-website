@@ -1,4 +1,21 @@
 {
-  "heading": "",
-  "steps": []
+  "heading": "How it works",
+  "steps": [
+    {
+      "title": "Install and sign in",
+      "description": "Install the app and sign in with your email."
+    },
+    {
+      "title": "Unlock recommendations",
+      "description": "Unlock recommendations with a subscription bought through your App Store or Google Play account."
+    },
+    {
+      "title": "Read and get alerts",
+      "description": "Read recommendations and desk notes, and turn on alerts."
+    },
+    {
+      "title": "Check the record and learn",
+      "description": "Check the Weekly Report and keep learning in Learn."
+    }
+  ]
 }

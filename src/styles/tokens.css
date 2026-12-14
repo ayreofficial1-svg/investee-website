@@ -24,6 +24,7 @@
   --highlight-text: #8a4500;
   --focus-ring: #0f3d2e;
   --shadow-hero: 0 18px 48px rgba(15, 61, 46, 0.14);
+  --device-frame: #15211b;
 
   /* Typography */
   --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -56,6 +57,7 @@
   --button-height: 55px;
   --tap-min: 44px;
   --container-max: 1200px;
+  --header-h: 4.5rem;
   --gutter: clamp(1rem, 4vw, 2rem);
   --transition: 160ms ease;
 
@@ -82,5 +84,6 @@
     --highlight-text: #ff9933;
     --focus-ring: #3fae7c;
     --shadow-hero: 0 18px 48px rgba(0, 0, 0, 0.45);
+    --device-frame: #27342d;
   }
 }

@@ -37,10 +37,10 @@ All copy is data. Components never hard-code text.
 | File | Shape |
 |---|---|
 | `hero.json` | `{ eyebrow, headline, subhead, microcopy, screenshot }` (`screenshot`: `null` or `{ src, alt }`) |
-| `about.json` | `{ heading, paragraphs: string[] }` |
+| `about.json` | `{ heading, lead, leadUnregistered, paragraphs: string[] }` (`lead` used only once `ra.registrationNumber` is supplied) |
 | `features.json` | `{ heading, helper, items: [{ icon, title, description }] }` |
 | `how-it-works.json` | `{ heading, steps: [{ title, description }] }` |
-| `screens.json` | `{ heading, items: [{ id, title, caption, image, alt }] }` |
+| `screens.json` | `{ heading, regionLabel, items: [{ id, title, caption, stem, alt }] }` |
 | `why.json` | `{ heading, items: [{ title, description }] }` |
 | `trust.json` | `{ heading, doesNotDo: string[], sebiDisclaimer, methodology }` (`methodology`: `null` or string) |
 | `access.json` | `{ heading, body }` |
@@ -63,3 +63,14 @@ All copy is data. Components never hard-code text.
 2. Cloudflare dashboard -> Workers & Pages -> Create -> Pages -> Connect to Git. Use the settings above.
 3. Deploy. Open the `*.pages.dev` URL: the Investee mark and "Site under construction" should show, in light and dark.
 4. Report the `*.pages.dev` URL and any limitation you hit.
+
+## Phase 2 notes
+
+- **Store badges:** drop the official SVGs into `src/assets/badges/` as `google-play.svg` and `app-store.svg` (keep copies in `assets-source/badges/`). Until then a temporary plain-text badge shows. Store URLs and `launchStatus` live only in `site.config.json`.
+- **Hero screenshot:** save a real capture as `assets-source/screenshots/home.png` (or .jpg/.webp), run `npm run assets`. The hero picks up `home-*.webp` automatically; without it a flagged empty phone frame shows (development only).
+- `src/content/layout.json` (nav, header and store UI strings) and `src/content/footer.json` hold the layout copy.
+
+## Phase 3 notes
+
+- `npm run badges` downloads the official Google Play and App Store badges into `src/assets/badges/` (and `assets-source/badges/`). It needs internet access; if it fails, save the badges manually as `google-play.svg|png` and `app-store.svg|png`.
+- Gallery screenshots: save real captures as `assets-source/screenshots/{home,reports,learn,profile}.png`, then run `npm run assets`. Until then flagged empty phone frames show (development only).

@@ -9,6 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "assets": "python scripts/prepare_fonts.py && python scripts/optimize_images.py",
+    "badges": "python scripts/fetch_badges.py",
     "seo": "python scripts/generate_seo_files.py",
     "check": "python scripts/check_release.py"
   },
