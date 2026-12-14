@@ -1,8 +1,9 @@
 {
-  "backToHome": "← Back to home",
+  "backToHome": "Back to home",
   "relatedLabel": "Related documents",
   "relatedHeading": "Other legal pages",
   "tocLabel": "On this page",
   "lastUpdatedLabel": "Last updated:",
-  "contactsLabel": "Contact details"
+  "contactsLabel": "Contact details",
+  "unavailable": "This document is currently unavailable on the Investee website."
 }

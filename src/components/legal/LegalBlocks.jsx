@@ -1,50 +1,24 @@
-import { hasNeeds } from '../ui/NeedsFlag.jsx';
 import { resolveTokens } from '../../lib/legal.js';
+import Icon from '../ui/Icon.jsx';
 
-/**
- * Renders legal text. {{config.path}} tokens are filled from site.config.json. Text that still contains
- * [[NEEDS: …]] is always shown, highlighted, so a gap in legal text can never be hidden silently.
- */
-export function LegalText({ text }) {
-  const resolved = resolveTokens(text);
-  if (!hasNeeds(resolved)) return <>{resolved}</>;
-  const parts = resolved.split(/(\[\[NEEDS:[^\]]*\]\])/g);
-  return (
-    <>
-      {parts.map((part, i) =>
-        hasNeeds(part) ? (
-          <mark key={i} className="needs-flag">
-            {part}
-          </mark>
-        ) : (
-          part
-        ),
-      )}
-    </>
-  );
-}
+const NUMBERED = /^(\d+)\. /;
 
-/** Numbered items (MITC) already carry their own number, so they render as plain paragraphs. */
-const NUMBERED = /^\d+\. /;
-
-export function LegalList({ items }) {
+function LegalList({ items }) {
   if (!items.length) return null;
-  const numbered = items.every((item) => NUMBERED.test(item));
-  const Tag = numbered ? 'div' : 'ul';
+  if (items.every((item) => NUMBERED.test(item))) {
+    return (
+      <ol className="legal-list legal-list--ordered">
+        {items.map((item) => {
+          const [prefix, number] = item.match(NUMBERED);
+          return <li key={number} value={Number(number)}>{resolveTokens(item.slice(prefix.length))}</li>;
+        })}
+      </ol>
+    );
+  }
   return (
-    <Tag className={numbered ? 'legal-numbered' : 'legal-list'}>
-      {items.map((item, i) =>
-        numbered ? (
-          <p key={i}>
-            <LegalText text={item} />
-          </p>
-        ) : (
-          <li key={i}>
-            <LegalText text={item} />
-          </li>
-        ),
-      )}
-    </Tag>
+    <ul className="legal-list">
+      {items.map((item, i) => <li key={i}>{resolveTokens(item)}</li>)}
+    </ul>
   );
 }
 
@@ -59,25 +33,19 @@ export function slugify(heading, index) {
 
 /** One headed block: heading (h2), paragraphs, list, closing paragraphs. */
 export function LegalSection({ section, id }) {
+  const { heading, paragraphs, bullets = [], closing = [] } = section;
+  const Tag = heading ? 'section' : 'div';
   return (
-    <section className="legal-section" aria-labelledby={section.heading ? id : undefined}>
-      {section.heading ? (
+    <Tag className="legal-section" aria-labelledby={heading ? id : undefined}>
+      {heading ? (
         <h2 id={id} className="legal-section__title">
-          {section.heading}
+          {heading}
         </h2>
       ) : null}
-      {section.paragraphs.map((p, i) => (
-        <p key={`p${i}`}>
-          <LegalText text={p} />
-        </p>
-      ))}
-      <LegalList items={section.bullets} />
-      {section.closing.map((p, i) => (
-        <p key={`c${i}`}>
-          <LegalText text={p} />
-        </p>
-      ))}
-    </section>
+      {paragraphs.map((paragraph, i) => <p key={`p${i}`}>{resolveTokens(paragraph)}</p>)}
+      <LegalList items={bullets} />
+      {closing.map((paragraph, i) => <p key={`c${i}`}>{resolveTokens(paragraph)}</p>)}
+    </Tag>
   );
 }
 
@@ -88,15 +56,20 @@ export function LegalToc({ sections, label }) {
     .filter((s) => s.heading);
   if (headed.length < 6) return null;
   return (
-    <nav className="legal-toc" aria-label={label}>
-      <h2 className="legal-toc__title">{label}</h2>
-      <ol>
-        {headed.map((s) => (
-          <li key={s.id}>
-            <a href={`#${s.id}`}>{s.heading.replace(/^\d+\.\s*/, '')}</a>
-          </li>
-        ))}
-      </ol>
-    </nav>
+    <details className="legal-toc">
+      <summary className="legal-toc__summary">
+        {label}
+        <Icon name="arrow" size={18} />
+      </summary>
+      <nav aria-label={label}>
+        <ol className="legal-toc__list">
+          {headed.map(({ heading, id }) => (
+            <li key={id}>
+              <a href={`#${id}`}>{heading.replace(/^\d+\.\s*/, '')}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </details>
   );
 }

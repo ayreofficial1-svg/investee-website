@@ -147,3 +147,16 @@ textarea {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Content shown by <noscript> in index.html. Kept in CSS (not inline style) so the strict CSP applies. */
+.noscript-note {
+  max-width: 60ch;
+  margin: 0 auto;
+  padding: var(--space-5);
+  font-family: var(--font-sans);
+  color: var(--ink);
+}
+
+.noscript-note h1 {
+  font-size: var(--fs-700);
+}

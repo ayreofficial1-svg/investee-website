@@ -1,6 +1,11 @@
 {
   "name": "Investee",
   "tagline": "Investee: market research and signals.",
+  "seo": {
+    "homeTitle": "Investee — market research and signals",
+    "homeDescription": "Investee: research on listed Indian stocks with entry, exit and stop-loss levels, a weekly record of past recommendations, and short market lessons.",
+    "ogImageAlt": "Investee logo"
+  },
   "siteUrl": "[[NEEDS: production domain]]",
   "launchStatus": "coming-soon",
   "stores": {

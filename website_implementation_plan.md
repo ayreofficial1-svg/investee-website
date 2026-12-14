@@ -793,6 +793,7 @@ One `h1` per page; logical heading order; focus visible; keyboard path through a
 | D-8 | Social proof | None (no testimonials, ratings, counts) | Default |
 | D-9 | `check_release.py` | Keep as deploy guard; drop if owner treats it as testing | Owner to confirm |
 | D-10 | Language | JavaScript (JSX), not TypeScript | Default |
+| D-11 | Indexing rule | Computed from `siteUrl` and unresolved legal values (`generate_seo_files.py`); no manual noindex lists | Default (Phase 6) |
 
 ---
 
@@ -896,13 +897,34 @@ One `h1` per page; logical heading order; focus visible; keyboard path through a
 - **Remaining for next phases:** Phase 6 as planned (canonical/OG metadata, release guard incl. noindex/sitemap/footer-link checks, CSP, audits, deployment).
 
 ### Phase 6 — SEO, performance, accessibility, release and launch
-- **Status:** Not started
-- **Completed:** —
-- **Files created / modified:** —
-- **Lighthouse / audit observations:** —
-- **Deployment details (project name, domain, settings):** —
-- **Decisions made / deviations:** —
-- **Open owner items / post-launch update list:** —
+- **Status:** Code complete, awaiting owner acceptance (14 Dec 2026). Nothing built, run or tested by the implementer (`npm`/`vite` not run; the full `check_release.py` not run, only its forbidden-term and alt-text checks were dry-run against current content with no findings). Only two Python asset scripts were run, as Section 0.2 allows: `generate_og_image.py` (produced `public/og-image.png`, 17 KB) and `generate_seo_files.py` (rewrote the shell head blocks, `robots.txt`).
+- **Completed:** generated SEO head for every page (title, description, robots, canonical, `og:*`, `twitter:*`, optional JSON-LD and iOS smart-app-banner) driven by `site.config.json`; `og-image.png` script; `robots.txt` / `sitemap.xml` generation; strict CSP and cache rules in `_headers`; full `check_release.py`; noscript moved off inline styles and given generated store links; README final.
+- **Files created / modified:**
+  - New: `public/og-image.png`.
+  - Modified: `scripts/{generate_seo_files,generate_og_image,check_release}.py` (stubs completed), `public/_headers`, `package.json` (scripts `og`, `check:prelaunch`), `src/config/site.config.json` (new `seo` block), `src/styles/base.css` (`.noscript-note`), `index.html` and the seven legal shells `{privacy,terms,risk-disclosure,disclosures,mitc,investor-charter,grievance}/index.html` (head now between `seo:begin/end` markers, generated), `README.md`, this plan. `public/robots.txt` regenerated, content unchanged (blocks all while `siteUrl` is a placeholder). `404.html` and `vite.config.js` reviewed, unchanged.
+- **Lighthouse / audit observations:** none recorded. Lighthouse, the accessibility audit (Section 10.3), the responsive check (Section 10.1) and the real-phone run are manual and need a deployed or locally built site, so they are owner actions. Code-level accessibility already in place from Phases 2-5 (skip link, landmarks, accordion and menu names, reduced motion, `lang="en-IN"`).
+- **Deployment details (project name, domain, settings):** not done by the implementer. Settings to confirm in Pages: Git integration, preset None, build `npm run build`, output `dist`, root `/`, `NODE_VERSION` = `22`, production branch `main`, no Functions, no `PYTHON_VERSION`. Domain not supplied (M7), so the site remains `noindex` everywhere.
+- **Decisions made / deviations:**
+  - **Indexing is computed, not hand-listed.** `NOINDEX_PAGES` is gone. A page is indexable only when `siteUrl` is a real https origin (not `*.pages.dev`) and, for legal pages, every config value in its `_index.json` `tokens` is supplied. The same rule drives the footer links (`src/lib/legal.js`), the sitemap and the `noindex` meta. Nothing is edited by hand when values arrive: run `npm run seo`.
+  - **Generated head block.** Each shell keeps its own complete static `<head>` (D-2) between `seo:begin/end` markers; `npm run seo` rewrites it. `index.html`'s pre-launch `noindex` and the legal shells' canonical comments were removed because the generator now owns them.
+  - **Pre-launch state (current):** every page `noindex`, no canonical, no `og:image`/`og:url`, `twitter:card` = `summary`, blocking `robots.txt`, no `sitemap.xml`, no JSON-LD. `og:image` and the canonical appear only with a real domain, because both need absolute URLs.
+  - **JSON-LD:** `SoftwareApplication` with `name`, `url`, `description`, `applicationCategory: FinanceApplication`, `operatingSystem: "Android, iOS"`. `publisher` is added only when `publisher.legalName` is supplied (M16); it is omitted until then. No rating, offer, review or price data. Only generated once the home page is indexable.
+  - **Home description (new copy, approval needed, A4):** "Investee: research on listed Indian stocks with entry, exit and stop-loss levels, a weekly record of past recommendations, and short market lessons." Mapping: F2, F3/F4, F5 (same facts as the hero subhead); no performance, price or "SEBI-registered" claim. Title unchanged.
+  - **OG image:** brand mark (resized only) and the name "Investee" in Manrope ExtraBold on the dark-theme background from `tokens.css`. No other text.
+  - **`sitemap.xml`** has no `<lastmod>` (a date regenerated on every run would not reflect real content changes).
+  - **CSP:** `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'`. No relaxation from the plan. This relies on the code having no inline scripts and no `style=` attributes in HTML (verified by search; React sets inline styles through the DOM, which the CSP allows). The old `<noscript>` inline styles were moved to `.noscript-note` in `base.css`. JSON-LD is a data block and is not blocked. **Not verified in a browser** (nothing was run): if the console shows a CSP violation after deploy, report it; fix the code, do not weaken the CSP.
+  - **Other headers:** added `Strict-Transport-Security: max-age=31536000` and `Cross-Origin-Opener-Policy: same-origin`. `Cache-Control` is deliberately not set under `/*` because Pages merges matching rules and would send two values; HTML uses the Pages default (revalidate). `/assets/*` immutable for a year; `/fonts/*` and `/icons/*` 30 days (stable file names); `/og-image.png` 1 day.
+  - **LCP image preload not added (deviation).** The hero screenshot is rendered by React and its file name is content-hashed by Vite, so a static `<link rel="preload" as="image">` cannot name it without an extra build plugin (not allowed, Section 4.3). The image already has `fetchpriority="high"`, `loading="eager"` and explicit width and height. No screenshot exists yet (M5). The two font preloads stay.
+  - **`check_release.py`:** two modes. `npm run check` (release): every finding is an error. `npm run check:prelaunch`: owner items ([[NEEDS:]], domain, store URLs, badges) are warnings; real errors still fail. It also verifies that the generated blocks are current, indexing consistency (noindex, canonical, OG, sitemap), JSON-LD content, inline style/script, forbidden terms (marketing content only; legal text is verbatim), alt text, legal token coverage, `_headers`, dependencies, Pages limits, and, when `dist/` exists, JS/CSS gzip budgets and third-party requests. Budgets are warnings (targets). Decision D-9 stays "owner to confirm".
+  - **Forbidden-term list** is a code constant in `check_release.py`. Allowed by design: negated guarantee wording ("not guaranteed"), the FAQ question about AI, and "Every recommendation carries entry, exit and stop-loss levels". The forbidden-term and alt-text checks were dry-run against current content (no findings); the rest of the guard was not run.
+  - **`<noscript>`** now says "The app is coming soon." while `launchStatus` is `coming-soon`, and shows the store links when `live` with URLs.
+  - **Cloudflare Pages limits** (Section 4.5) were not re-verified against live documentation (no network access in the sandbox). Owner: check the current limits for files per deployment, file size, and `_headers` rules before launch.
+  - **Not done in this phase (needs owner or a live site):** deployment, custom domain, HTTPS check, Lighthouse runs, real-phone test, badge click-through, link-preview test.
+- **Open owner items / post-launch update list:**
+  - Before launch: M1/M2 store URLs, M4 launch state, M5 screenshots, M6 badges, M7 domain (then set `siteUrl`, `npm run seo`), M8, M9, M11, M16 (all `[[NEEDS:]]` must be gone for `npm run check` to pass), approval of the home description and the other proposed copy (A4), N9 methodology line, M12/M13/M14/M15 as listed in the earlier phases.
+  - Run order: `npm install` (if not done), `npm run seo`, `npm run check:prelaunch`, `npm run build`, `npm run check:prelaunch` again, commit and push. At launch, `npm run check` must pass.
+  - After deploy: Lighthouse (mobile and desktop), accessibility and responsive checklists, headers check, link-preview test, badge click-through; record the results in this log.
+  - Post-launch updates: update the site whenever the app's legal text, store URLs, screenshots, registration details or fee statement change (edit config/content, `npm run seo`, `npm run check`, push). If analytics is ever wanted, log it as a separate decision (Cloudflare Web Analytics; CSP and the no-third-party rule would change).
 
 ### Master list of unresolved owner items (keep current)
 
