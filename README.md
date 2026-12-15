@@ -37,22 +37,22 @@ Raw inputs live in `assets-source/` (not deployed). Generated outputs are commit
 
 Homepage copy and section labels live in the content files.
 
-| File | Shape |
-|---|---|
-| `hero.json` | Headline, copy, action labels, overview title and optional screenshot `{ stem, alt, caption }` |
-| `about.json` | Expandable introduction in Features with registered and general versions |
-| `features.json` | Feature items with stable `id`, `icon`, `title`, `description` and optional hero `preview` |
-| `how-it-works.json` | `{ heading, steps: [{ title, description }] }` |
-| `screens.json` | Product walkthrough, price-level example, and screenshot options for the app tabs |
-| `why.json` | `{ heading, items: [{ icon, title, description }] }` |
-| `founder.json` | Founder name, role, bio, and optional approved quote. Set `portrait` to the site path of the headshot after adding the file to `public/`. |
-| `audience.json` | Audience and comparison details inside Why Investee |
-| `trust.json` | Research limits, risk notice, optional analyst details and legal links |
-| `access.json` | Trial, subscription and billing copy and action label |
-| `faq.json` | Questions, answers and optional links. Set `requiresLegalLink` for answers that depend on a published document |
-| `cta.json` | Download heading, trial message, store names and QR label |
-| `legal/*.json` | Document text and `{{path}}` values resolved from site configuration |
-| `images.manifest.json` | Generated: `{ "file.webp": { width, height } }` |
+| File                   | Shape                                                                                                                                     |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `hero.json`            | Headline, copy, action labels, overview title and optional screenshot `{ stem, alt, caption }`                                            |
+| `about.json`           | Expandable introduction in Features with registered and general versions                                                                  |
+| `features.json`        | Feature items with stable `id`, `icon`, `title`, `description` and optional hero `preview`                                                |
+| `how-it-works.json`    | `{ heading, steps: [{ title, description }] }`                                                                                            |
+| `screens.json`         | Product walkthrough, price-level example, and screenshot options for the app tabs                                                         |
+| `why.json`             | `{ heading, items: [{ icon, title, description }] }`                                                                                      |
+| `founder.json`         | Founder name, role, bio, and optional approved quote. Set `portrait` to the site path of the headshot after adding the file to `public/`. |
+| `audience.json`        | Audience and comparison details inside Why Investee                                                                                       |
+| `trust.json`           | Research limits, risk notice, optional analyst details and legal links                                                                    |
+| `access.json`          | Trial, subscription and billing copy and action label                                                                                     |
+| `faq.json`             | Questions, answers and optional links. Set `requiresLegalLink` for answers that depend on a published document                            |
+| `cta.json`             | Download heading, trial message, store names and QR label                                                                                 |
+| `legal/*.json`         | Document text and `{{path}}` values resolved from site configuration                                                                      |
+| `images.manifest.json` | Generated: `{ "file.webp": { width, height } }`                                                                                           |
 
 ## Cloudflare Pages
 
@@ -66,13 +66,13 @@ Homepage copy and section labels live in the content files.
 
 Save approved portrait captures from the app’s light mode in `assets-source/screenshots/`. Keep personal account details out of view and trim any phone system chrome that distracts from the app.
 
-| File | Capture |
-|---|---|
-| `home.png` | Home tab scrolled to Recommendations. This is the current hero image. |
-| `reports.png` | Weekly Report showing how entry, exit and outcomes are presented. |
+| File           | Capture                                                                     |
+| -------------- | --------------------------------------------------------------------------- |
+| `home.png`     | Home tab scrolled to Recommendations. This is the current hero image.       |
+| `reports.png`  | Weekly Report showing how entry, exit and outcomes are presented.           |
 | `register.png` | Create account screen with empty fields for the first Getting started step. |
-| `settings.png` | Settings screen showing alert and display controls. |
-| `learn.png` | Learn tab with the daily concept, next lesson and learning paths. |
+| `settings.png` | Settings screen showing alert and display controls.                         |
+| `learn.png`    | Learn tab with the daily concept, next lesson and learning paths.           |
 
 The Home, Weekly Report, Learn and Create account captures use Investee’s Flutter widgets in an isolated local session. Home and Reports use fictional data for DEMO and SAMPLE. The website labels those examples and starts the price sliders at the same levels as DEMO. Learn uses the app’s bundled lessons. Settings is an Android capture. Keep real recommendations and account details out of public screenshots.
 
@@ -128,4 +128,4 @@ While owner items are open, deploy to `*.pages.dev` and run `npm run check:prela
 
 ### Post-launch update list
 
-Update the site whenever the app's legal text, store URLs, screenshots, registration details or fee statement change. After each change: edit the config or content, `npm run seo`, `npm run check`, commit.
+Update the site whenever the app's legal text, store URLs, screenshots, registration details or fee statement change. After each change: edit the config or content, `npm run seo`, `npm run check`, commit..
