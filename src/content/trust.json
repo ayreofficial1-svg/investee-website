@@ -1,12 +1,12 @@
 {
   "heading": "Research and risk",
   "points": [
-    "Signals are general research. Everyone sees the same research, whatever their finances, goals or comfort with risk.",
-    "Entry, exit and stop-loss are prices to watch. The market can move past them. You place any orders through your own broker.",
-    "Check live prices with your broker before trading. Investee does not show live prices."
+    "Everything in Investee is general research. Everyone sees the same ideas, whatever their income, goals or comfort with risk.",
+    "Entry, exit and stop loss are prices to watch, not promises. A share can move past them, so you could lose more than you planned.",
+    "Investee doesn’t show live prices. Check today’s price with your broker before you trade, and place every order through them."
   ],
   "riskHeading": "Investing involves risk",
-  "riskNotice": "Returns are not guaranteed. Past results can’t tell you what will happen next.",
+  "riskNotice": "Returns are not guaranteed, and past results don’t tell you what will happen next.",
   "raHeading": "Research Analyst details",
   "raLabels": {
     "name": "Research Analyst",

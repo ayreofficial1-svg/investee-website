@@ -1,19 +1,31 @@
 {
-  "heading": "Who is Investee for?",
+  "heading": "Is Investee for you?",
   "people": [
-    { "icon": "book", "title": "New investors", "description": "Learn what entry, exit and stop-loss mean before you act on a stock idea." },
-    { "icon": "note", "title": "Investors with a busy day", "description": "Review stock ideas and past outcomes in one place when you have time." },
-    { "icon": "chart", "title": "People learning about stocks", "description": "Explore stock market basics and get familiar with common terms in Learn." }
+    {
+      "icon": "book",
+      "title": "New investors",
+      "description": "Not sure what entry, exit and stop loss mean? Learn them here before you put money in."
+    },
+    {
+      "icon": "clock",
+      "title": "Busy people",
+      "description": "Check the latest ideas in a few minutes, whenever it suits you."
+    },
+    {
+      "icon": "graduation",
+      "title": "Curious learners",
+      "description": "Build your market knowledge with short lessons and real examples."
+    }
   ],
   "comparison": {
-    "heading": "A tip versus research you can review",
+    "heading": "A tip in a message vs. an idea in Investee",
     "tip": {
-      "title": "A tip in a message",
-      "description": "You may get a stock name with little context or no clear way to look back."
+      "title": "A tip",
+      "description": "Just a stock name, often with no reason and no record. Hard to check later."
     },
     "research": {
-      "title": "Research in Investee",
-      "description": "Check the levels, read the reasoning when available and look up past ideas in the Weekly Report."
+      "title": "Investee",
+      "description": "Three prices, a note on why when available, and a record of how the idea ended in the Weekly Report."
     }
   }
 }

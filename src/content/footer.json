@@ -1,10 +1,10 @@
 {
   "navHeading": "Explore",
   "legalHeading": "Legal",
-  "contactHeading": "Contact Investee",
+  "contactHeading": "Contact",
   "backToTop": "Back to top",
-  "description": "Research for people who want to understand a stock idea before they act.",
-  "notice": "Signals are general research for everyone. They are not personal advice. Returns are not guaranteed. Past results can’t tell you what will happen next.",
+  "description": "Stock research you can read, check and learn from.",
+  "notice": "Investee shares general research, not personal advice. Investing involves risk.",
   "sebiDisclaimer": "Registration granted by SEBI, enlistment with RAASB and certification from NISM in no way guarantee the performance of the Research Analyst or provide any assurance of returns to investors.",
   "registrationLine": "Research Analyst: {name}. SEBI registration no. {number}. Validity: {validity}.",
   "contactLabel": "Email support"

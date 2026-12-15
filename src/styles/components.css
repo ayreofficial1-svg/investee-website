@@ -40,15 +40,6 @@
   background: var(--raised);
 }
 
-.button--highlight {
-  background: var(--highlight);
-  color: var(--ink);
-}
-
-.button--highlight:hover {
-  background: var(--highlight-hover);
-}
-
 .button:active {
   transform: translateY(1px);
 }
@@ -95,15 +86,17 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .store-badge {
-  --badge-height: 56px;
-  display: inline-flex;
+  --badge-height: 54px;
+  display: flex;
+  width: fit-content;
+  transition: transform 180ms var(--ease-out), box-shadow 180ms ease;
   color: var(--accent);
   text-decoration: none;
   border-radius: var(--radius-chip);
@@ -116,6 +109,7 @@
 .store-badge__art {
   width: auto;
   height: var(--badge-height);
+  object-fit: contain;
   transition: opacity var(--transition);
 }
 
@@ -124,7 +118,7 @@
   align-items: center;
   gap: var(--space-2);
   min-height: var(--badge-height);
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) clamp(0.625rem, 2vw, 1.125rem);
   border: 1px solid var(--rule);
   border-radius: var(--radius-chip);
   background: var(--surface);
@@ -147,48 +141,38 @@
   opacity: 0.85;
 }
 
-.device {
-  width: 100%;
-  margin: 0;
+.store-badge:active .store-badge__text {
+  background: var(--mast);
 }
 
-.device__screen {
-  width: min(100%, var(--device-width, 14.5rem));
-  margin-inline: auto;
-  padding: 6px;
-  border: 1px solid var(--rule);
-  border-radius: 1rem;
-  background: var(--surface);
-  box-shadow: var(--shadow-device);
+@media (prefers-reduced-motion: no-preference) {
+  .store-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .store-badge:active {
+    transform: scale(0.97);
+    box-shadow: none;
+  }
 }
 
-.device__screen img {
-  width: 100%;
-  height: auto;
-}
+@media (max-width: 440px) {
+  .store-badge {
+    --badge-height: 46px;
+  }
 
-.device__caption {
-  display: grid;
-  row-gap: var(--space-1);
-  max-width: 26ch;
-  margin: var(--space-4) auto 0;
-  color: var(--muted);
-  font-size: var(--fs-300);
-  text-align: center;
-}
+  .store-badge--compact {
+    --badge-height: 44px;
+  }
 
-.device__link {
-  display: inline-flex;
-  align-items: center;
-  justify-self: center;
-  min-height: var(--tap-min);
-  font-weight: 800;
-}
+  .store-badge__text {
+    gap: 6px;
+    padding-inline: 0.625rem;
+  }
 
-@media (max-width: 520px) {
-  .device__caption {
-    margin-block-start: var(--space-2);
-    row-gap: 0;
-    max-width: 30ch;
+  .store-badge__art {
+    width: min(41vw, 9rem);
+    height: auto;
   }
 }

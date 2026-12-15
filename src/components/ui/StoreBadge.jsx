@@ -12,6 +12,7 @@ const art = import.meta.glob('../../assets/badges/{google-play,app-store}.{svg,p
 const stores = {
   googlePlay: {
     file: 'google-play',
+    label: 'Google Play',
     mark: googlePlayMark,
     text: 'Get it on Google Play',
     name: 'Get {site} on Google Play',
@@ -19,6 +20,7 @@ const stores = {
   },
   appStore: {
     file: 'app-store',
+    label: 'App Store',
     mark: appStoreMark,
     text: 'Download on the App Store',
     name: 'Download {site} on the App Store',
@@ -46,7 +48,7 @@ export default function StoreBadge({ store, url, isListing, size }) {
       ) : (
         <span className="store-badge__text">
           <img className="store-badge__mark" src={info.mark} width="20" height="20" alt="" />
-          {isListing ? info.text : info.storefrontLabel}
+          {isListing ? info.text : info.label}
         </span>
       )}
     </a>

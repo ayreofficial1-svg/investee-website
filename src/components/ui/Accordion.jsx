@@ -1,11 +1,22 @@
-/** Accessible disclosure built on native <details>/<summary>: keyboard operable, content in the DOM without JS state. */
-export default function Accordion({ question, children }) {
+import { useId } from 'react';
+
+export default function Accordion({ question, expanded, onToggle, children }) {
+  const panelId = useId();
+
   return (
-    <details className="accordion">
-      <summary className="accordion__summary">
+    <div className="accordion">
+      <button
+        type="button"
+        className="accordion__summary"
+        aria-expanded={expanded}
+        aria-controls={panelId}
+        onClick={onToggle}
+      >
         <span>{question}</span>
-      </summary>
-      <div className="accordion__panel">{children}</div>
-    </details>
+      </button>
+      <div className="accordion__panel" id={panelId} inert={!expanded} aria-hidden={!expanded}>
+        <div className="accordion__content">{children}</div>
+      </div>
+    </div>
   );
 }

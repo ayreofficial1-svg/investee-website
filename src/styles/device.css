@@ -1,0 +1,175 @@
+.device {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.device__trigger {
+  display: block;
+  width: min(100%, max(20rem, var(--device-width, 14.5rem)));
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.device__screen {
+  display: block;
+  width: min(100%, var(--device-width, 14.5rem));
+  margin-inline: auto;
+  padding: 6px;
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow-device);
+}
+
+.device__screen img {
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+}
+
+.device__caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin: var(--space-3) auto 0;
+  color: var(--muted);
+  font-size: var(--fs-300);
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.device__caption > :not(.device__link) {
+  flex: 1 1 12rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.device__link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 1.75rem;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.device__trigger:hover .device__link,
+.device__trigger:focus-visible .device__link {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* The lock follows the native dialog, including Escape and unmounts. */
+html:has(.device-viewer[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  overscroll-behavior: none;
+}
+
+.device-viewer {
+  width: min(32rem, 100% - var(--space-5));
+  height: min(60rem, 100vh - var(--space-5));
+  height: min(60rem, 100dvh - var(--space-5));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow-device);
+}
+
+.device-viewer::backdrop {
+  background: rgb(15 61 46 / 52%);
+}
+
+.device-viewer__body {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: var(--space-1) var(--space-2) var(--space-2);
+  gap: var(--space-1);
+  font-size: var(--fs-300);
+}
+
+.device-viewer__tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.device-viewer__tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  border: 0;
+  border-radius: var(--radius-button);
+  padding: var(--space-1) var(--space-3);
+  background: transparent;
+  font-weight: 800;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.device-viewer__tools button:hover {
+  background: var(--raised);
+}
+
+.device-viewer__tools button:active {
+  background: var(--mast);
+}
+
+.device-viewer__tools button:focus-visible,
+.device-viewer__viewport:focus-visible {
+  outline-offset: -3px;
+}
+
+.device-viewer__viewport {
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius-chip);
+  background: var(--bg);
+}
+
+.device-viewer__viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.device-viewer__viewport[data-zoomed='true'] img {
+  width: 32rem;
+  max-width: none;
+  height: auto;
+}
+
+.device-viewer__body p {
+  margin: var(--space-1) auto;
+  line-height: 1.35;
+  color: var(--muted);
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .device-viewer[open] {
+    animation: enter-softly 180ms var(--ease-out) both;
+  }
+}

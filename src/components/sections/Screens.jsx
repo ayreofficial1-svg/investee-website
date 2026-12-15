@@ -6,9 +6,6 @@ import DeviceFrame from '../ui/DeviceFrame.jsx';
 import PriceLevelsDemo from '../ui/PriceLevelsDemo.jsx';
 import '../../styles/research.css';
 
-const HOME = 'recommendation-preview';
-const REPORTS = 'weekly-report-preview';
-
 function findImage(captures) {
   for (const { stem, alt, caption } of captures) {
     const image = screenshot(stem);
@@ -17,32 +14,57 @@ function findImage(captures) {
   return null;
 }
 
-export default function Screens() {
-  const items = preview.items.map((item) => ({ ...item, image: findImage(item.captures) }))
-    .filter(({ optional, image }) => !optional || image);
-  const [active, setActive] = useState(HOME);
-  const [playing, setPlaying] = useState(false);
-  const previewTimer = useRef(null);
-  const anchors = items.map(({ id }) => id).join(' ');
+const items = preview.items.map((item) => ({ ...item, image: findImage(item.captures) }))
+  .filter(({ optional, image }) => !optional || image);
+const last = items.length - 1;
+const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 
-  function stopPreview() {
-    window.clearTimeout(previewTimer.current);
-    previewTimer.current = null;
+export default function Screens() {
+  const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [canPlay, setCanPlay] = useState(motion.matches);
+  const controls = useRef(null);
+
+  function selectTab(index) {
     setPlaying(false);
+    setActive(index);
   }
 
-  useEffect(() => () => window.clearTimeout(previewTimer.current), []);
+  useEffect(() => {
+    function changeMotion() {
+      setPlaying(false);
+      setCanPlay(motion.matches);
+    }
+    motion.addEventListener('change', changeMotion);
+    return () => motion.removeEventListener('change', changeMotion);
+  }, []);
+
+  useEffect(() => {
+    if (!playing || !('IntersectionObserver' in window)) return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) setPlaying(false);
+    });
+    observer.observe(controls.current);
+    return () => observer.disconnect();
+  }, [playing]);
+
+  useEffect(() => {
+    if (!playing) return undefined;
+    const timer = window.setTimeout(() => {
+      setActive(active + 1);
+      if (active + 1 === last) setPlaying(false);
+    }, 4200);
+    return () => window.clearTimeout(timer);
+  }, [playing, active]);
 
   useEffect(() => {
     let frame;
     function followLink() {
-      const id = window.location.hash.slice(1);
-      if (!anchors.split(' ').includes(id)) return;
-
-      window.clearTimeout(previewTimer.current);
-      previewTimer.current = null;
       setPlaying(false);
-      setActive(id);
+      const index = items.findIndex(({ id }) => id === window.location.hash.slice(1));
+      if (index < 0) return;
+
+      setActive(index);
       window.cancelAnimationFrame(frame);
       frame = window.requestAnimationFrame(() => {
         document.getElementById('screens')?.scrollIntoView({ block: 'start' });
@@ -63,66 +85,50 @@ export default function Screens() {
       window.removeEventListener('hashchange', followLink);
       document.removeEventListener('click', followRepeatedLink);
     };
-  }, [anchors]);
+  }, []);
 
-  function selectTab(id) {
-    stopPreview();
-    setActive(id);
-  }
-
-  function handleTabKey(event) {
-    const index = items.findIndex(({ id }) => event.target.id === `${id}-tab`);
-    if (index < 0) return;
-
+  function handleTabKey(event, index) {
     const targets = {
       ArrowLeft: (index - 1 + items.length) % items.length,
       ArrowRight: (index + 1) % items.length,
       Home: 0,
-      End: items.length - 1,
+      End: last,
     };
-    const target = items[targets[event.key]];
-    if (!target) return;
+    const next = targets[event.key];
+    if (next === undefined) return;
 
     event.preventDefault();
-    selectTab(target.id);
-    document.getElementById(`${target.id}-tab`)?.focus();
+    selectTab(next);
+    document.getElementById(`${items[next].id}-tab`)?.focus();
   }
 
   function togglePreview() {
-    if (playing) {
-      stopPreview();
-      return;
-    }
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setActive(active === REPORTS ? HOME : REPORTS);
-      return;
-    }
-
-    setActive(HOME);
-    setPlaying(true);
-    previewTimer.current = window.setTimeout(() => {
-      previewTimer.current = null;
-      setActive(REPORTS);
+    if (!canPlay) {
+      selectTab((active + 1) % items.length);
+    } else if (playing) {
       setPlaying(false);
-    }, 2600);
+    } else {
+      setActive(0);
+      setPlaying(true);
+    }
   }
 
   return (
     <Section id="screens" title={preview.heading} variant="raised" className="research-preview">
       <p className="research-preview__intro">{preview.intro}</p>
-      <div className="research-preview__controls">
-        <div className="research-preview__tabs" role="tablist" aria-label={preview.tabLabel} onKeyDown={handleTabKey}>
-          {items.map(({ id, tab }) => (
+      <div className="research-preview__controls" ref={controls}>
+        <div className="research-preview__tabs" role="tablist" aria-label={preview.tabLabel}>
+          {items.map(({ id, tab }, index) => (
             <button
               key={id}
               id={`${id}-tab`}
               type="button"
               role="tab"
-              aria-selected={active === id}
+              aria-selected={active === index}
               aria-controls={id}
-              tabIndex={active === id ? 0 : -1}
-              onClick={() => selectTab(id)}
+              tabIndex={active === index ? 0 : -1}
+              onClick={() => selectTab(index)}
+              onKeyDown={(event) => handleTabKey(event, index)}
             >
               {tab}
             </button>
@@ -130,55 +136,53 @@ export default function Screens() {
         </div>
         <button className="research-preview__play" type="button" onClick={togglePreview}>
           <span className="research-preview__play-mark" data-playing={playing} aria-hidden="true" />
-          {playing ? preview.stopPreview : preview.playPreview}
+          {!canPlay ? preview.nextPreview : playing ? preview.stopPreview : preview.playPreview}
         </button>
       </div>
-      {items.map(({ id, title, description, details, diagram, note, image }) => (
-        <article
-          key={id}
-          id={id}
-          role="tabpanel"
-          aria-labelledby={`${id}-tab`}
-          tabIndex={0}
-          hidden={active !== id}
-          className="research-preview__panel"
-          data-report={id === REPORTS}
-          onPointerDownCapture={playing ? stopPreview : undefined}
-          onKeyDownCapture={playing ? stopPreview : undefined}
-        >
-          {active === id && (
-            <div className={`research-preview__body${diagram || image ? ' research-preview__body--illustrated' : ''}`}>
-              <div className="research-preview__copy">
-                <h3>{title}</h3>
-                <p>{description}</p>
-                {details && (
-                  <dl className="research-preview__details">
-                    {details.map(({ label, description: meaning }) => (
-                      <div key={label}>
-                        <dt>{label}</dt>
-                        <dd>{meaning}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                )}
-                {note && <p className="research-preview__note">{note}</p>}
-              </div>
-              {(diagram || image) && (
-                <div className="research-preview__visual">
-                  {diagram && <PriceLevelsDemo copy={diagram} />}
-                  {image && (
-                    <DeviceFrame
-                      image={image}
-                      sizes="(min-width: 880px) 320px, min(80vw, 296px)"
-                      caption={image.caption}
-                    />
-                  )}
-                </div>
+      <div
+        className="research-preview__panels"
+        onFocusCapture={() => setPlaying(false)}
+        onPointerDownCapture={() => setPlaying(false)}
+      >
+        {items.map(({ id, title, description, details, diagram, note, image }, index) => (
+          <article
+            key={id}
+            id={id}
+            role="tabpanel"
+            aria-labelledby={`${id}-tab`}
+            tabIndex={0}
+            inert={active !== index}
+            aria-hidden={active !== index}
+            className={`research-preview__panel${diagram ? ' research-preview__panel--practice' : ''}`}
+          >
+            <div className="research-preview__copy">
+              <h3>{title}</h3>
+              <p>{description}</p>
+              {details && (
+                <dl className="research-preview__details">
+                  {details.map(({ label, description: meaning }) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{meaning}</dd>
+                    </div>
+                  ))}
+                </dl>
               )}
+              {note && <p className="research-preview__note">{note}</p>}
+              {diagram && <PriceLevelsDemo copy={diagram} />}
             </div>
-          )}
-        </article>
-      ))}
+            {image && (
+              <div className="research-preview__visual">
+                <DeviceFrame
+                  image={image}
+                  sizes={diagram ? '(min-width: 800px) 284px, 98px' : '(min-width: 800px) 214px, 196px'}
+                  caption={image.caption}
+                />
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
     </Section>
   );
 }

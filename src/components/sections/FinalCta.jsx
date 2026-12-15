@@ -13,9 +13,12 @@ export default function FinalCta() {
   });
 
   return (
-    <Section id="download" title={cta.heading} className="final-cta" layout="section__split">
-      <div className="final-cta__body">
+    <Section id="download" title={cta.heading} className="final-cta" layout="final-cta__grid">
+      <div className="final-cta__message">
+        <p className="final-cta__trial">{cta.trial}</p>
         <p>{cta.liveBody}</p>
+      </div>
+      <div className="final-cta__body">
         <StoreBadges />
         {codes.length ? (
           <div className="final-cta__codes">

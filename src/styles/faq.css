@@ -5,6 +5,7 @@
 }
 
 .faq__topics {
+  container-type: inline-size;
   min-inline-size: 0;
 }
 
@@ -25,11 +26,12 @@
   font-size: var(--fs-300);
   font-weight: 700;
   cursor: pointer;
-  transition: background-color var(--transition), border-color var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
 }
 
 .faq__tabs button:hover {
   border-color: var(--accent);
+  background: var(--raised);
 }
 
 .faq__tabs button[aria-selected='true'] {
@@ -37,11 +39,46 @@
   background: var(--mast);
 }
 
+.faq__tabs button:active {
+  background: var(--rule);
+}
+
+@container (max-width: 30rem) {
+  .faq__tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .faq__tabs button {
+    padding-inline: var(--space-2);
+    line-height: 1.3;
+  }
+}
+
+/* The tallest topic sizes the shared row, even when it is inactive. */
+.faq__panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .faq__list {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
   overflow: clip;
   border: 1px solid var(--rule);
   border-radius: var(--radius-card);
   background: var(--surface);
+}
+
+.faq__list[aria-hidden='true'] {
+  visibility: hidden;
+}
+
+.faq .accordion {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
 }
 
 .faq .accordion + .accordion {
@@ -50,16 +87,24 @@
 
 .faq .accordion__summary {
   display: flex;
+  flex: 1 0 auto;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
   min-height: var(--tap-min);
   padding: var(--space-4) clamp(var(--space-4), 3vw, var(--space-5));
+  border: 0;
+  background: transparent;
   color: var(--ink);
   font-weight: 800;
+  text-align: start;
+  line-height: 1.4;
   cursor: pointer;
-  list-style: none;
   transition: background-color var(--transition), color var(--transition);
+}
+
+.faq .accordion:only-child .accordion__summary {
+  flex-grow: 0;
 }
 
 .faq .accordion__summary:hover {
@@ -69,10 +114,6 @@
 
 .faq .accordion__summary:focus-visible {
   outline-offset: -3px;
-}
-
-.faq .accordion__summary::-webkit-details-marker {
-  display: none;
 }
 
 .faq .accordion__summary::after {
@@ -87,13 +128,28 @@
   transition: transform 200ms var(--ease-out);
 }
 
-.faq .accordion[open] > .accordion__summary::after {
+.faq .accordion__summary[aria-expanded='true']::after {
   transform: rotate(-135deg);
 }
 
 .faq .accordion__panel {
-  padding: 0 clamp(var(--space-4), 3vw, var(--space-5)) var(--space-4);
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 240ms var(--ease-out), opacity 170ms ease;
+}
+
+.faq .accordion__panel[aria-hidden='false'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq .accordion__content {
+  min-block-size: 0;
+  overflow: hidden;
+  padding-inline: clamp(var(--space-4), 3vw, var(--space-5));
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 .faq .accordion__panel p {
@@ -102,6 +158,10 @@
 
 .faq .accordion__panel p + p {
   margin-top: var(--space-3);
+}
+
+.faq .accordion__panel p:last-child {
+  margin-bottom: var(--space-4);
 }
 
 .faq__links {
@@ -135,22 +195,39 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
-    .faq .accordion {
-      interpolate-size: allow-keywords;
-    }
-
-    .faq .accordion::details-content {
-      block-size: 0;
-      overflow: clip;
-      opacity: 0;
-      transition: block-size 230ms var(--ease-out), opacity 180ms ease, content-visibility 230ms allow-discrete;
-    }
-
-    .faq .accordion[open]::details-content {
-      block-size: auto;
-      opacity: 1;
-    }
+@media (max-width: 839px) {
+  .faq__support {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--space-4);
+    padding: var(--space-4);
   }
+
+  .faq__support .icon-tile {
+    grid-row: 1 / 3;
+    margin: 0;
+  }
+
+  .faq__support .button {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq__tabs button:hover {
+    transform: translateY(-1px);
+  }
+
+  .faq__tabs button:active {
+    transform: scale(0.97);
+  }
+
+  .section--entering .faq__list[aria-hidden='false'] .accordion {
+    animation: enter-softly 320ms var(--ease-out) both;
+  }
+
+  .section--entering .faq__list[aria-hidden='false'] .accordion:nth-child(2) { animation-delay: 60ms; }
+  .section--entering .faq__list[aria-hidden='false'] .accordion:nth-child(3) { animation-delay: 120ms; }
+  .section--entering .faq__list[aria-hidden='false'] .accordion:nth-child(4) { animation-delay: 180ms; }
 }

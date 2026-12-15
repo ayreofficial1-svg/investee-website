@@ -203,10 +203,14 @@ FORBIDDEN = [
             re.I,
         ),
     ),
+    # The owner confirmed a free trial. Duration, pricing and plan terms still come from the stores.
     (
         "pricing promise (M10)",
         re.compile(
-            r"(?:₹|\bRs\.?|\bINR)\s?\d|\bfree[- ](?:trial|plan|tier|access)\b|\b\d+[- ]day (?:free )?trial\b|\bper (?:month|year)\b|/\s?(?:month|year|mo|yr)\b|\bdiscount|\blimited[- ]time\b",
+            r"(?:₹|\bRs\.?|\bINR)\s?\d|\bfree[- ](?:plan|tier|access)\b|"
+            r"\b\d+[- ](?:day|week|month|year)s? (?:free\b|trial\b)|"
+            r"\b(?:free|trial)\b.{0,25}\b\d+[- ](?:day|week|month|year)s?\b|"
+            r"\bper (?:month|year)\b|/\s?(?:month|year|mo|yr)\b|\bdiscount|\blimited[- ]time\b",
             re.I,
         ),
     ),

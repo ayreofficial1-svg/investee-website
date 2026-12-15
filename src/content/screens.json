@@ -1,119 +1,138 @@
 {
-  "heading": "Look inside Investee",
-  "intro": "Use an example to explore price levels, then take a look at the real app.",
+  "heading": "Try it yourself",
+  "intro": "Move the prices in the practice example to see how an idea works. Then browse the real app screens.",
   "tabLabel": "Investee app preview",
-  "playPreview": "Play app preview",
+  "playPreview": "Play preview",
   "stopPreview": "Stop preview",
+  "nextPreview": "Next screen",
   "items": [
     {
       "id": "recommendation-preview",
       "tab": "Home",
-      "title": "What do these prices mean?",
-      "description": "A stock idea can show three prices the analyst is watching. Each price tells you something different about the idea.",
+      "title": "How to read a stock idea",
+      "description": "Every idea comes with three prices.",
       "details": [
         {
-          "label": "Stop",
-          "description": "The price where the analyst would rethink the idea."
-        },
-        {
           "label": "Entry",
-          "description": "The price the analyst uses as a starting point."
+          "description": "The price at which the analyst suggests buying."
         },
         {
           "label": "Exit",
-          "description": "The price the analyst is watching as a target."
+          "description": "The price at which the analyst suggests selling to take a profit."
+        },
+        {
+          "label": "Stop loss",
+          "description": "The price at which the analyst suggests selling to limit your loss if the idea goes wrong."
         }
       ],
       "captures": [
         {
-          "stem": "recommendation-detail",
-          "alt": "Investee recommendation with Entry, Exit and Stop levels",
-          "caption": "Real Investee screen. Stock names and figures are hidden."
+          "stem": "home",
+          "alt": "Investee Home with prices and reasoning for two fictional stocks",
+          "caption": "Fictional stocks and prices. The screen shows the starting example."
         }
       ],
       "diagram": {
-        "title": "Try the price levels",
+        "title": "Try the three prices",
         "exampleLabel": "Practice example",
-        "description": "This tool lets you practice reading a stock idea that expects the price to rise. Move a slider or drag a dot to change one of the three prices. The example updates as you move it.",
-        "units": "Price units",
-        "chartLabel": "Interactive line marking the stop, entry and exit levels",
-        "controlsLabel": "Adjust the three price levels",
+        "description": "Imagine an idea where the analyst expects the share price to rise. Drag a dot or use a slider to change the prices and see how much you could gain or lose per share.",
+        "chartLabel": "Stop loss, Entry and Exit prices in rupees",
+        "controlsLabel": "Adjust the three prices in rupees",
         "levels": {
-          "stop": "Stop",
+          "stop": "Stop loss",
           "entry": "Entry",
           "exit": "Exit"
         },
-        "riskLabel": "Distance down to Stop",
-        "rewardLabel": "Distance up to Exit",
-        "gaugeLabel": "Risk compared with reward",
-        "example": "From Entry at {entry}, a drop to Stop at {stop} is {risk} units. A rise to Exit at {exit} is {reward} units. The gauge compares the sizes of those two moves.",
-        "reset": "Reset example",
-        "note": "These prices are only for practice. Real prices can go past any of these levels."
+        "riskLabel": "If it falls to Stop loss",
+        "rewardLabel": "If it rises to Exit",
+        "gaugeLabel": "Risk and reward",
+        "example": "Buy at {entry}. If the price falls to {stop}, you lose {risk} per share. If it rises to {exit}, you gain {reward} per share. The more green on the gauge, the bigger the possible gain compared with the possible loss.",
+        "reset": "Start over",
+        "note": "Practice numbers only. Real prices can move past Stop loss or Exit."
       }
     },
     {
       "id": "weekly-report-preview",
       "tab": "Reports",
-      "title": "Review how ideas ended",
-      "description": "The Weekly Report shows the entry, exit and reported outcome for past ideas. Browse the available weeks in the app.",
+      "title": "See how past ideas ended",
+      "description": "The Weekly Report lists earlier ideas week by week, with the entry price, the exit price and the result.",
       "details": [
         {
           "label": "Entry and exit",
-          "description": "Compare the recorded prices at the beginning and end of an idea."
+          "description": "The prices recorded when the idea started and ended."
         },
         {
           "label": "Target hit",
-          "description": "The idea reached its exit target."
+          "description": "The price reached the Exit level."
         },
         {
-          "label": "Stop-loss hit",
-          "description": "The idea reached its stop level."
+          "label": "Stop loss hit",
+          "description": "The price fell to the Stop loss level."
         }
       ],
-      "note": "Past results don’t predict future returns.",
+      "note": "Figures are per share, before costs and taxes.",
       "captures": [
         {
           "stem": "reports",
-          "alt": "Investee’s Weekly Report showing the entry, exit and outcome fields",
-          "caption": "Real Investee screen. Stock names, dates and figures are hidden."
+          "alt": "Investee Weekly Report with one fictional idea reaching its target and another reaching its stop loss",
+          "caption": "Example only. Fictional stocks, dates and results."
         }
       ]
     },
     {
       "id": "learn-preview",
       "tab": "Learn",
-      "title": "Start with the stock market basics",
-      "description": "The Learning Hub is the place for short lessons in Investee. Here are a few useful terms to get started.",
+      "title": "Learn the basics",
+      "description": "Short lessons explain how the market works. Here are three terms to start with.",
       "details": [
-        { "label": "Shares", "description": "A share represents a small piece of ownership in a company." },
-        { "label": "Price levels", "description": "Entry, exit and stop-loss are reference prices in a stock idea." },
-        { "label": "Market risk", "description": "Stock prices can fall as well as rise, and you can lose money." }
+        {
+          "label": "Shares",
+          "description": "A share is a small piece of ownership in a company."
+        },
+        {
+          "label": "Price levels",
+          "description": "Entry, Exit and Stop loss are the three prices in every stock idea."
+        },
+        {
+          "label": "Market risk",
+          "description": "Share prices can fall as well as rise, so you can lose money."
+        }
       ],
-      "note": "These are example topics. Open Learn in the app to check the lesson library.",
       "captures": [
         {
           "stem": "learn",
-          "alt": "The Investee Learning Hub with subject and course counts and an empty lesson library",
-          "caption": "The real Learning Hub. The lesson library was empty in this capture."
+          "alt": "Investee Learn with today’s concept, a lesson about owning a share and learning paths"
         }
       ]
     },
     {
       "id": "profile-preview",
       "tab": "Profile",
-      "title": "Choose how the app works for you",
-      "description": "Open Settings to change the text size, display theme or recommendations alerts.",
+      "title": "Set the app up your way",
+      "description": "In Settings you can change the text size, pick a theme and choose which alerts you get.",
+      "details": [
+        {
+          "label": "Text size",
+          "description": "Choose small, default or large text across the app."
+        },
+        {
+          "label": "Theme",
+          "description": "Pick a light or dark theme, or follow your phone’s settings."
+        },
+        {
+          "label": "Alerts",
+          "description": "Choose what appears on your phone and which alerts to keep in the app."
+        }
+      ],
       "optional": true,
       "captures": [
         {
           "stem": "settings",
-          "alt": "Investee’s Settings screen showing text size and alert preferences",
-          "caption": "Real Investee Settings screen."
+          "alt": "Investee Settings showing text size, theme and notification choices"
         },
         {
           "stem": "profile",
-          "alt": "Investee’s Profile screen with app preferences",
-          "caption": "Real Investee Profile screen."
+          "alt": "Investee Profile showing app preferences"
         }
       ]
     }

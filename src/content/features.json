@@ -1,33 +1,31 @@
 {
-  "heading": "What you’ll find inside",
-  "intro": "A stock tip is easy to share. The reasoning and history are harder to find. Investee gives you a place to look for both.",
+  "heading": "What’s inside the app",
+  "intro": "A tip in a chat group can come with no reason and no record. Investee keeps the idea, the reasoning and the result together, so you can look back whenever you like.",
   "items": [
     {
       "id": "recommendations",
       "icon": "chart",
       "title": "Stock ideas",
-      "preview": "Entry, exit and stop-loss levels",
-      "description": "Read the entry, exit and stop-loss levels. When the analyst includes a note, you can also read the reasoning.",
-      "capture": "home",
+      "preview": "Entry, exit and stop loss",
+      "description": "Each idea shows where to buy, where to take profit and where to cut a loss. The analyst can add a short note explaining why.",
       "href": "#recommendation-preview",
-      "linkLabel": "Read a recommendation"
+      "linkLabel": "See an idea"
     },
     {
       "id": "weekly-report",
-      "icon": "report",
+      "icon": "calendar",
       "title": "Weekly Report",
-      "preview": "Review past ideas by week",
-      "description": "Compare the entry and exit shown for past ideas, and see if the target or stop-loss was reached.",
-      "capture": "reports",
+      "preview": "See how past ideas ended",
+      "description": "Look back at earlier ideas week by week. See whether each one reached its target or its stop loss.",
       "href": "#weekly-report-preview",
-      "linkLabel": "Open the report preview"
+      "linkLabel": "See the report"
     },
     {
       "id": "learn",
-      "icon": "book",
+      "icon": "graduation",
       "title": "Learn",
-      "preview": "Short lessons about stocks",
-      "description": "Learn is where short lessons on stocks and common market terms appear.",
+      "preview": "Short lessons on stocks",
+      "description": "Short lessons explain how the stock market works in plain language.",
       "href": "#learn-preview",
       "linkLabel": "See the Learn tab"
     },
@@ -35,13 +33,13 @@
       "id": "alerts",
       "icon": "bell",
       "title": "Alerts",
-      "description": "Choose whether to get push and in-app alerts for new ideas and updates. Find the controls in Settings."
+      "description": "Get a notification when there’s a new idea or an update. You can switch alerts off any time in Settings."
     },
     {
       "id": "display-settings",
-      "icon": "sliders",
-      "title": "Display settings",
-      "description": "Adjust the app’s appearance and text size."
+      "icon": "type",
+      "title": "Easy reading",
+      "description": "Make the text bigger or pick the theme that’s comfortable for your eyes."
     }
   ]
 }

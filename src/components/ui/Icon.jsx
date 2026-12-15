@@ -1,4 +1,34 @@
 const ICONS = {
+  zoom: (
+    <>
+      <circle cx="10.5" cy="10.5" r="6.75" />
+      <path d="M15.5 15.5 21 21M8 10.5h5M10.5 8v5" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="5" y="10" width="14" height="11" rx="2.5" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" />
+    </>
+  ),
+  broker: <path d="m2.5 8 9.5-5 9.5 5v1H2.5zM5.5 12v5m4.3-5v5m4.4-5v5m4.3-5v5M3 20.5h18" />,
+  history: <path d="M3 4v5h5M3.5 9a9 9 0 1 1 .4 7M12 7v5l3 2" />,
+  calendar: (
+    <>
+      <rect x="3.5" y="5" width="17" height="16" rx="2.5" />
+      <path d="M8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4" />
+    </>
+  ),
+  graduation: <path d="m2 9 10-5 10 5-10 5zM6 11v5.5a10 10 0 0 0 12 0V11m4-2v7" />,
+  type: <path d="M2 7V5h12v2M8 5v14m-3 0h6m2-7v-1h9v1m-4.5-1v8m-2 0h4" />,
+  idea: <path d="M9 17c0-4-4-4-4-8a7 7 0 0 1 14 0c0 4-4 4-4 8zM10 21h4m-2-4v-5l-2-2m2 2 2-2" />,
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 6.5V12l3.5 2" />
+    </>
+  ),
+  compare: <path d="M3 7h17l-4-4m5 14H4l4 4M20 7l-4 4M4 17l4-4" />,
   chart: <path d="M4 4v16h16M8 14l4-4 3 3 5-6" />,
   'profile-silhouette': (
     <g fill="currentColor" stroke="none">
@@ -31,23 +61,10 @@ const ICONS = {
       <path d="M9 12l2 2 4-4" />
     </>
   ),
-  sliders: (
-    <>
-      <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
-      <circle cx="15" cy="7" r="2" />
-      <circle cx="9" cy="17" r="2" />
-    </>
-  ),
   mail: (
     <>
       <path d="M4 6h16v12H4z" />
       <path d="M4 7l8 6 8-6" />
-    </>
-  ),
-  note: (
-    <>
-      <path d="M5 4h14v16H5z" />
-      <path d="M9 9h6M9 13h4" />
     </>
   ),
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,

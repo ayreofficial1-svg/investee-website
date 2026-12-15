@@ -2,13 +2,54 @@ import { useRef, useState } from 'react';
 import site from '../../config/site.config.json';
 import faq from '../../content/faq.json';
 import { isConfigured } from '../../lib/configured.js';
-import { isPublishedLegalHref } from '../../lib/legal.js';
+import { isPublishedLegalHref, resolveTokens } from '../../lib/legal.js';
 import { raIdentityResolved } from '../../lib/ra.js';
 import Section from '../layout/Section.jsx';
 import Accordion from '../ui/Accordion.jsx';
 import Button from '../ui/Button.jsx';
 import Icon from '../ui/Icon.jsx';
 import '../../styles/faq.css';
+
+const items = faq.items.flatMap((item) => {
+  if (item.requiresRegistration && !raIdentityResolved) return [];
+  const links = item.links?.filter(({ href }) => href.startsWith('#') || isPublishedLegalHref(href)) ?? [];
+  if (item.requiresLegalLink && !links.length) return [];
+  return [{ ...item, links, answer: resolveTokens(item.answer) }];
+});
+
+function FaqPanel({ id, active }) {
+  const questions = items.filter((item) => item.group === id);
+  const [expanded, setExpanded] = useState(questions.length === 1 ? questions[0].question : null);
+
+  return (
+    <div
+      className="faq__list"
+      id={`faq-panel-${id}`}
+      role="tabpanel"
+      aria-labelledby={`faq-tab-${id}`}
+      aria-hidden={!active}
+      inert={!active}
+    >
+      {questions.map(({ question, answer, links }) => (
+        <Accordion
+          key={question}
+          question={question}
+          expanded={expanded === question}
+          onToggle={() => setExpanded(expanded === question ? null : question)}
+        >
+          <p>{answer}</p>
+          {links.length > 0 && (
+            <p className="faq__links">
+              {links.map(({ href, label }) => (
+                <a key={href} href={href} hrefLang={href.startsWith('/') ? 'en-IN' : undefined}>{label}</a>
+              ))}
+            </p>
+          )}
+        </Accordion>
+      ))}
+    </div>
+  );
+}
 
 export default function Faq() {
   const [activeGroup, setActiveGroup] = useState(faq.groups[0].id);
@@ -57,36 +98,11 @@ export default function Faq() {
             ))}
           </div>
 
-          {faq.groups.map(({ id }) => (
-            <div
-              key={id}
-              className="faq__list"
-              id={`faq-panel-${id}`}
-              role="tabpanel"
-              aria-labelledby={`faq-tab-${id}`}
-              hidden={activeGroup !== id}
-            >
-              {faq.items.map((item, index) => {
-                if (item.group !== id || (item.requiresRegistration && !raIdentityResolved)) return null;
-
-                const links = item.links?.filter(({ href }) => href.startsWith('#') || isPublishedLegalHref(href)) ?? [];
-                if (item.requiresLegalLink && !links.length) return null;
-
-                return (
-                  <Accordion key={index} question={item.question}>
-                    <p>{item.answer}</p>
-                    {links.length > 0 && (
-                      <p className="faq__links">
-                        {links.map(({ href, label }) => (
-                          <a key={href} href={href} hrefLang={href.startsWith('/') ? 'en-IN' : undefined}>{label}</a>
-                        ))}
-                      </p>
-                    )}
-                  </Accordion>
-                );
-              })}
-            </div>
-          ))}
+          <div className="faq__panels">
+            {faq.groups.map(({ id }) => (
+              <FaqPanel key={id} id={id} active={activeGroup === id} />
+            ))}
+          </div>
         </div>
 
         {hasSupport && (

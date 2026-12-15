@@ -31,9 +31,9 @@ export default function Footer({ home = true }) {
               <span className="brand__name">{site.name}</span>
             </a>
             <p>{footer.description}</p>
-            <StoreBadges size="compact" />
+            {!home && <StoreBadges size="compact" />}
           </div>
-          <nav aria-label={layout.footerNavLabel}>
+          <nav className="site-footer__explore" aria-label={layout.footerNavLabel}>
             <h2 className="site-footer__heading">{footer.navHeading}</h2>
             <ul className="site-footer__links">
               {layout.nav.concat(layout.research).map((item) => (
@@ -59,7 +59,9 @@ export default function Footer({ home = true }) {
             {hasSupport ? (
               <>
                 <h2 className="site-footer__heading">{footer.contactHeading}</h2>
-                <a className="site-footer__email" href={`mailto:${contact.supportEmail}`}>{contact.supportEmail}</a>
+                <a className="site-footer__email" href={`mailto:${contact.supportEmail}`}>
+                  <Icon name="mail" size={17} />{footer.contactLabel}
+                </a>
               </>
             ) : null}
             <a className="site-footer__back" href={home ? '#top' : '#main'}>

@@ -1,6 +1,6 @@
 # Investee website
 
-Static promotional site for the Investee app, built with Vite, React and self-hosted Manrope fonts. The site uses the Flutter app’s light palette on every page. Cloudflare Pages serves the static output. Python is used for local asset and SEO tooling. `website_implementation_plan.md` records the original implementation phases.
+Static promotional site for the Investee app, built with Vite, React and self-hosted Manrope fonts. The site uses the Flutter app’s light palette with a forest green download section. Cloudflare Pages serves the static output. Python is used for local asset and SEO tooling. `website_implementation_plan.md` records the original implementation phases.
 
 ## Run locally
 
@@ -40,17 +40,17 @@ Homepage copy and section labels live in the content files.
 | File | Shape |
 |---|---|
 | `hero.json` | Headline, copy, action labels, overview title and optional screenshot `{ stem, alt, caption }` |
-| `about.json` | Heading, registered and general introductions and supporting paragraphs |
+| `about.json` | Expandable introduction in Features with registered and general versions |
 | `features.json` | Feature items with stable `id`, `icon`, `title`, `description` and optional hero `preview` |
 | `how-it-works.json` | `{ heading, steps: [{ title, description }] }` |
 | `screens.json` | Product walkthrough, price-level example, and screenshot options for the app tabs |
 | `why.json` | `{ heading, items: [{ icon, title, description }] }` |
 | `founder.json` | Founder name, role, bio, and optional approved quote. Set `portrait` to the site path of the headshot after adding the file to `public/`. |
-| `audience.json` | Audience descriptions and comparison of a tip with research people can review |
+| `audience.json` | Audience and comparison details inside Why Investee |
 | `trust.json` | Research limits, risk notice, optional analyst details and legal links |
-| `access.json` | `{ heading, body }` |
+| `access.json` | Trial, subscription and billing copy and action label |
 | `faq.json` | Questions, answers and optional links. Set `requiresLegalLink` for answers that depend on a published document |
-| `cta.json` | Download section heading |
+| `cta.json` | Download heading, trial message, store names and QR label |
 | `legal/*.json` | Document text and `{{path}}` values resolved from site configuration |
 | `images.manifest.json` | Generated: `{ "file.webp": { width, height } }` |
 
@@ -70,11 +70,15 @@ Save approved portrait captures from the app’s light mode in `assets-source/sc
 |---|---|
 | `home.png` | Home tab scrolled to Recommendations. This is the current hero image. |
 | `reports.png` | Weekly Report showing how entry, exit and outcomes are presented. |
-| `recommendation-detail.png` | Optional close-up of a recommendation, for the explanation of entry, exit and stop-loss. |
+| `register.png` | Create account screen with empty fields for the first Getting started step. |
 | `settings.png` | Settings screen showing alert and display controls. |
-| `learn.png` | Learning Hub screen. The website labels the example topics separately from the app’s lesson library. |
+| `learn.png` | Learn tab with the daily concept, next lesson and learning paths. |
 
-The current Home and Weekly Report images are Android screenshots with identifying details and figures covered for the public preview. Only put the public versions in `assets-source/screenshots/`. `npm run assets` converts these to responsive WebP files while keeping the original proportions. `src/content/hero.json` selects the hero screenshot, and `src/content/screens.json` pairs the other captures with the matching feature explanations.
+The Home, Weekly Report, Learn and Create account captures use Investee’s Flutter widgets in an isolated local session. Home and Reports use fictional data for DEMO and SAMPLE. The website labels those examples and starts the price sliders at the same levels as DEMO. Learn uses the app’s bundled lessons. Settings is an Android capture. Keep real recommendations and account details out of public screenshots.
+
+Save only public images in `assets-source/screenshots/`. `npm run assets` converts them to responsive WebP files while preserving their proportions. `src/content/hero.json`, `src/content/screens.json` and `src/content/how-it-works.json` select the captures and their captions.
+
+The owner confirmed a free trial. The store controls the trial length, eligibility and renewal price. Confirm that the live products offer the trial and that the subscription covers recommendations and alerts before publishing. If the offer changes, update the hero, access, FAQ, closing section and the fallback in `index.html`.
 
 Official badges live in `src/assets/badges/` as `google-play.svg` or `.png` and `app-store.svg` or `.png`. `npm run badges` can fetch the artwork when network access is available. After confirming the live listing URLs, run `npm run qr` and commit the generated images and `src/content/store-qr.json`. A QR code appears only when it matches the active listing URL.
 

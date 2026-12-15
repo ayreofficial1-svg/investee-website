@@ -1,20 +1,20 @@
 {
-  "heading": "Why use Investee?",
+  "heading": "Why Investee",
   "items": [
     {
-      "icon": "shield",
-      "title": "You stay in control",
-      "description": "Investee shares research. Your broker handles your trades, money and shares."
+      "icon": "idea",
+      "title": "Reasons, not just names",
+      "description": "Every idea comes with its prices and, when the analyst adds one, a note on why."
     },
     {
       "icon": "report",
-      "title": "A record you can revisit",
-      "description": "The Weekly Report lets you look back at past ideas by week."
+      "title": "A record you can check",
+      "description": "The Weekly Report shows how earlier ideas ended, whether they reached the target or the stop loss."
     },
     {
-      "icon": "sliders",
-      "title": "Your broker stays separate",
-      "description": "Use Investee without sharing your trading account details, contacts or location."
+      "icon": "shield",
+      "title": "You keep control",
+      "description": "You place every trade yourself through your own broker. Investee never asks for your trading password or handles your money."
     }
   ]
 }

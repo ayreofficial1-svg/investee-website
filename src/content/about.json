@@ -1,8 +1,8 @@
 {
-  "heading": "About Investee",
-  "lead": "Investee is run by an individual SEBI-registered Research Analyst. It covers stocks listed in India, with stock ideas, weekly reports and short lessons.",
-  "leadUnregistered": "Investee covers stocks listed in India. It brings together stock ideas, weekly reports and short lessons.",
+  "heading": "What is Investee?",
+  "lead": "Investee is a research app for stocks listed in India. A Research Analyst registered with SEBI shares stock ideas, each with three prices and a short note when there’s more to explain. You can also see how past ideas ended and read short lessons.",
+  "leadUnregistered": "Investee is a research app for stocks listed in India. It shares stock ideas, each with three prices and a short note when there’s more to explain. You can also see how past ideas ended and read short lessons.",
   "paragraphs": [
-    "Read the research in Investee, then use your own broker if you decide to trade."
+    "Investee doesn’t buy or sell anything for you. If you like an idea, you place the trade yourself through your own broker."
   ]
 }

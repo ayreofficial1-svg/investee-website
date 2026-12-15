@@ -6,17 +6,20 @@ import DeviceFrame from '../ui/DeviceFrame.jsx';
 import Icon from '../ui/Icon.jsx';
 import Access from './Access.jsx';
 
+const steps = data.steps.map((step) => ({
+  ...step,
+  image: screenshot(step.screenshot.stem),
+}));
+
 export default function HowItWorks() {
-  const [activeId, setActiveId] = useState('home');
-  const active = data.steps.find(({ id }) => id === activeId) ?? data.steps[0];
-  const capture = active.screenshot && screenshot(active.screenshot.stem);
+  const [activeId, setActiveId] = useState(steps[0].id);
 
   return (
     <Section id="how-it-works" title={data.heading} className="workflow">
       <p className="workflow__intro">{data.intro}</p>
       <div className="workflow__body">
         <ol className="steps" role="list">
-          {data.steps.map((step, index) => (
+          {steps.map((step, index) => (
             <li key={step.id} className="steps__item">
               <button
                 type="button"
@@ -36,19 +39,15 @@ export default function HowItWorks() {
           ))}
         </ol>
         <div id="workflow-preview" className="workflow__preview" role="region" aria-label={data.previewLabel}>
-          {capture ? (
-            <DeviceFrame
-              key={active.id}
-              image={{ ...capture, alt: active.screenshot.alt }}
-              sizes="(min-width: 820px) 174px, 164px"
-              caption={active.screenshot.caption}
-            />
-          ) : (
-            <div key={active.id} className="workflow__step-preview">
-              <span className="workflow__step-icon"><Icon name={active.icon} size={32} /></span>
-              <p>{active.title}</p>
+          {steps.map(({ id, title, image, screenshot: shot }) => image && (
+            <div className="workflow__shot" key={id} aria-hidden={id !== activeId} inert={id !== activeId}>
+              <DeviceFrame
+                image={{ ...image, alt: shot.alt }}
+                sizes="(min-width: 740px) 182px, 108px"
+                caption={shot.caption ?? title}
+              />
             </div>
-          )}
+          ))}
         </div>
       </div>
       <Access />

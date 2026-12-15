@@ -1,48 +1,39 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 
 const MIN_LEVEL = 80;
 const MAX_LEVEL = 120;
-const INITIAL_LEVELS = { stop: 92, entry: 100, exit: 112 };
+const INITIAL_LEVELS = { stop: 90, entry: 100, exit: 110 };
 const LEVEL_KEYS = Object.keys(INITIAL_LEVELS);
 const AXIS_START = 24;
 const AXIS_WIDTH = 312;
 const AXIS_Y = 36;
-const format = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
+const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+const ratio = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
 
 const xAt = (value) => AXIS_START + ((value - MIN_LEVEL) / (MAX_LEVEL - MIN_LEVEL)) * AXIS_WIDTH;
+
+function chartX(event) {
+  const svg = event.currentTarget;
+  const matrix = svg.getScreenCTM();
+  if (!matrix) return null;
+  const point = svg.createSVGPoint();
+  point.x = event.clientX;
+  point.y = event.clientY;
+  return point.matrixTransform(matrix.inverse()).x;
+}
 
 function levelBounds({ stop, entry, exit }) {
   return { stop: [MIN_LEVEL, entry - 1], entry: [stop + 1, exit - 1], exit: [entry + 1, MAX_LEVEL] };
 }
 
-function RiskGauge({ exitShare }) {
-  const gauge = useRef(null);
-  const [entered, setEntered] = useState(false);
-
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      setEntered(true);
-      observer.disconnect();
-    }, { threshold: 0.35 });
-
-    if (gauge.current) observer.observe(gauge.current);
-    return () => observer.disconnect();
-  }, []);
-
+function RiskGauge({ riskShare }) {
+  const arc = 'M15 69 A59 59 0 0 1 133 69';
   return (
-    <svg ref={gauge} className="research-gauge" viewBox="0 0 148 80" aria-hidden="true">
-      <path className="research-gauge__track" d="M15 69 A59 59 0 0 1 133 69" />
-      <path className="research-gauge__warm" d="M15 69 A59 59 0 0 1 74 10" />
-      <path className="research-gauge__cool" d="M74 10 A59 59 0 0 1 133 69" />
-      <g className={entered ? 'research-gauge__needle research-gauge__needle--entered' : 'research-gauge__needle'}>
-        <g className="research-gauge__position" transform={`rotate(${exitShare * 180 - 90} 74 69)`}>
-          <path d="M69 68 L74 22 L79 68 Z" />
-        </g>
+    <svg className="research-gauge" viewBox="0 0 148 80" aria-hidden="true">
+      <path className="research-gauge__cool" d={arc} />
+      <path className="research-gauge__warm" d={arc} pathLength="100" strokeDasharray={`${riskShare * 100} 100`} />
+      <g className="research-gauge__needle" transform={`rotate(${riskShare * 180 - 90} 74 69)`}>
+        <path d="M70 68 L74 19 L78 68 Z" />
       </g>
       <circle className="research-gauge__hub" cx="74" cy="69" r="6" />
     </svg>
@@ -58,7 +49,7 @@ export default function PriceLevelsDemo({ copy }) {
   const risk = levels.entry - levels.stop;
   const reward = levels.exit - levels.entry;
   const exampleValues = { ...levels, risk, reward };
-  const example = copy.example.replace(/\{(stop|entry|exit|risk|reward)\}/g, (_, key) => format.format(exampleValues[key]));
+  const example = copy.example.replace(/\{(stop|entry|exit|risk|reward)\}/g, (_, key) => rupees.format(exampleValues[key]));
 
   function setLevel(key, value) {
     setLevels((previous) => {
@@ -69,9 +60,13 @@ export default function PriceLevelsDemo({ copy }) {
   }
 
   function startDrag(event) {
-    const key = event.target.closest('[data-level]')?.dataset.level;
-    if (event.button !== 0 || drag.current || !key) return;
+    if (event.button !== 0 || drag.current || !event.target.closest('[data-level]')) return;
+    const x = chartX(event);
+    if (x == null) return;
 
+    // The touch targets overlap when neighbouring prices are close.
+    const distance = (key) => Math.abs(xAt(levels[key]) - x);
+    const key = LEVEL_KEYS.reduce((a, b) => distance(a) <= distance(b) ? a : b);
     event.preventDefault();
     drag.current = { key, pointerId: event.pointerId };
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -81,14 +76,8 @@ export default function PriceLevelsDemo({ copy }) {
     const moving = drag.current;
     if (!moving || moving.pointerId !== event.pointerId) return;
 
-    const svg = event.currentTarget;
-    const matrix = svg.getScreenCTM();
-    if (!matrix) return;
-
-    const point = svg.createSVGPoint();
-    point.x = event.clientX;
-    point.y = event.clientY;
-    const x = point.matrixTransform(matrix.inverse()).x;
+    const x = chartX(event);
+    if (x == null) return;
     setLevel(moving.key, MIN_LEVEL + ((x - AXIS_START) / AXIS_WIDTH) * (MAX_LEVEL - MIN_LEVEL));
   }
 
@@ -105,7 +94,7 @@ export default function PriceLevelsDemo({ copy }) {
       </div>
       <svg
         className="research-diagram__chart"
-        viewBox="0 0 360 76"
+        viewBox="0 0 360 72"
         role="img"
         aria-labelledby={chartTitleId}
         onPointerDown={startDrag}
@@ -124,16 +113,16 @@ export default function PriceLevelsDemo({ copy }) {
             <circle className="research-diagram__dot" cx={xAt(levels[key])} cy={AXIS_Y} r="7" />
           </g>
         ))}
-        <text x={AXIS_START} y="67">{format.format(MIN_LEVEL)}</text>
-        <text x={AXIS_START + AXIS_WIDTH} y="67" textAnchor="end">{format.format(MAX_LEVEL)}</text>
+        <text x={AXIS_START - 12} y="67">{rupees.format(MIN_LEVEL)}</text>
+        <text x={AXIS_START + AXIS_WIDTH + 12} y="67" textAnchor="end">{rupees.format(MAX_LEVEL)}</text>
       </svg>
 
       <fieldset className="research-diagram__controls">
-        <legend>{copy.controlsLabel}</legend>
+        <legend className="visually-hidden">{copy.controlsLabel}</legend>
         {LEVEL_KEYS.map((key) => (
           <label className={`research-diagram__control research-diagram__control--${key}`} htmlFor={`${controlsId}-${key}`} key={key}>
             <span>{copy.levels[key]}</span>
-            <span aria-hidden="true">{format.format(levels[key])}</span>
+            <span aria-hidden="true">{rupees.format(levels[key])}</span>
             <input
               id={`${controlsId}-${key}`}
               aria-label={copy.levels[key]}
@@ -141,7 +130,7 @@ export default function PriceLevelsDemo({ copy }) {
               min={bounds[key][0]}
               max={bounds[key][1]}
               value={levels[key]}
-              aria-valuetext={`${format.format(levels[key])} ${copy.units}`}
+              aria-valuetext={rupees.format(levels[key])}
               onChange={(event) => setLevel(key, Number(event.currentTarget.value))}
             />
           </label>
@@ -152,21 +141,21 @@ export default function PriceLevelsDemo({ copy }) {
         <dl>
           <div>
             <dt>{copy.riskLabel}</dt>
-            <dd>{format.format(risk)} {copy.units}</dd>
+            <dd>{rupees.format(risk)}</dd>
           </div>
           <div>
             <dt>{copy.rewardLabel}</dt>
-            <dd>{format.format(reward)} {copy.units}</dd>
+            <dd>{rupees.format(reward)}</dd>
           </div>
         </dl>
         <div className="research-diagram__ratio">
-          <RiskGauge exitShare={reward / (risk + reward)} />
+          <RiskGauge riskShare={risk / (risk + reward)} />
           <span>{copy.gaugeLabel}</span>
-          <strong>{format.format(1)} : {format.format(reward / risk)}</strong>
+          <strong>1 : {ratio.format(reward / risk)}</strong>
         </div>
       </div>
 
-      <p className="research-diagram__example">{example}</p>
+      <p className="research-diagram__example" aria-live="polite" aria-atomic="true">{example}</p>
 
       <div className="research-diagram__footer">
         <p>{copy.note}</p>

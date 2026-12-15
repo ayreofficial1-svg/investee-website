@@ -6,6 +6,15 @@
   "menuLabel": "Open menu",
   "closeMenuLabel": "Close menu",
   "mobileActionLabel": "Get Investee",
+  "preview": {
+    "enlarge": "Enlarge",
+    "open": "Enlarge screenshot. {image}",
+    "title": "Investee app preview",
+    "zoom": "Zoom in",
+    "fit": "Fit to screen",
+    "scroll": "Scroll to explore the enlarged screen",
+    "close": "Close"
+  },
   "download": {
     "label": "Get Investee",
     "href": "#download"
