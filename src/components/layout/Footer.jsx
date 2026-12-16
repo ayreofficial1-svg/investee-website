@@ -4,12 +4,14 @@ import footer from '../../content/footer.json';
 import { isConfigured } from '../../lib/configured.js';
 import { raIdentityResolved } from '../../lib/ra.js';
 import { footerLegalLinks } from '../../lib/legal.js';
+import useMobile from '../../lib/useMobile.js';
 import Icon from '../ui/Icon.jsx';
 import Logo from '../ui/Logo.jsx';
 import StoreBadges from '../ui/StoreBadges.jsx';
 import Container from './Container.jsx';
 
 export default function Footer({ home = true }) {
+  const mobile = useMobile();
   const base = home ? '' : '/';
   const { contact, publisher, ra } = site;
   const owner = isConfigured(publisher.legalName) ? publisher.legalName : site.name;
@@ -36,7 +38,7 @@ export default function Footer({ home = true }) {
           <nav className="site-footer__explore" aria-label={layout.footerNavLabel}>
             <h2 className="site-footer__heading">{footer.navHeading}</h2>
             <ul className="site-footer__links">
-              {layout.nav.concat(layout.research).map((item) => (
+              {layout.nav.concat(layout.research).filter((item) => mobile || !item.mobileOnly).map((item) => (
                 <li key={item.href}>
                   <a href={`${base}${item.href}`}>{item.label}</a>
                 </li>

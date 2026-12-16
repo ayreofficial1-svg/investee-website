@@ -5,7 +5,7 @@
   "footerNavLabel": "Explore Investee",
   "menuLabel": "Open menu",
   "closeMenuLabel": "Close menu",
-  "mobileActionLabel": "Get Investee",
+  "closeStoresLabel": "Close store choices",
   "preview": {
     "enlarge": "Enlarge",
     "open": "Enlarge screenshot. {image}",
@@ -25,12 +25,22 @@
   },
   "nav": [
     {
+      "label": "App tour",
+      "href": "#screens",
+      "mobileOnly": true
+    },
+    {
       "label": "Features",
       "href": "#features"
     },
     {
       "label": "How it works",
       "href": "#how-it-works"
+    },
+    {
+      "label": "Free trial and plans",
+      "href": "#access",
+      "mobileOnly": true
     },
     {
       "label": "Why Investee",

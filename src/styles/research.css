@@ -400,7 +400,7 @@
   font-size: var(--fs-300);
 }
 
-@media (min-width: 800px) {
+@media (min-width: 740px) {
   .research-preview__panel:has(.research-preview__visual) {
     grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
   }
@@ -414,54 +414,321 @@
   }
 }
 
-@media (max-width: 799px) {
-  .research-preview__panel--practice .device__trigger {
-    display: grid;
-    grid-template-columns: minmax(4rem, 7rem) minmax(0, 1fr);
+@media (width < 740px), (width < 1040px) and (height <= 520px) and (pointer: coarse) {
+  .research-preview {
+    padding-top: var(--space-5);
+  }
+
+  .research-preview > .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
     align-items: center;
-    gap: var(--space-4);
+    column-gap: var(--space-2);
   }
 
-  .research-preview__panel--practice .device__caption {
+  .research-preview .section__title {
     margin: 0;
-    flex-direction: column;
   }
 
-  .research-preview__panel--practice .device__caption > :not(.device__link) {
-    flex-basis: auto;
+  .research-preview__swipe {
+    display: none;
+    gap: var(--space-2);
+    align-items: center;
+    color: var(--muted);
+    font-size: var(--fs-300);
+    font-weight: 700;
   }
-}
 
-@media (max-width: 540px) {
+  .research-preview__controls,
+  .research-preview__panels {
+    flex: 0 0 100%;
+    min-width: 0;
+  }
+
   .research-preview__controls {
-    justify-content: center;
-    margin-bottom: var(--space-1);
+    position: sticky;
+    top: var(--header-h);
+    z-index: 2;
+    align-self: start;
+    margin: 0;
+    padding-block: var(--space-3);
+    background: var(--raised);
   }
 
   .research-preview__tabs {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     width: 100%;
+    padding: var(--space-1);
+    border-radius: 1rem;
+    background: var(--mast);
   }
 
   .research-preview__tabs button {
-    padding-inline: 0;
+    min-height: max(2.875rem, var(--tap-min));
+    padding-inline: var(--space-1);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .research-preview__tabs button[aria-selected='true'] {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--accent);
+  }
+
+  .research-preview__panels {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .research-preview__panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    scroll-margin-top: 5rem;
+  }
+
+  .research-preview__panel[aria-hidden='true'] {
+    display: none;
+  }
+
+  .research-preview__panel :is(button, input) {
+    scroll-margin-top: 5rem;
+  }
+
+  .research-preview__panel .research-preview__visual {
+    --device-width: min(82vw, 17rem);
+    --device-width: min(82vw, clamp(14.25rem, 34svh, 18rem));
+    padding: var(--space-1) 0 0;
+    background: transparent;
+  }
+
+  .research-preview__visual .device {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .research-preview__visual .device__screen {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: 0 10px 20px rgb(15 61 46 / 14%);
+  }
+
+  .research-preview__visual .device__trigger {
+    width: 100%;
+    max-width: 27rem;
+  }
+
+  .research-preview__visual .device__caption {
+    gap: var(--space-1) var(--space-3);
+    margin-top: var(--space-3);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .research-preview__visual .device__link {
+    min-height: var(--tap-min);
+    padding-inline: var(--space-3);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-button);
+  }
+
+  .research-preview__copy {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    padding: clamp(0.875rem, 4.3vw, 1.5rem);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .research-preview__details {
+    margin-top: var(--space-4);
   }
 
   .research-preview__details > div {
     gap: var(--space-2);
-    font-size: var(--fs-300);
   }
 
-  .research-diagram__control {
+  .research-preview__details dd,
+  .research-diagram__heading p,
+  .research-diagram__example {
+    font-size: 0.9375rem;
+  }
+
+  .research-diagram {
+    margin: 0;
+    border: 0;
+    padding: 0;
+  }
+
+  .research-diagram__footer {
+    margin-top: var(--space-3);
+  }
+
+  .research-diagram__guide {
+    margin: var(--space-2) 0 0;
+    font-size: var(--fs-300);
+    color: var(--muted);
+  }
+
+  .research-diagram__footer button {
+    border-color: var(--rule);
+  }
+}
+
+@media (width < 740px) and (pointer: coarse) {
+  .research-preview__swipe {
+    display: inline-flex;
+  }
+}
+
+@media (width < 740px) and (prefers-reduced-motion: no-preference) {
+  .research-preview__visual .device {
+    animation: enter-softly 210ms var(--ease-out);
+  }
+}
+
+@media (width < 740px) and ((height <= 520px) or (width < 20rem)),
+       (width < 1040px) and (height <= 520px) and (pointer: coarse) {
+  .research-preview__controls {
+    position: static;
+  }
+
+  .research-preview__swipe {
+    display: none;
+  }
+}
+
+@media (width < 20rem) {
+  .research-preview__tabs:has(:nth-child(4)) {
+    grid-template-rows: repeat(2, auto);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+  }
+}
+
+@media (34rem <= width < 1040px) and (height <= 520px) and (pointer: coarse) {
+  .research-preview__panel:has(.research-preview__visual) {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+
+  .research-preview__panel .research-preview__visual {
+    --device-width: 12.5rem;
+  }
+}
+
+@media (width < 24rem) {
+  .research-preview__details > div {
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-1);
   }
 }
 
-@media (max-width: 359px) {
-  .research-preview__details > div,
-  .research-preview__panel--practice .research-preview__details > div {
+/* One long range and precise tap controls share the same ordered price bounds. */
+.price-picker {
+  min-width: 0;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.price-picker__levels,
+.price-picker__adjust {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.price-picker button {
+  min-width: 0;
+  min-height: 46px;
+  padding: var(--space-2) var(--space-1);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-chip);
+  background: var(--surface);
+  color: var(--accent);
+  font-size: var(--fs-300);
+  line-height: 1.35;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.price-picker button:active {
+  background: var(--mast);
+}
+
+.price-picker button[aria-disabled='true'] {
+  background: var(--surface);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.price-picker button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.price-picker button strong {
+  display: block;
+  font-size: var(--fs-600);
+  font-variant-numeric: tabular-nums;
+}
+
+.price-picker p {
+  margin: var(--space-3) 0 0;
+  color: var(--muted);
+  font-size: var(--fs-300);
+}
+
+.price-picker p strong {
+  color: var(--accent);
+}
+
+.price-picker__adjust {
+  margin-top: var(--space-3);
+  grid-template-columns: 46px minmax(0, 1fr) 46px;
+  gap: var(--space-3);
+}
+
+.price-picker__adjust button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.price-picker__adjust input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  accent-color: var(--accent);
+  touch-action: pan-y pinch-zoom;
+}
+
+@media (width < 18rem) {
+  .price-picker__levels,
+  .research-diagram__summary {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-1);
+  }
+
+  .price-picker__levels button {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding-inline: var(--space-3);
+  }
+
+  .research-diagram__summary dl {
+    text-align: center;
   }
 }

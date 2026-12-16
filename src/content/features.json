@@ -1,5 +1,7 @@
 {
   "heading": "What’s inside the app",
+  "mobileHeading": "Explore the features",
+  "mobileIntro": "Tap a feature to see its screen in the app.",
   "intro": "A tip in a chat group can come with no reason and no record. Investee keeps the idea, the reasoning and the result together, so you can look back whenever you like.",
   "items": [
     {
@@ -33,12 +35,16 @@
       "id": "alerts",
       "icon": "bell",
       "title": "Alerts",
+      "mobilePreview": "Get updates on new ideas",
+      "mobileHref": "#profile-preview",
       "description": "Get a notification when there’s a new idea or an update. You can switch alerts off any time in Settings."
     },
     {
       "id": "display-settings",
       "icon": "type",
       "title": "Easy reading",
+      "mobilePreview": "Change text size and theme",
+      "mobileHref": "#profile-preview",
       "description": "Make the text bigger or pick the theme that’s comfortable for your eyes."
     }
   ]

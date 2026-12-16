@@ -4,6 +4,7 @@ import faq from '../../content/faq.json';
 import { isConfigured } from '../../lib/configured.js';
 import { isPublishedLegalHref, resolveTokens } from '../../lib/legal.js';
 import { raIdentityResolved } from '../../lib/ra.js';
+import useMobile from '../../lib/useMobile.js';
 import Section from '../layout/Section.jsx';
 import Accordion from '../ui/Accordion.jsx';
 import Button from '../ui/Button.jsx';
@@ -17,8 +18,19 @@ const items = faq.items.flatMap((item) => {
   return [{ ...item, links, answer: resolveTokens(item.answer) }];
 });
 
-function FaqPanel({ id, active }) {
+function SingleAnswer({ question, children }) {
+  return (
+    <div className="faq__answer">
+      <h3>{question}</h3>
+      {children}
+    </div>
+  );
+}
+
+function FaqPanel({ id, active, mobile }) {
   const questions = items.filter((item) => item.group === id);
+  const singleAnswer = mobile && questions.length === 1;
+  const Question = singleAnswer ? SingleAnswer : Accordion;
   const [expanded, setExpanded] = useState(questions.length === 1 ? questions[0].question : null);
 
   return (
@@ -26,12 +38,13 @@ function FaqPanel({ id, active }) {
       className="faq__list"
       id={`faq-panel-${id}`}
       role="tabpanel"
+      tabIndex={singleAnswer ? 0 : undefined}
       aria-labelledby={`faq-tab-${id}`}
       aria-hidden={!active}
       inert={!active}
     >
       {questions.map(({ question, answer, links }) => (
-        <Accordion
+        <Question
           key={question}
           question={question}
           expanded={expanded === question}
@@ -45,13 +58,14 @@ function FaqPanel({ id, active }) {
               ))}
             </p>
           )}
-        </Accordion>
+        </Question>
       ))}
     </div>
   );
 }
 
 export default function Faq() {
+  const mobile = useMobile();
   const [activeGroup, setActiveGroup] = useState(faq.groups[0].id);
   const tabs = useRef({});
   const supportEmail = site.contact.supportEmail;
@@ -100,7 +114,7 @@ export default function Faq() {
 
           <div className="faq__panels">
             {faq.groups.map(({ id }) => (
-              <FaqPanel key={id} id={id} active={activeGroup === id} />
+              <FaqPanel key={id} id={id} active={activeGroup === id} mobile={mobile} />
             ))}
           </div>
         </div>

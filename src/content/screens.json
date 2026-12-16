@@ -1,5 +1,7 @@
 {
   "heading": "Try it yourself",
+  "mobileHeading": "App tour",
+  "swipeHint": "Swipe to explore",
   "intro": "Move the prices in the practice example to see how an idea works. Then browse the real app screens.",
   "tabLabel": "Investee app preview",
   "playPreview": "Play preview",
@@ -13,14 +15,17 @@
       "description": "Every idea comes with three prices.",
       "details": [
         {
+          "key": "entry",
           "label": "Entry",
           "description": "The price at which the analyst suggests buying."
         },
         {
+          "key": "exit",
           "label": "Exit",
           "description": "The price at which the analyst suggests selling to take a profit."
         },
         {
+          "key": "stop",
           "label": "Stop loss",
           "description": "The price at which the analyst suggests selling to limit your loss if the idea goes wrong."
         }
@@ -36,6 +41,10 @@
         "title": "Try the three prices",
         "exampleLabel": "Practice example",
         "description": "Imagine an idea where the analyst expects the share price to rise. Drag a dot or use a slider to change the prices and see how much you could gain or lose per share.",
+        "mobileDescription": "Try the first idea from Home. Tap a price to learn what it means. Use the slider or the buttons to see how much you could gain or lose per share.",
+        "decrease": "Lower {level} by one rupee",
+        "increase": "Raise {level} by one rupee",
+        "fixed": "There is no room to move this price. Change another price or tap Start over.",
         "chartLabel": "Stop loss, Entry and Exit prices in rupees",
         "controlsLabel": "Adjust the three prices in rupees",
         "levels": {
@@ -45,8 +54,12 @@
         },
         "riskLabel": "If it falls to Stop loss",
         "rewardLabel": "If it rises to Exit",
+        "mobileRiskLabel": "Loss per share at Stop loss",
+        "mobileRewardLabel": "Gain per share at Exit",
         "gaugeLabel": "Risk and reward",
         "example": "Buy at {entry}. If the price falls to {stop}, you lose {risk} per share. If it rises to {exit}, you gain {reward} per share. The more green on the gauge, the bigger the possible gain compared with the possible loss.",
+        "mobileExample": "If you buy one share at {entry}, you lose {risk} if you sell at {stop} or gain {reward} if you sell at {exit}.",
+        "gaugeGuide": "More green on the gauge means a larger possible gain compared with the possible loss.",
         "reset": "Start over",
         "note": "Practice numbers only. Real prices can move past Stop loss or Exit."
       }

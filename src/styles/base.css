@@ -142,7 +142,9 @@ textarea {
   html {
     scroll-behavior: smooth;
   }
+}
 
+@media (min-width: 740px) and (prefers-reduced-motion: no-preference) {
   .section--entering > .container > :is(.section__title, p),
   .section--entering :is(.feature-grid, .steps, .why-list) > li {
     animation: section-enter 420ms var(--ease-out) backwards;

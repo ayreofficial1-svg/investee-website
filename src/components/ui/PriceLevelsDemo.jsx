@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from 'react';
+import Icon from './Icon.jsx';
 
 const MIN_LEVEL = 80;
 const MAX_LEVEL = 120;
@@ -40,24 +41,10 @@ function RiskGauge({ riskShare }) {
   );
 }
 
-export default function PriceLevelsDemo({ copy }) {
-  const [levels, setLevels] = useState(INITIAL_LEVELS);
+function DesktopPrices({ copy, levels, setLevel, bounds }) {
   const drag = useRef(null);
   const controlsId = useId();
   const chartTitleId = useId();
-  const bounds = levelBounds(levels);
-  const risk = levels.entry - levels.stop;
-  const reward = levels.exit - levels.entry;
-  const exampleValues = { ...levels, risk, reward };
-  const example = copy.example.replace(/\{(stop|entry|exit|risk|reward)\}/g, (_, key) => rupees.format(exampleValues[key]));
-
-  function setLevel(key, value) {
-    setLevels((previous) => {
-      const [min, max] = levelBounds(previous)[key];
-      const next = Math.min(max, Math.max(min, Math.round(value)));
-      return next === previous[key] ? previous : { ...previous, [key]: next };
-    });
-  }
 
   function startDrag(event) {
     if (event.button !== 0 || drag.current || !event.target.closest('[data-level]')) return;
@@ -86,12 +73,7 @@ export default function PriceLevelsDemo({ copy }) {
   }
 
   return (
-    <div className="research-diagram">
-      <div className="research-diagram__heading">
-        <span className="research-diagram__flag">{copy.exampleLabel}</span>
-        <h4>{copy.title}</h4>
-        <p>{copy.description}</p>
-      </div>
+    <>
       <svg
         className="research-diagram__chart"
         viewBox="0 0 360 72"
@@ -136,15 +118,108 @@ export default function PriceLevelsDemo({ copy }) {
           </label>
         ))}
       </fieldset>
+    </>
+  );
+}
+
+function MobilePrices({ copy, definitions, levels, setLevel, bounds }) {
+  const [selected, setSelected] = useState('entry');
+  const meaningId = useId();
+  const label = copy.levels[selected];
+  const value = levels[selected];
+  const [min, max] = bounds[selected];
+
+  return (
+    <fieldset className="price-picker">
+      <legend className="visually-hidden">{copy.controlsLabel}</legend>
+      <div className="price-picker__levels">
+        {LEVEL_KEYS.map((key) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={key === selected}
+            onClick={() => setSelected(key)}
+          >
+            {copy.levels[key]}
+            <strong>{rupees.format(levels[key])}</strong>
+          </button>
+        ))}
+      </div>
+      <div className="price-picker__adjust">
+        <button
+          type="button"
+          aria-label={copy.decrease.replace('{level}', label)}
+          aria-disabled={value <= min}
+          onClick={() => value > min && setLevel(selected, value - 1)}
+        >
+          <Icon name="minus" size={20} />
+        </button>
+        <input
+          aria-label={label}
+          aria-describedby={meaningId}
+          aria-valuetext={rupees.format(value)}
+          type="range"
+          min={min}
+          max={max}
+          value={value}
+          disabled={min === max}
+          onChange={(event) => setLevel(selected, Number(event.currentTarget.value))}
+        />
+        <button
+          type="button"
+          aria-label={copy.increase.replace('{level}', label)}
+          aria-disabled={value >= max}
+          onClick={() => value < max && setLevel(selected, value + 1)}
+        >
+          <Icon name="plus" size={20} />
+        </button>
+      </div>
+      <p id={meaningId} aria-live="polite">
+        <strong>{label}. </strong>{definitions.find((item) => item.key === selected).description}
+        {min === max && <> {copy.fixed}</>}
+      </p>
+    </fieldset>
+  );
+}
+
+export default function PriceLevelsDemo({ copy, mobile, definitions }) {
+  const [levels, setLevels] = useState(INITIAL_LEVELS);
+  const bounds = levelBounds(levels);
+  const risk = levels.entry - levels.stop;
+  const reward = levels.exit - levels.entry;
+  const exampleValues = { ...levels, risk, reward };
+  const sentence = mobile ? copy.mobileExample : copy.example;
+  const example = sentence.replace(/\{(stop|entry|exit|risk|reward)\}/g, (_, key) => rupees.format(exampleValues[key]));
+
+  function setLevel(key, value) {
+    setLevels((previous) => {
+      const [min, max] = levelBounds(previous)[key];
+      const next = Math.min(max, Math.max(min, Math.round(value)));
+      return next === previous[key] ? previous : { ...previous, [key]: next };
+    });
+  }
+
+  return (
+    <div className="research-diagram">
+      <div className="research-diagram__heading">
+        <span className="research-diagram__flag">{copy.exampleLabel}</span>
+        {!mobile && <h4>{copy.title}</h4>}
+        <p>{mobile ? copy.mobileDescription : copy.description}</p>
+      </div>
+      {mobile ? (
+        <MobilePrices copy={copy} definitions={definitions} levels={levels} setLevel={setLevel} bounds={bounds} />
+      ) : (
+        <DesktopPrices copy={copy} levels={levels} setLevel={setLevel} bounds={bounds} />
+      )}
 
       <div className="research-diagram__summary">
         <dl>
           <div>
-            <dt>{copy.riskLabel}</dt>
+            <dt>{mobile ? copy.mobileRiskLabel : copy.riskLabel}</dt>
             <dd>{rupees.format(risk)}</dd>
           </div>
           <div>
-            <dt>{copy.rewardLabel}</dt>
+            <dt>{mobile ? copy.mobileRewardLabel : copy.rewardLabel}</dt>
             <dd>{rupees.format(reward)}</dd>
           </div>
         </dl>
@@ -156,6 +231,7 @@ export default function PriceLevelsDemo({ copy }) {
       </div>
 
       <p className="research-diagram__example" aria-live="polite" aria-atomic="true">{example}</p>
+      {mobile && <p className="research-diagram__guide">{copy.gaugeGuide}</p>}
 
       <div className="research-diagram__footer">
         <p>{copy.note}</p>

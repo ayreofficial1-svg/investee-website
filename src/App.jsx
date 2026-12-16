@@ -10,7 +10,6 @@ import Founder from './components/sections/Founder.jsx';
 import Trust from './components/sections/Trust.jsx';
 import Faq from './components/sections/Faq.jsx';
 import FinalCta from './components/sections/FinalCta.jsx';
-import MobileAction from './components/layout/MobileAction.jsx';
 import SectionMotion from './components/layout/SectionMotion.jsx';
 
 export default function App() {
@@ -30,7 +29,6 @@ export default function App() {
         <FinalCta />
       </main>
       <Footer />
-      <MobileAction />
       <SectionMotion />
     </>
   );

@@ -168,6 +168,57 @@ html:has(.device-viewer[open]) {
   text-wrap: balance;
 }
 
+@media (width < 740px), (width < 1040px) and (height <= 520px) and (pointer: coarse) {
+  .device-viewer {
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .device-viewer__body {
+    padding-block: max(var(--space-2), env(safe-area-inset-top)) max(var(--space-2), env(safe-area-inset-bottom));
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    gap: var(--space-2);
+  }
+
+  .device-viewer__tools {
+    gap: var(--space-1);
+    padding-inline: var(--space-3);
+  }
+
+  .device-viewer__tools button {
+    background: var(--raised);
+  }
+
+  .device-viewer__tools button:last-child {
+    background: var(--accent);
+    color: var(--on-accent);
+    outline-color: var(--on-accent);
+  }
+
+  .device-viewer__tools button:active {
+    background: var(--mast);
+    color: var(--accent);
+  }
+
+  .device-viewer__viewport {
+    border-radius: 0;
+  }
+
+  .device-viewer__viewport[data-zoomed='true'] img {
+    width: clamp(100%, max(32rem, 60vh), 145%);
+  }
+
+  .device-viewer__body p {
+    margin-block: 0;
+    padding-inline: var(--space-4);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .device-viewer[open] {
     animation: enter-softly 180ms var(--ease-out) both;

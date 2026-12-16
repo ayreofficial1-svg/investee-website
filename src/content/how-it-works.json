@@ -2,9 +2,13 @@
   "heading": "Getting started",
   "intro": "Four steps from download to your first stock idea.",
   "previewLabel": "App preview",
+  "back": "Back",
+  "next": "Next step",
+  "startOver": "Start over",
   "steps": [
     {
       "id": "sign-in",
+      "shortTitle": "Account",
       "title": "Create your account",
       "description": "Sign up with your email. You don’t need a broker or trading account to look around.",
       "screenshot": {
@@ -14,6 +18,8 @@
     },
     {
       "id": "home",
+      "shortTitle": "Ideas",
+      "shortDescription": "Start your trial, then open Home. Check the three prices and any notes from the analyst.",
       "title": "Read an idea",
       "description": "Start your trial and open Home to see the latest ideas. Each shows its entry, exit and stop loss prices, and sometimes a note explaining why.",
       "screenshot": {
@@ -24,6 +30,7 @@
     },
     {
       "id": "updates",
+      "shortTitle": "Alerts",
       "title": "Choose your alerts",
       "description": "In Settings, pick which notifications you want for new ideas and updates.",
       "screenshot": {
@@ -33,6 +40,7 @@
     },
     {
       "id": "review",
+      "shortTitle": "Review",
       "title": "Look back and learn",
       "description": "Open Reports to see how earlier ideas ended, and Learn for short lessons.",
       "screenshot": {

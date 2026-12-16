@@ -2,6 +2,7 @@ import hero from '../../content/hero.json';
 import features from '../../content/features.json';
 import { screenshot } from '../../lib/images.js';
 import { raIdentityResolved } from '../../lib/ra.js';
+import useMobile from '../../lib/useMobile.js';
 import Container from '../layout/Container.jsx';
 import DeviceFrame from '../ui/DeviceFrame.jsx';
 import Icon from '../ui/Icon.jsx';
@@ -10,6 +11,7 @@ import StoreBadges from '../ui/StoreBadges.jsx';
 import '../../styles/landing.css';
 
 export default function Hero() {
+  const mobile = useMobile();
   const shot = hero.screenshot ? screenshot(hero.screenshot.stem) : null;
   const highlights = features.items.filter((item) => item.preview);
 
@@ -18,18 +20,21 @@ export default function Hero() {
       <Container className="hero__grid">
         <div className="hero__copy">
           <p className="hero__eyebrow">{raIdentityResolved ? hero.eyebrowRegistered : hero.eyebrow}</p>
-          <h1 id="hero-title">{hero.headline}</h1>
-          <p className="hero__sub">{hero.subhead}</p>
-          <p className="hero__trial">{hero.trial}</p>
+          <h1 id="hero-title">{mobile ? hero.mobileHeadline : hero.headline}</h1>
+          <p className="hero__sub">{mobile ? hero.mobileSubhead : hero.subhead}</p>
+          <p className="hero__trial">{mobile ? hero.mobileTrial : hero.trial}</p>
           <div className="hero__actions">
             <StoreBadges size="compact" />
-            <a className="text-link" href={hero.primaryAction.href}>
-              {hero.primaryAction.label}<Icon name="arrow" size={16} />
-            </a>
+            {!mobile && (
+              <a className="text-link" href={hero.primaryAction.href}>
+                {hero.primaryAction.label}<Icon name="arrow" size={16} />
+              </a>
+            )}
           </div>
           <p className="hero__micro">{hero.microcopy}</p>
         </div>
-        {shot ? (
+        {/* On phones the interactive tour immediately below is the hero visual. */}
+        {mobile ? null : shot ? (
           <div className="hero__visual hero__visual--device">
             <DeviceFrame
               image={{ ...shot, alt: hero.screenshot.alt }}
@@ -66,16 +71,18 @@ export default function Hero() {
           </div>
         )}
       </Container>
-      <Container>
-        <ul className="hero__trust" aria-label={hero.trustLabel} role="list">
-          {raIdentityResolved && (
-            <li><Icon name="shield" size={18} />{hero.registeredTrustLabel}</li>
-          )}
-          {hero.trust.map(({ icon, label }) => (
-            <li key={icon}><Icon name={icon} size={18} />{label}</li>
-          ))}
-        </ul>
-      </Container>
+      {!mobile && (
+        <Container>
+          <ul className="hero__trust" aria-label={hero.trustLabel} role="list">
+            {raIdentityResolved && (
+              <li><Icon name="shield" size={18} />{hero.registeredTrustLabel}</li>
+            )}
+            {hero.trust.map(({ icon, label }) => (
+              <li key={icon}><Icon name={icon} size={18} />{label}</li>
+            ))}
+          </ul>
+        </Container>
+      )}
     </section>
   );
 }

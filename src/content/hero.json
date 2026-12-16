@@ -2,6 +2,9 @@
   "eyebrow": "Stock research for Indian investors",
   "eyebrowRegistered": "Research from an analyst registered with SEBI",
   "headline": "A stock idea with the prices and the reasons behind it.",
+  "mobileHeadline": "Stock ideas you can understand.",
+  "mobileSubhead": "See where the analyst suggests buying and selling, then check how past ideas turned out.",
+  "mobileTrial": "Start your free trial",
   "subhead": "Every idea shows where the analyst suggests buying, where to take profit and where to cut a loss. Read why, check how past ideas ended, and learn the basics along the way.",
   "primaryAction": {
     "label": "See how it works",

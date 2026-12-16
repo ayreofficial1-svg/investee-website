@@ -53,3 +53,15 @@
   --transition: 140ms ease;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+@media screen and (width < 740px) {
+  :root {
+    --header-h: max(3.75rem, 56px);
+    --gutter: clamp(1rem, 5vw, 2rem);
+    --fs-800: clamp(1.55rem, 1.25rem + 1.6vw, 1.875rem);
+    --fs-900: clamp(1.875rem, 1.4rem + 2.8vw, 2.5rem);
+    --lh-body: 1.55;
+    --lh-tight: 1.18;
+    --button-height: max(3rem, var(--tap-min));
+  }
+}

@@ -1,5 +1,6 @@
-import { useId, useRef, useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import layout from '../../content/layout.json';
+import { isMobile } from '../../lib/useMobile.js';
 import Icon from './Icon.jsx';
 import '../../styles/device.css';
 
@@ -13,9 +14,18 @@ const { preview } = layout;
 export default function DeviceFrame({ image, sizes, priority = false, caption }) {
   const dialog = useRef(null);
   const trigger = useRef(null);
+  const viewport = useRef(null);
   const id = useId();
   const [open, setOpen] = useState(false);
   const [zoomed, setZoomed] = useState(false);
+
+  useLayoutEffect(() => {
+    if (!zoomed || !isMobile()) return;
+    // Arrow keys can pan the enlarged image immediately after keyboard zoom.
+    if (dialog.current?.querySelector('button:focus-visible')) {
+      viewport.current?.focus({ preventScroll: true });
+    }
+  }, [zoomed]);
 
   if (!image) return null;
 
@@ -75,7 +85,7 @@ export default function DeviceFrame({ image, sizes, priority = false, caption })
       >
         <div className="device-viewer__body">
           <div className="device-viewer__tools">
-            <button type="button" onClick={() => setZoomed((value) => !value)}>
+            <button type="button" aria-controls={`${id}-image`} onClick={() => setZoomed((value) => !value)}>
               <Icon name="zoom" size={18} />{zoomed ? preview.fit : preview.zoom}
             </button>
             <button type="button" onClick={() => dialog.current.close()}>
@@ -83,6 +93,8 @@ export default function DeviceFrame({ image, sizes, priority = false, caption })
             </button>
           </div>
           <div
+            ref={viewport}
+            id={`${id}-image`}
             className="device-viewer__viewport"
             data-zoomed={zoomed}
             tabIndex={zoomed ? 0 : undefined}
@@ -93,7 +105,7 @@ export default function DeviceFrame({ image, sizes, priority = false, caption })
               <img
                 src={image.src}
                 srcSet={image.srcSet}
-                sizes="32rem"
+                sizes="(width < 1040px) and (pointer: coarse) max(100vw, 32rem), (width < 740px) max(100vw, 32rem), 32rem"
                 width={image.width}
                 height={image.height}
                 alt={image.alt}
