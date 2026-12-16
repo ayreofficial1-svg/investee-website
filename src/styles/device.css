@@ -20,16 +20,20 @@
   width: min(100%, var(--device-width, 14.5rem));
   margin-inline: auto;
   padding: 6px;
-  border: 1px solid var(--rule);
-  border-radius: 22px;
-  background: var(--surface);
-  box-shadow: var(--shadow-device);
+  border: 1px solid #26322e;
+  border-radius: 30px;
+  background: linear-gradient(130deg, #59645f, #17201d 18%, #121916 70%, #404f48);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 40%),
+    inset 0 0 0 3px #19211e,
+    0 3px 6px rgb(7 34 25 / 12%),
+    0 18px 32px -8px rgb(7 34 25 / 23%);
 }
 
 .device__screen img {
   width: 100%;
   height: auto;
-  border-radius: 15px;
+  border-radius: 23px;
 }
 
 .device__caption {
@@ -125,7 +129,7 @@ html:has(.device-viewer[open]) {
   font-weight: 800;
   line-height: 1.25;
   cursor: pointer;
-  transition: background-color var(--transition);
+  transition: transform var(--transition);
 }
 
 .device-viewer__tools button:hover {
@@ -221,6 +225,6 @@ html:has(.device-viewer[open]) {
 
 @media (prefers-reduced-motion: no-preference) {
   .device-viewer[open] {
-    animation: enter-softly 180ms var(--ease-out) both;
+    animation: enter-softly 220ms var(--ease-out) both;
   }
 }

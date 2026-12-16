@@ -1,9 +1,8 @@
 {
-  "heading": "Try it yourself",
-  "mobileHeading": "App tour",
-  "swipeHint": "Swipe to explore",
-  "intro": "Move the prices in the practice example to see how an idea works. Then browse the real app screens.",
+  "heading": "Inside the app",
+  "intro": "Read a recommendation, check past results and explore the other screens in Investee.",
   "tabLabel": "Investee app preview",
+  "pickerLabel": "Choose an app screen",
   "playPreview": "Play preview",
   "stopPreview": "Stop preview",
   "nextPreview": "Next screen",
@@ -11,37 +10,40 @@
     {
       "id": "recommendation-preview",
       "tab": "Home",
-      "title": "How to read a stock idea",
-      "description": "Every idea comes with three prices.",
+      "mobileCaption": "Recommendations · Demo",
+      "title": "How to read a recommendation",
+      "description": "Every recommendation has three prices.",
       "details": [
         {
           "key": "entry",
           "label": "Entry",
-          "description": "The price at which the analyst suggests buying."
+          "description": "The price the analyst suggests paying for a share."
         },
         {
           "key": "exit",
           "label": "Exit",
-          "description": "The price at which the analyst suggests selling to take a profit."
+          "description": "The target price for selling at a profit."
         },
         {
           "key": "stop",
           "label": "Stop loss",
-          "description": "The price at which the analyst suggests selling to limit your loss if the idea goes wrong."
+          "description": "The suggested selling price to limit a loss."
         }
       ],
       "captures": [
         {
           "stem": "home",
-          "alt": "Investee Home with prices and reasoning for two fictional stocks",
-          "caption": "Fictional stocks and prices. The screen shows the starting example."
+          "alt": "Investee recommendations showing entry, exit and stop loss for two fictional stocks",
+          "caption": "Fictional stocks and prices."
         }
       ],
       "diagram": {
-        "title": "Try the three prices",
-        "exampleLabel": "Practice example",
-        "description": "Imagine an idea where the analyst expects the share price to rise. Drag a dot or use a slider to change the prices and see how much you could gain or lose per share.",
-        "mobileDescription": "Try the first idea from Home. Tap a price to learn what it means. Use the slider or the buttons to see how much you could gain or lose per share.",
+        "title": "Try it yourself",
+        "heading": "Every recommendation has three prices",
+        "ladderHint": "Tap a sample price to see what it means.",
+        "closeLabel": "Close practice example",
+        "description": "Drag a dot or use the sliders to explore the possible gain and loss on one share of DEMO.",
+        "mobileDescription": "Choose a price, then use the slider or buttons to change it.",
         "decrease": "Lower {level} by one rupee",
         "increase": "Raise {level} by one rupee",
         "fixed": "There is no room to move this price. Change another price or tap Start over.",
@@ -57,22 +59,22 @@
         "mobileRiskLabel": "Loss per share at Stop loss",
         "mobileRewardLabel": "Gain per share at Exit",
         "gaugeLabel": "Risk and reward",
-        "example": "Buy at {entry}. If the price falls to {stop}, you lose {risk} per share. If it rises to {exit}, you gain {reward} per share. The more green on the gauge, the bigger the possible gain compared with the possible loss.",
-        "mobileExample": "If you buy one share at {entry}, you lose {risk} if you sell at {stop} or gain {reward} if you sell at {exit}.",
-        "gaugeGuide": "More green on the gauge means a larger possible gain compared with the possible loss.",
+        "example": "A share bought at {entry} loses {risk} at {stop} or gains {reward} at {exit}.",
+        "gaugeGuide": "More green means a larger possible gain relative to the risk.",
         "reset": "Start over",
-        "note": "Practice numbers only. Real prices can move past Stop loss or Exit."
+        "note": "Example only. Prices can move past these levels."
       }
     },
     {
       "id": "weekly-report-preview",
       "tab": "Reports",
-      "title": "See how past ideas ended",
-      "description": "The Weekly Report lists earlier ideas week by week, with the entry price, the exit price and the result.",
+      "mobileCaption": "Weekly Report · Example",
+      "title": "See how past recommendations ended",
+      "description": "The Weekly Report shows recorded prices and outcomes for past recommendations.",
       "details": [
         {
           "label": "Entry and exit",
-          "description": "The prices recorded when the idea started and ended."
+          "description": "The prices recorded when the recommendation opened and closed."
         },
         {
           "label": "Target hit",
@@ -87,7 +89,7 @@
       "captures": [
         {
           "stem": "reports",
-          "alt": "Investee Weekly Report with one fictional idea reaching its target and another reaching its stop loss",
+          "alt": "Investee Weekly Report with one fictional recommendation reaching its target and another reaching its stop loss",
           "caption": "Example only. Fictional stocks, dates and results."
         }
       ]
@@ -95,6 +97,7 @@
     {
       "id": "learn-preview",
       "tab": "Learn",
+      "mobileCaption": "Learn · Short market lessons",
       "title": "Learn the basics",
       "description": "Short lessons explain how the market works. Here are three terms to start with.",
       "details": [
@@ -104,7 +107,7 @@
         },
         {
           "label": "Price levels",
-          "description": "Entry, Exit and Stop loss are the three prices in every stock idea."
+          "description": "Every stock recommendation gives an entry, exit and stop loss."
         },
         {
           "label": "Market risk",
@@ -121,6 +124,7 @@
     {
       "id": "profile-preview",
       "tab": "Profile",
+      "mobileCaption": "Settings and alerts",
       "title": "Set the app up your way",
       "description": "In Settings you can change the text size, pick a theme and choose which alerts you get.",
       "details": [

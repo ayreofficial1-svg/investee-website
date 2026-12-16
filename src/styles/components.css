@@ -17,7 +17,7 @@
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+  transition: transform var(--transition);
 }
 
 .button--primary {
@@ -40,8 +40,10 @@
   background: var(--raised);
 }
 
-.button:active {
-  transform: translateY(1px);
+@media (prefers-reduced-motion: no-preference) {
+  :is(.button, .store-badge, .menu-toggle, .nav__link):active {
+    transform: scale(0.97);
+  }
 }
 
 .button--sm {
@@ -96,14 +98,14 @@
   --badge-height: 54px;
   display: flex;
   width: fit-content;
-  transition: transform 180ms var(--ease-out), box-shadow 180ms ease;
+  transition: transform var(--transition);
   color: var(--accent);
   text-decoration: none;
   border-radius: var(--radius-chip);
 }
 
 .store-badge--compact {
-  --badge-height: 44px;
+  --badge-height: var(--tap-min);
 }
 
 .store-badge__art {
@@ -125,7 +127,6 @@
   font-size: var(--fs-300);
   font-weight: 800;
   line-height: 1.3;
-  transition: background-color var(--transition), border-color var(--transition);
 }
 
 .store-badge__mark {

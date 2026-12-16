@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import preview from '../../content/screens.json';
 import { screenshot } from '../../lib/images.js';
-import useMobile, { isMobile } from '../../lib/useMobile.js';
+import useMobile from '../../lib/useMobile.js';
 import Section from '../layout/Section.jsx';
 import DeviceFrame from '../ui/DeviceFrame.jsx';
-import Icon from '../ui/Icon.jsx';
-import PriceLevelsDemo from '../ui/PriceLevelsDemo.jsx';
+import PriceLevelsDemo, { PriceLadder } from '../ui/PriceLevelsDemo.jsx';
 import '../../styles/research.css';
 
 function findImage(captures) {
@@ -19,7 +18,70 @@ function findImage(captures) {
 const items = preview.items.map((item) => ({ ...item, image: findImage(item.captures) }))
   .filter(({ optional, image }) => !optional || image);
 const last = items.length - 1;
+const { diagram, details: definitions } = items.find((item) => item.diagram);
 const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+
+// Equal-width slides snap to the centre, with half the remaining space at either end.
+function showSlide(track, index, animate = true) {
+  if (!track || last < 1) return;
+  track.scrollTo({
+    left: (track.scrollWidth - track.clientWidth) * index / last,
+    behavior: animate && motion.matches ? 'smooth' : 'instant',
+  });
+}
+
+function AppCarousel({ track, active, onChange }) {
+  function followScroll(event) {
+    const { scrollLeft, scrollWidth, clientWidth } = event.currentTarget;
+    const extent = scrollWidth - clientWidth;
+    if (!extent) return;
+    const index = Math.round(last * scrollLeft / extent);
+    onChange(Math.max(0, Math.min(index, last)));
+  }
+
+  return (
+    <Section id="screens" title={preview.heading} className="app-carousel">
+      <div
+        className="app-carousel__track"
+        ref={track}
+        role="group"
+        aria-label={preview.tabLabel}
+        tabIndex={0}
+        onScroll={followScroll}
+      >
+        {items.map(({ id, image, mobileCaption }, index) => (
+          <figure key={id} id={id} data-active={active === index}>
+            {image && (
+              <span className="device__screen">
+                <img
+                  src={image.srcLarge ?? image.src}
+                  width={image.width}
+                  height={image.height}
+                  alt={image.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+            )}
+            <figcaption>{mobileCaption}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="app-carousel__dots" role="group" aria-label={preview.pickerLabel}>
+        {items.map(({ id, mobileCaption }, index) => (
+          <button
+            key={id}
+            type="button"
+            aria-label={mobileCaption}
+            aria-controls={id}
+            aria-current={active === index}
+            onClick={() => showSlide(track.current, index)}
+          />
+        ))}
+      </div>
+    </Section>
+  );
+}
 
 export default function Screens() {
   const mobile = useMobile();
@@ -27,38 +89,18 @@ export default function Screens() {
   const [playing, setPlaying] = useState(false);
   const [canPlay, setCanPlay] = useState(motion.matches);
   const controls = useRef(null);
-  const panels = useRef(null);
-  const swipe = useRef(null);
+  const track = useRef(null);
 
   function selectTab(index) {
     setPlaying(false);
     setActive(index);
-    // A pinned tab can be tapped while reading the explanation below the phone.
-    if (mobile) {
-      const offset = panels.current.getBoundingClientRect().top - controls.current.getBoundingClientRect().bottom;
-      if (offset < -1) window.scrollBy({ top: offset, behavior: 'instant' });
-    }
   }
 
-  function startSwipe(event) {
-    swipe.current = null;
-    if (!mobile || event.pointerType !== 'touch' || !event.isPrimary || !event.target.closest('.device')) return;
-    swipe.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
-  }
-
-  function endSwipe(event) {
-    const start = swipe.current;
-    if (!start || start.id !== event.pointerId) return;
-    const dx = event.clientX - start.x;
-    const dy = event.clientY - start.y;
-    if (Math.abs(dx) < 44 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
-    start.moved = true;
-    // Keep the same vertical position when comparing two screenshots.
-    setActive((active + (dx < 0 ? 1 : -1) + items.length) % items.length);
-  }
-
-  useEffect(() => {
-    if (mobile) setPlaying(false);
+  useLayoutEffect(() => {
+    if (!mobile) return;
+    setPlaying(false);
+    // Restore the selected desktop tab only when crossing the breakpoint.
+    showSlide(track.current, active, false);
   }, [mobile]);
 
   useEffect(() => {
@@ -71,7 +113,7 @@ export default function Screens() {
   }, []);
 
   useEffect(() => {
-    if (!playing || !('IntersectionObserver' in window)) return undefined;
+    if (!playing || !controls.current || !('IntersectionObserver' in window)) return undefined;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) setPlaying(false);
     });
@@ -98,7 +140,7 @@ export default function Screens() {
       setActive(index);
       window.cancelAnimationFrame(frame);
       frame = window.requestAnimationFrame(() => {
-        if (isMobile()) document.getElementById(`${items[index].id}-tab`)?.focus({ preventScroll: true });
+        showSlide(track.current, index, false);
         document.getElementById('screens')?.scrollIntoView({ block: 'start' });
       });
     }
@@ -145,13 +187,20 @@ export default function Screens() {
     }
   }
 
+  if (mobile) {
+    return (
+      <>
+        <Section id="prices" title={diagram.heading} variant="raised" className="price-guide">
+          <PriceLadder copy={diagram} definitions={definitions} />
+        </Section>
+        <AppCarousel track={track} active={active} onChange={setActive} />
+      </>
+    );
+  }
+
   return (
-    <Section id="screens" title={mobile ? preview.mobileHeading : preview.heading} variant="raised" className="research-preview">
-      {mobile ? (
-        <span className="research-preview__swipe"><Icon name="compare" size={16} />{preview.swipeHint}</span>
-      ) : (
-        <p className="research-preview__intro">{preview.intro}</p>
-      )}
+    <Section id="screens" title={preview.heading} variant="raised" className="research-preview">
+      <p className="research-preview__intro">{preview.intro}</p>
       <div className="research-preview__controls" ref={controls}>
         <div className="research-preview__tabs" role="tablist" aria-label={preview.tabLabel}>
           {items.map(({ id, tab }, index) => (
@@ -170,30 +219,17 @@ export default function Screens() {
             </button>
           ))}
         </div>
-        {!mobile && (
-          <button className="research-preview__play" type="button" onClick={togglePreview}>
-            <span className="research-preview__play-mark" data-playing={playing} aria-hidden="true" />
-            {!canPlay ? preview.nextPreview : playing ? preview.stopPreview : preview.playPreview}
-          </button>
-        )}
+        <button className="research-preview__play" type="button" onClick={togglePreview}>
+          <span className="research-preview__play-mark" data-playing={playing} aria-hidden="true" />
+          {!canPlay ? preview.nextPreview : playing ? preview.stopPreview : preview.playPreview}
+        </button>
       </div>
       <div
         className="research-preview__panels"
-        ref={panels}
         onFocusCapture={() => setPlaying(false)}
-        onPointerDownCapture={(event) => {
-          setPlaying(false);
-          startSwipe(event);
-        }}
-        onPointerUp={endSwipe}
-        onPointerCancel={() => { swipe.current = null; }}
-        onClickCapture={(event) => {
-          // A horizontal swipe on the screenshot must not also open its viewer.
-          if (swipe.current?.moved && event.detail) event.stopPropagation();
-          swipe.current = null;
-        }}
+        onPointerDownCapture={() => setPlaying(false)}
       >
-        {items.map(({ id, title, description, details, diagram, note, image }, index) => (
+        {items.map(({ id, title, description, details, note, image }, index) => (
           <article
             key={id}
             id={id}
@@ -202,17 +238,12 @@ export default function Screens() {
             tabIndex={0}
             inert={active !== index}
             aria-hidden={active !== index}
-            className={`research-preview__panel${diagram ? ' research-preview__panel--practice' : ''}`}
+            className="research-preview__panel"
           >
-            {mobile && image && active === index && (
-              <div className="research-preview__visual">
-                <DeviceFrame image={image} sizes="(max-width: 360px) 230px, 280px" priority caption={image.caption} />
-              </div>
-            )}
             <div className="research-preview__copy">
-              <h3>{mobile && diagram ? diagram.title : title}</h3>
-              {!(mobile && diagram) && <p>{description}</p>}
-              {details && !(diagram && mobile) && (
+              <h3>{title}</h3>
+              <p>{description}</p>
+              {details && (
                 <dl className="research-preview__details">
                   {details.map(({ label, description: meaning }) => (
                     <div key={label}>
@@ -223,20 +254,16 @@ export default function Screens() {
                 </dl>
               )}
               {note && <p className="research-preview__note">{note}</p>}
-              {diagram && <PriceLevelsDemo copy={diagram} mobile={mobile} definitions={details} />}
             </div>
-            {!mobile && image && (
+            {image && (
               <div className="research-preview__visual">
-                <DeviceFrame
-                  image={image}
-                  sizes={diagram ? '284px' : '214px'}
-                  caption={image.caption}
-                />
+                <DeviceFrame image={image} sizes="214px" caption={image.caption} />
               </div>
             )}
           </article>
         ))}
       </div>
+      <PriceLevelsDemo copy={diagram} />
     </Section>
   );
 }

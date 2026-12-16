@@ -4,6 +4,12 @@ Static promotional site for the Investee app, built with Vite, React and self-ho
 
 ## Run locally
 
+On Windows, double-click **Start Investee.cmd** in the project folder. It uses Node.js 22.12 or newer and npm, installs missing project dependencies on the first launch and opens the site in your desktop browser.
+
+To view the same site on a phone, connect both devices to the same trusted private network. Open the **Network** URL printed in the command window, including its port. If several addresses appear, use the one for your Wi-Fi or Ethernet connection. The launcher starts at port 5174 so an existing desktop session can stay open. Keep the window open while previewing and press **Ctrl+C** to stop sharing.
+
+For a desktop-only session, use the usual commands below.
+
 ```
 npm install
 npm run dev        # dev server
@@ -39,18 +45,17 @@ Homepage copy and section labels live in the content files.
 
 | File                   | Shape                                                                                                                                     |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `hero.json`            | Headline, copy, action labels, overview title and optional screenshot `{ stem, alt, caption }`                                            |
-| `about.json`           | Expandable introduction in Features with registered and general versions                                                                  |
-| `features.json`        | Feature items with stable `id`, `icon`, `title`, `description` and optional hero `preview`                                                |
-| `how-it-works.json`    | `{ heading, steps: [{ title, description }] }`                                                                                            |
-| `screens.json`         | Product walkthrough, price-level example, and screenshot options for the app tabs                                                         |
-| `why.json`             | `{ heading, items: [{ icon, title, description }] }`                                                                                      |
+| `hero.json`            | Headline, general and registered descriptions, risk line, phone capture and price labels                                                |
+| `features.json`        | Desktop introduction and feature cards, with optional hero previews if the Home capture is missing                                        |
+| `how-it-works.json`    | Three mobile steps and the desktop walkthrough with screenshots                                                                           |
+| `screens.json`         | Mobile carousel captions, desktop tabs, screenshot options, price definitions and practice copy                                             |
+| `why.json`             | Desktop reasons and the two fictional Weekly Report outcomes shown on mobile                                                              |
 | `founder.json`         | Founder name, role, bio, and optional approved quote. Set `portrait` to the site path of the headshot after adding the file to `public/`. |
 | `audience.json`        | Audience and comparison details inside Why Investee                                                                                       |
 | `trust.json`           | Research limits, risk notice, optional analyst details and legal links                                                                    |
-| `access.json`          | Trial, subscription and billing copy and action label                                                                                     |
+| `layout.json`          | Desktop and mobile navigation, accessibility labels and screenshot viewer controls                                                          |
 | `faq.json`             | Questions, answers and optional links. Set `requiresLegalLink` for answers that depend on a published document                            |
-| `cta.json`             | Download heading, trial message, store names and QR label                                                                                 |
+| `cta.json`             | Trial action, store chooser, free and subscription features, billing copy and QR labels                                                     |
 | `legal/*.json`         | Document text and `{{path}}` values resolved from site configuration                                                                      |
 | `images.manifest.json` | Generated: `{ "file.webp": { width, height } }`                                                                                           |
 
@@ -78,7 +83,9 @@ The Home, Weekly Report, Learn and Create account captures use Investee’s Flut
 
 Save only public images in `assets-source/screenshots/`. `npm run assets` converts them to responsive WebP files while preserving their proportions. `src/content/hero.json`, `src/content/screens.json` and `src/content/how-it-works.json` select the captures and their captions.
 
-The owner confirmed a free trial. The store controls the trial length, eligibility and renewal price. Confirm that the live products offer the trial and that the subscription covers recommendations and alerts before publishing. If the offer changes, update the hero, access, FAQ, closing section and the fallback in `index.html`.
+The owner confirmed a free trial. The store controls the trial length, eligibility and renewal price. Confirm that the live products offer the trial and that the subscription covers recommendations and alerts before publishing. If the offer changes, update `cta.json`, `layout.json`, the FAQ and the fallback in `index.html`.
+
+The trial action uses the configured App Store or Google Play destination on iOS and Android. Other platforms show both store choices. The mobile bar appears between the hero and download section. Only desktop shows QR codes. If you replace the screenshots, match the fictional results in `why.json` and the sample levels in `src/lib/prices.js` to the new captures. Review the placement of the price strip in `landing.css`.
 
 Official badges live in `src/assets/badges/` as `google-play.svg` or `.png` and `app-store.svg` or `.png`. `npm run badges` can fetch the artwork when network access is available. After confirming the live listing URLs, run `npm run qr` and commit the generated images and `src/content/store-qr.json`. A QR code appears only when it matches the active listing URL.
 

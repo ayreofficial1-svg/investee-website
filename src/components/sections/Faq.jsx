@@ -18,39 +18,23 @@ const items = faq.items.flatMap((item) => {
   return [{ ...item, links, answer: resolveTokens(item.answer) }];
 });
 
-function SingleAnswer({ question, children }) {
-  return (
-    <div className="faq__answer">
-      <h3>{question}</h3>
-      {children}
-    </div>
-  );
-}
+const supportEmail = site.contact.supportEmail;
+const hasSupport = isConfigured(supportEmail);
+const featuredCount = 5;
 
-function FaqPanel({ id, active, mobile }) {
-  const questions = items.filter((item) => item.group === id);
-  const singleAnswer = mobile && questions.length === 1;
-  const Question = singleAnswer ? SingleAnswer : Accordion;
+function QuestionList({ questions, ...panelProps }) {
   const [expanded, setExpanded] = useState(questions.length === 1 ? questions[0].question : null);
 
   return (
-    <div
-      className="faq__list"
-      id={`faq-panel-${id}`}
-      role="tabpanel"
-      tabIndex={singleAnswer ? 0 : undefined}
-      aria-labelledby={`faq-tab-${id}`}
-      aria-hidden={!active}
-      inert={!active}
-    >
+    <div className="faq__list" {...panelProps}>
       {questions.map(({ question, answer, links }) => (
-        <Question
+        <Accordion
           key={question}
           question={question}
           expanded={expanded === question}
           onToggle={() => setExpanded(expanded === question ? null : question)}
         >
-          <p>{answer}</p>
+          {answer.split('\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           {links.length > 0 && (
             <p className="faq__links">
               {links.map(({ href, label }) => (
@@ -58,9 +42,34 @@ function FaqPanel({ id, active, mobile }) {
               ))}
             </p>
           )}
-        </Question>
+        </Accordion>
       ))}
     </div>
+  );
+}
+
+function MobileQuestions() {
+  const [more, setMore] = useState(false);
+
+  return (
+    <>
+      <QuestionList questions={items.slice(0, featuredCount)} />
+      {items.length > featuredCount && (
+        <Accordion
+          className="faq__more"
+          question={more ? faq.less : faq.more}
+          expanded={more}
+          onToggle={() => setMore(!more)}
+        >
+          <QuestionList questions={items.slice(featuredCount)} />
+          {hasSupport && (
+            <a className="text-link" href={`mailto:${supportEmail}`}>
+              <Icon name="mail" size={18} />{faq.support.action}
+            </a>
+          )}
+        </Accordion>
+      )}
+    </>
   );
 }
 
@@ -68,8 +77,14 @@ export default function Faq() {
   const mobile = useMobile();
   const [activeGroup, setActiveGroup] = useState(faq.groups[0].id);
   const tabs = useRef({});
-  const supportEmail = site.contact.supportEmail;
-  const hasSupport = isConfigured(supportEmail);
+
+  if (mobile) {
+    return (
+      <Section id="faq" title={faq.heading} className="faq">
+        <MobileQuestions />
+      </Section>
+    );
+  }
 
   function navigate(event, index) {
     const lastIndex = faq.groups.length - 1;
@@ -114,7 +129,15 @@ export default function Faq() {
 
           <div className="faq__panels">
             {faq.groups.map(({ id }) => (
-              <FaqPanel key={id} id={id} active={activeGroup === id} mobile={mobile} />
+              <QuestionList
+                key={id}
+                questions={items.filter((item) => item.group === id)}
+                id={`faq-panel-${id}`}
+                role="tabpanel"
+                aria-labelledby={`faq-tab-${id}`}
+                aria-hidden={activeGroup !== id}
+                inert={activeGroup !== id}
+              />
             ))}
           </div>
         </div>

@@ -11,7 +11,10 @@
   --highlight-soft: #fff0df;
   --on-accent: #f7f5ef;
   --ink: #15211b;
-  --muted: #5a6660;
+  --muted: #45554c;
+  --gain: #11724a;
+  --loss: #9c3c2d;
+  --orange-ink: #be500b;
   --border: #e3e3d6;
   --rule: #cad7c5;
   --neutral-text: #6b6130;
@@ -46,20 +49,21 @@
   --radius-button: 28px;
   --radius-chip: 13px;
   --button-height: 3.25rem;
-  --tap-min: 44px;
+  --tap-min: 48px;
   --container-max: 72rem;
   --header-h: clamp(4.25rem, 6vw, 4.75rem);
   --gutter: clamp(1.125rem, 4vw, 2.5rem);
-  --transition: 140ms ease;
+  --transition: 220ms var(--ease-out);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media screen and (width < 740px) {
+@media (width < 740px), (width < 1040px) and (height <= 520px) and (pointer: coarse) {
   :root {
-    --header-h: max(3.75rem, 56px);
-    --gutter: clamp(1rem, 5vw, 2rem);
+    --header-h: max(4rem, 56px);
+    --gutter: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
+    --radius-card: 1.25rem;
     --fs-800: clamp(1.55rem, 1.25rem + 1.6vw, 1.875rem);
-    --fs-900: clamp(1.875rem, 1.4rem + 2.8vw, 2.5rem);
+    --fs-900: clamp(2.125rem, 9.5vw, 2.375rem);
     --lh-body: 1.55;
     --lh-tight: 1.18;
     --button-height: max(3rem, var(--tap-min));

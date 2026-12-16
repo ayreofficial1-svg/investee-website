@@ -32,22 +32,24 @@ export default function Footer({ home = true }) {
               <Logo width={34} />
               <span className="brand__name">{site.name}</span>
             </a>
-            <p>{footer.description}</p>
-            {!home && <StoreBadges size="compact" />}
+            {!mobile && <p>{footer.description}</p>}
+            {!mobile && !home && <StoreBadges size="compact" />}
           </div>
-          <nav className="site-footer__explore" aria-label={layout.footerNavLabel}>
-            <h2 className="site-footer__heading">{footer.navHeading}</h2>
-            <ul className="site-footer__links">
-              {layout.nav.concat(layout.research).filter((item) => mobile || !item.mobileOnly).map((item) => (
-                <li key={item.href}>
-                  <a href={`${base}${item.href}`}>{item.label}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          {!mobile && (
+            <nav className="site-footer__explore" aria-label={layout.footerNavLabel}>
+              <h2 className="site-footer__heading">{footer.navHeading}</h2>
+              <ul className="site-footer__links">
+                {layout.nav.concat(layout.research).map((item) => (
+                  <li key={item.href}>
+                    <a href={`${base}${item.href}`}>{item.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
           {footerLegalLinks.length ? (
             <nav aria-label={footer.legalHeading}>
-              <h2 className="site-footer__heading">{footer.legalHeading}</h2>
+              {!mobile && <h2 className="site-footer__heading">{footer.legalHeading}</h2>}
               <ul className="site-footer__links">
                 {footerLegalLinks.map((entry) => (
                   <li key={entry.slug}>
@@ -60,7 +62,7 @@ export default function Footer({ home = true }) {
           <div className="site-footer__contact">
             {hasSupport ? (
               <>
-                <h2 className="site-footer__heading">{footer.contactHeading}</h2>
+                {!mobile && <h2 className="site-footer__heading">{footer.contactHeading}</h2>}
                 <a className="site-footer__email" href={`mailto:${contact.supportEmail}`}>
                   <Icon name="mail" size={17} />{footer.contactLabel}
                 </a>

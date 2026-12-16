@@ -1,24 +1,22 @@
 {
-  "heading": "What’s inside the app",
-  "mobileHeading": "Explore the features",
-  "mobileIntro": "Tap a feature to see its screen in the app.",
-  "intro": "A tip in a chat group can come with no reason and no record. Investee keeps the idea, the reasoning and the result together, so you can look back whenever you like.",
+  "heading": "What is Investee?",
+  "intro": "Investee is a research app for stocks listed in India.",
   "items": [
     {
       "id": "recommendations",
       "icon": "chart",
-      "title": "Stock ideas",
+      "title": "Recommendations",
       "preview": "Entry, exit and stop loss",
-      "description": "Each idea shows where to buy, where to take profit and where to cut a loss. The analyst can add a short note explaining why.",
+      "description": "See the suggested entry, exit and stop loss, plus any notes from the analyst.",
       "href": "#recommendation-preview",
-      "linkLabel": "See an idea"
+      "linkLabel": "See an example"
     },
     {
       "id": "weekly-report",
       "icon": "calendar",
       "title": "Weekly Report",
-      "preview": "See how past ideas ended",
-      "description": "Look back at earlier ideas week by week. See whether each one reached its target or its stop loss.",
+      "preview": "Check past recommendations",
+      "description": "See which recommendations reached their targets and which hit their stop losses.",
       "href": "#weekly-report-preview",
       "linkLabel": "See the report"
     },
@@ -35,16 +33,12 @@
       "id": "alerts",
       "icon": "bell",
       "title": "Alerts",
-      "mobilePreview": "Get updates on new ideas",
-      "mobileHref": "#profile-preview",
-      "description": "Get a notification when there’s a new idea or an update. You can switch alerts off any time in Settings."
+      "description": "Get alerts for new recommendations and updates. Choose which alerts to receive in Settings."
     },
     {
       "id": "display-settings",
       "icon": "type",
       "title": "Easy reading",
-      "mobilePreview": "Change text size and theme",
-      "mobileHref": "#profile-preview",
       "description": "Make the text bigger or pick the theme that’s comfortable for your eyes."
     }
   ]

@@ -3,10 +3,8 @@ import data from '../../content/how-it-works.json';
 import { screenshot } from '../../lib/images.js';
 import useMobile from '../../lib/useMobile.js';
 import Section from '../layout/Section.jsx';
-import Button from '../ui/Button.jsx';
 import DeviceFrame from '../ui/DeviceFrame.jsx';
 import Icon from '../ui/Icon.jsx';
-import Access from './Access.jsx';
 import '../../styles/workflow-mobile.css';
 
 const steps = data.steps.map((step) => ({
@@ -14,10 +12,10 @@ const steps = data.steps.map((step) => ({
   image: screenshot(step.screenshot.stem),
 }));
 
-function StepPreview({ activeId, mobile = false }) {
+function StepPreview({ activeId }) {
   return (
     <div
-      className={mobile ? 'step-guide__preview' : 'workflow__preview'}
+      className="workflow__preview"
       role="region"
       aria-label={data.previewLabel}
       id="workflow-preview"
@@ -26,8 +24,8 @@ function StepPreview({ activeId, mobile = false }) {
         <div className="workflow__shot" key={id} aria-hidden={id !== activeId} inert={id !== activeId}>
           <DeviceFrame
             image={{ ...image, alt: shot.alt }}
-            sizes={mobile ? '(min-width: 480px) 148px, 34vw' : '182px'}
-            caption={shot.caption ?? (mobile ? undefined : title)}
+            sizes="182px"
+            caption={shot.caption ?? title}
           />
         </div>
       ))}
@@ -35,55 +33,21 @@ function StepPreview({ activeId, mobile = false }) {
   );
 }
 
-function MobileSteps({ active, select }) {
-  const step = steps[active];
-  const atEnd = active === steps.length - 1;
+function MobileSteps() {
   return (
-    <div className="step-guide">
-      <ol className="step-guide__steps" role="list">
-        {steps.map(({ id, shortTitle }, index) => (
-          <li key={id}>
-            <button
-              type="button"
-              aria-current={index === active ? 'step' : undefined}
-              aria-controls="step-content"
-              onClick={() => select(index)}
-            >
-              <span className="steps__number">{index + 1}</span>
-              {shortTitle}
-            </button>
-          </li>
-        ))}
-      </ol>
-      <div className="step-guide__content" id="step-content">
-        <div aria-live="polite" aria-atomic="true">
-          <div className="step-guide__copy" key={step.id}>
-            <h3>{step.title}</h3>
-            <p>{step.shortDescription || step.description}</p>
-          </div>
-        </div>
-        <StepPreview activeId={step.id} mobile />
-      </div>
-      <div className="step-guide__actions">
-        <Button
-          variant="secondary"
-          size="sm"
-          aria-controls="step-content"
-          aria-disabled={active === 0}
-          onClick={() => active > 0 && select(active - 1)}
-        >
-          <Icon name="arrow" size={17} />{data.back}
-        </Button>
-        <Button size="sm" aria-controls="step-content" onClick={() => select(atEnd ? 0 : active + 1)}>
-          {atEnd ? data.startOver : data.next}
-          {!atEnd && <Icon name="arrow" size={17} />}
-        </Button>
-      </div>
-    </div>
+    <ol className="quick-steps" role="list">
+      {data.mobileSteps.map(({ icon, label }) => (
+        <li key={icon}>
+          <span><Icon name={icon} size={21} /></span>
+          {label}
+        </li>
+      ))}
+    </ol>
   );
 }
 
-function DesktopSteps({ active, select }) {
+function DesktopSteps() {
+  const [active, select] = useState(0);
   return (
     <div className="workflow__body">
       <ol className="steps" role="list">
@@ -112,15 +76,18 @@ function DesktopSteps({ active, select }) {
 }
 
 export default function HowItWorks() {
-  const [active, setActive] = useState(0);
   const mobile = useMobile();
-  const Steps = mobile ? MobileSteps : DesktopSteps;
-
+  if (mobile) {
+    return (
+      <Section id="how-it-works" title={data.heading} variant="raised">
+        <MobileSteps />
+      </Section>
+    );
+  }
   return (
     <Section id="how-it-works" title={data.heading} className="workflow">
       <p className="workflow__intro">{data.intro}</p>
-      <Steps active={active} select={setActive} />
-      <Access mobile={mobile} />
+      <DesktopSteps />
     </Section>
   );
 }

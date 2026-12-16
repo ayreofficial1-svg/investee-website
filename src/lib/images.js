@@ -9,7 +9,7 @@ const urls = import.meta.glob('../assets/img/screenshots/*.webp', {
 
 const WIDTHS = [360, 720, 1080];
 
-/** Returns { src, srcSet, width, height } for a screenshot stem, or null when it has not been supplied. */
+/** Responsive sources plus the full-size capture for close-up phone previews. */
 export function screenshot(stem) {
   const variants = new Map();
   for (const w of WIDTHS) {
@@ -23,6 +23,7 @@ export function screenshot(stem) {
   const base = set.find((s) => s.width === 720) ?? set[set.length - 1];
   return {
     src: base.url,
+    srcLarge: set[set.length - 1].url,
     srcSet: set.map((s) => `${s.url} ${s.width}w`).join(', '),
     width: base.width,
     height: base.height,

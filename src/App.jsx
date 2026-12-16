@@ -11,22 +11,25 @@ import Trust from './components/sections/Trust.jsx';
 import Faq from './components/sections/Faq.jsx';
 import FinalCta from './components/sections/FinalCta.jsx';
 import SectionMotion from './components/layout/SectionMotion.jsx';
+import useMobile from './lib/useMobile.js';
 
 export default function App() {
+  const mobile = useMobile();
+
   return (
     <>
       <SkipLink />
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
+        {!mobile && <Features />}
         <Screens />
-        <Features />
         <HowItWorks />
         <Why />
-        <Founder />
-        <Trust />
+        {!mobile && <Founder />}
+        {mobile ? <FinalCta /> : <Trust />}
         <Faq />
-        <FinalCta />
+        {mobile ? <Trust /> : <FinalCta />}
       </main>
       <Footer />
       <SectionMotion />

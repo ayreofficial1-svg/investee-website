@@ -3,7 +3,11 @@
   "name": "Siddhi Dhongade",
   "role": "Research Analyst",
   "portrait": null,
-  "bio": "Siddhi Dhongade founded Investee. She shares stock ideas with the prices she’s watching and explains her reasoning. The Weekly Report lets you see how earlier ideas ended and judge the research for yourself.",
+  "bio": "Siddhi Dhongade founded Investee. She shares stock recommendations and explains the prices she’s watching.",
   "quote": null,
-  "roleRegistered": "Research Analyst registered with SEBI"
+  "roleRegistered": "Research Analyst registered with SEBI",
+  "shortRole": "Founder & Research Analyst",
+  "badge": "SEBI-registered analyst",
+  "details": "Details",
+  "close": "Close"
 }

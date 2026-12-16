@@ -11,7 +11,7 @@ const { preview } = layout;
  * image: { src, srcSet?, width, height, alt }
  * priority: true for the LCP image (eager + high fetch priority, never lazy).
  */
-export default function DeviceFrame({ image, sizes, priority = false, caption }) {
+export default function DeviceFrame({ image, sizes, priority = false, caption, children }) {
   const dialog = useRef(null);
   const trigger = useRef(null);
   const viewport = useRef(null);
@@ -65,6 +65,7 @@ export default function DeviceFrame({ image, sizes, priority = false, caption })
               fetchPriority={priority ? 'high' : 'auto'}
               decoding="async"
             />
+            {children}
           </span>
           <span className="device__caption">
             {caption && <span id={`${id}-caption`}>{caption}</span>}

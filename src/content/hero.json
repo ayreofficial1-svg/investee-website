@@ -1,39 +1,24 @@
 {
-  "eyebrow": "Stock research for Indian investors",
-  "eyebrowRegistered": "Research from an analyst registered with SEBI",
-  "headline": "A stock idea with the prices and the reasons behind it.",
-  "mobileHeadline": "Stock ideas you can understand.",
-  "mobileSubhead": "See where the analyst suggests buying and selling, then check how past ideas turned out.",
-  "mobileTrial": "Start your free trial",
-  "subhead": "Every idea shows where the analyst suggests buying, where to take profit and where to cut a loss. Read why, check how past ideas ended, and learn the basics along the way.",
+  "headline": "Know your entry.",
+  "leadIn": "Know your",
+  "accent": "exit.",
+  "subhead": "Get stock recommendations with buy prices and profit targets.",
+  "subheadRegistered": "Get stock recommendations with buy prices and profit targets from a SEBI-registered analyst.",
   "primaryAction": {
     "label": "See how it works",
     "href": "#how-it-works"
   },
-  "trial": "Sign up and start your free trial today.",
-  "microcopy": "Investing involves risk. Investee shares general research, not personal advice.",
+  "microcopy": "General research only. Investing involves risk.",
+  "exampleNotice": "Fictional example. Investing involves risk.",
   "overviewHeading": "Inside Investee",
   "screenshot": {
     "stem": "home",
-    "alt": "Investee Home showing two fictional stock ideas with their prices and the reasons behind them",
-    "caption": "Fictional stocks and prices."
+    "alt": "Investee Home showing a sample stock recommendation with stop loss at {stop}, entry at {entry} and exit at {exit}",
+    "caption": "Fictional example"
   },
-  "previewLabel": "How to read an idea",
-  "previewLink": "Entry, exit and stop loss explained",
-  "trustLabel": "What to expect from Investee",
-  "registeredTrustLabel": "Research analyst registered with SEBI",
-  "trust": [
-    {
-      "icon": "lock",
-      "label": "No broker passwords asked"
-    },
-    {
-      "icon": "broker",
-      "label": "Your broker places your trades"
-    },
-    {
-      "icon": "history",
-      "label": "Past ideas kept on record"
-    }
-  ]
+  "callouts": {
+    "stop": "Stop loss",
+    "entry": "Entry",
+    "exit": "Exit"
+  }
 }

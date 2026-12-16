@@ -1,10 +1,16 @@
 {
-  "heading": "Get Investee",
-  "liveBody": "Download the app and read your first stock idea today.",
+  "action": "Start free trial",
+  "terms": "See prices or cancel anytime in your app store.",
+  "chooser": "Choose your app store",
+  "heading": "Try Investee for",
+  "accent": "free",
+  "plans": [
+    { "icon": "bell", "includes": "Stock recommendations & alerts", "access": "Free trial, then a paid subscription." },
+    { "icon": "book", "includes": "Lessons & weekly reports", "access": "Always free." }
+  ],
   "qrLabel": "Scan to open on your phone",
   "stores": {
     "googlePlay": "Google Play",
     "appStore": "App Store"
-  },
-  "trial": "Start your free trial when you sign up."
+  }
 }

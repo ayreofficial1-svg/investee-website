@@ -16,19 +16,14 @@
     "close": "Close"
   },
   "download": {
-    "label": "Get Investee",
+    "label": "Free trial",
     "href": "#download"
   },
   "research": {
-    "label": "Research & risk",
+    "label": "Research and risk",
     "href": "#trust"
   },
   "nav": [
-    {
-      "label": "App tour",
-      "href": "#screens",
-      "mobileOnly": true
-    },
     {
       "label": "Features",
       "href": "#features"
@@ -36,11 +31,6 @@
     {
       "label": "How it works",
       "href": "#how-it-works"
-    },
-    {
-      "label": "Free trial and plans",
-      "href": "#access",
-      "mobileOnly": true
     },
     {
       "label": "Why Investee",
@@ -57,5 +47,27 @@
   ],
   "stores": {
     "groupLabel": "App stores"
-  }
+  },
+  "mobileNav": [
+    {
+      "label": "How it works",
+      "href": "#how-it-works"
+    },
+    {
+      "label": "Inside the app",
+      "href": "#screens"
+    },
+    {
+      "label": "Free trial",
+      "href": "#download"
+    },
+    {
+      "label": "FAQ",
+      "href": "#faq"
+    },
+    {
+      "label": "Research and risk",
+      "href": "#trust"
+    }
+  ]
 }

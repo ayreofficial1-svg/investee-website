@@ -9,7 +9,7 @@
     {
       "icon": "clock",
       "title": "Busy people",
-      "description": "Check the latest ideas in a few minutes, whenever it suits you."
+      "description": "Check the latest recommendations in a few minutes, whenever it suits you."
     },
     {
       "icon": "graduation",
@@ -18,14 +18,18 @@
     }
   ],
   "comparison": {
-    "heading": "A tip in a message vs. an idea in Investee",
+    "heading": "A tip vs. a recommendation",
     "tip": {
+      "icon": "compare",
       "title": "A tip",
-      "description": "Just a stock name, often with no reason and no record. Hard to check later."
+      "summary": "A stock name",
+      "description": "A message may give you just a stock name, with no record to check later."
     },
     "research": {
-      "title": "Investee",
-      "description": "Three prices, a note on why when available, and a record of how the idea ended in the Weekly Report."
+      "icon": "report",
+      "title": "A recommendation",
+      "summary": "Prices and outcome",
+      "description": "Investee shows three prices and any analyst notes. The Weekly Report records outcomes."
     }
   }
 }

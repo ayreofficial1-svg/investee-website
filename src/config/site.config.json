@@ -1,10 +1,10 @@
 {
   "name": "Investee",
-  "tagline": "Investee: market research and signals.",
+  "tagline": "Investee brings together Indian stock recommendations, weekly reports and market lessons.",
   "seo": {
-    "homeTitle": "Investee — market research and signals",
-    "homeDescription": "Investee: research on listed Indian stocks with entry, exit and stop-loss levels, a weekly record of past recommendations, and short market lessons.",
-    "ogImageAlt": "Investee. Stock research, weekly reports and short market lessons."
+    "homeTitle": "Investee — Stock recommendations for Indian investors",
+    "homeDescription": "Explore Indian stock recommendations with entry, exit and stop loss prices. Review past outcomes in the Weekly Report and learn how the market works.",
+    "ogImageAlt": "Investee stock recommendations, Weekly Report and Learn."
   },
   "siteUrl": "[[NEEDS: production domain]]",
   "launchStatus": "coming-soon",

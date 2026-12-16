@@ -1,15 +1,87 @@
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { INITIAL_LEVELS, LEVEL_KEYS, rupees } from '../../lib/prices.js';
+import Button from './Button.jsx';
 import Icon from './Icon.jsx';
+import Sheet from './Sheet.jsx';
 
 const MIN_LEVEL = 80;
 const MAX_LEVEL = 120;
-const INITIAL_LEVELS = { stop: 90, entry: 100, exit: 110 };
-const LEVEL_KEYS = Object.keys(INITIAL_LEVELS);
 const AXIS_START = 24;
 const AXIS_WIDTH = 312;
 const AXIS_Y = 36;
-const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
 const ratio = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
+
+export function PriceLadder({ copy, definitions }) {
+  const ladder = useRef(null);
+  const meaningId = useId();
+  const [selected, setSelected] = useState('entry');
+  const [open, setOpen] = useState(false);
+  const [elapsed, setElapsed] = useState(null);
+
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    if (!motion.matches || !('IntersectionObserver' in window)) return;
+
+    let frame;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const start = performance.now();
+      function draw(now) {
+        if (!motion.matches) {
+          setElapsed(null);
+          return;
+        }
+        setElapsed(now - start);
+        if (now - start < 500) frame = window.requestAnimationFrame(draw);
+      }
+      frame = window.requestAnimationFrame(draw);
+    });
+    observer.observe(ladder.current);
+    return () => {
+      observer.disconnect();
+      window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <>
+      <p className="price-ladder__hint">{copy.ladderHint}</p>
+      <div className="price-ladder" ref={ladder} role="group" aria-label={copy.chartLabel} data-reveal={elapsed !== null}>
+        {LEVEL_KEYS.map((key, index) => {
+          const price = INITIAL_LEVELS[key];
+          const progress = elapsed === null ? 1 : Math.min(1, Math.max(0, (elapsed - index * 80) / 340));
+          return (
+            <button
+              type="button"
+              key={key}
+              className={`price-level price-level--${key}`}
+              aria-pressed={selected === key}
+              aria-controls={meaningId}
+              onClick={() => setSelected(key)}
+            >
+              {copy.levels[key]}
+              <span className="price-level__line" />
+              <span className="visually-hidden">{rupees.format(price)}</span>
+              <strong aria-hidden="true">{rupees.format(price * (1 - (1 - progress) ** 3))}</strong>
+            </button>
+          );
+        })}
+      </div>
+      <p className="price-ladder__meaning" id={meaningId} aria-live="polite" aria-atomic="true">
+        <strong>{copy.levels[selected]}. </strong>{definitions.find(({ key }) => key === selected).description}
+      </p>
+      <Button variant="secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        <Icon name="chart" size={20} />{copy.title}
+      </Button>
+      {open && (
+        <Sheet title={copy.title} closeLabel={copy.closeLabel} onClose={() => setOpen(false)}>
+          <PriceLevelsDemo copy={copy} mobile definitions={definitions} initialSelection={selected} />
+        </Sheet>
+      )}
+    </>
+  );
+}
 
 const xAt = (value) => AXIS_START + ((value - MIN_LEVEL) / (MAX_LEVEL - MIN_LEVEL)) * AXIS_WIDTH;
 
@@ -91,7 +163,7 @@ function DesktopPrices({ copy, levels, setLevel, bounds }) {
         <line className="research-diagram__reward" x1={xAt(levels.entry)} x2={xAt(levels.exit)} y1={AXIS_Y} y2={AXIS_Y} />
         {LEVEL_KEYS.map((key) => (
           <g key={key} className={`research-diagram__handle research-diagram__handle--${key}`} data-level={key}>
-            <circle className="research-diagram__hit" cx={xAt(levels[key])} cy={AXIS_Y} r="18" />
+            <circle className="research-diagram__hit" cx={xAt(levels[key])} cy={AXIS_Y} r="24" />
             <circle className="research-diagram__dot" cx={xAt(levels[key])} cy={AXIS_Y} r="7" />
           </g>
         ))}
@@ -122,8 +194,8 @@ function DesktopPrices({ copy, levels, setLevel, bounds }) {
   );
 }
 
-function MobilePrices({ copy, definitions, levels, setLevel, bounds }) {
-  const [selected, setSelected] = useState('entry');
+function MobilePrices({ copy, definitions, levels, setLevel, bounds, initialSelection }) {
+  const [selected, setSelected] = useState(initialSelection);
   const meaningId = useId();
   const label = copy.levels[selected];
   const value = levels[selected];
@@ -182,14 +254,13 @@ function MobilePrices({ copy, definitions, levels, setLevel, bounds }) {
   );
 }
 
-export default function PriceLevelsDemo({ copy, mobile, definitions }) {
+export default function PriceLevelsDemo({ copy, mobile, definitions, initialSelection = 'entry' }) {
   const [levels, setLevels] = useState(INITIAL_LEVELS);
   const bounds = levelBounds(levels);
   const risk = levels.entry - levels.stop;
   const reward = levels.exit - levels.entry;
   const exampleValues = { ...levels, risk, reward };
-  const sentence = mobile ? copy.mobileExample : copy.example;
-  const example = sentence.replace(/\{(stop|entry|exit|risk|reward)\}/g, (_, key) => rupees.format(exampleValues[key]));
+  const example = copy.example.replace(/\{(stop|entry|exit|risk|reward)\}/g, (_, key) => rupees.format(exampleValues[key]));
 
   function setLevel(key, value) {
     setLevels((previous) => {
@@ -200,42 +271,49 @@ export default function PriceLevelsDemo({ copy, mobile, definitions }) {
   }
 
   return (
-    <div className="research-diagram">
-      <div className="research-diagram__heading">
-        <span className="research-diagram__flag">{copy.exampleLabel}</span>
-        {!mobile && <h4>{copy.title}</h4>}
+    <div id={mobile ? undefined : 'prices'} className={mobile ? 'research-diagram' : 'research-diagram research-diagram--row'}>
+      <div className="research-diagram__inputs">
+        {!mobile && <h3>{copy.title}</h3>}
         <p>{mobile ? copy.mobileDescription : copy.description}</p>
+        {mobile ? (
+          <MobilePrices
+            copy={copy}
+            definitions={definitions}
+            levels={levels}
+            setLevel={setLevel}
+            bounds={bounds}
+            initialSelection={initialSelection}
+          />
+        ) : (
+          <DesktopPrices copy={copy} levels={levels} setLevel={setLevel} bounds={bounds} />
+        )}
       </div>
-      {mobile ? (
-        <MobilePrices copy={copy} definitions={definitions} levels={levels} setLevel={setLevel} bounds={bounds} />
-      ) : (
-        <DesktopPrices copy={copy} levels={levels} setLevel={setLevel} bounds={bounds} />
-      )}
 
-      <div className="research-diagram__summary">
-        <dl>
-          <div>
-            <dt>{mobile ? copy.mobileRiskLabel : copy.riskLabel}</dt>
-            <dd>{rupees.format(risk)}</dd>
+      <div className="research-diagram__results">
+        <div className="research-diagram__summary">
+          <dl>
+            <div>
+              <dt>{mobile ? copy.mobileRiskLabel : copy.riskLabel}</dt>
+              <dd>{rupees.format(risk)}</dd>
+            </div>
+            <div>
+              <dt>{mobile ? copy.mobileRewardLabel : copy.rewardLabel}</dt>
+              <dd>{rupees.format(reward)}</dd>
+            </div>
+          </dl>
+          <div className="research-diagram__ratio">
+            <RiskGauge riskShare={risk / (risk + reward)} />
+            <span>{copy.gaugeLabel}</span>
+            <strong>1 : {ratio.format(reward / risk)}</strong>
           </div>
-          <div>
-            <dt>{mobile ? copy.mobileRewardLabel : copy.rewardLabel}</dt>
-            <dd>{rupees.format(reward)}</dd>
-          </div>
-        </dl>
-        <div className="research-diagram__ratio">
-          <RiskGauge riskShare={risk / (risk + reward)} />
-          <span>{copy.gaugeLabel}</span>
-          <strong>1 : {ratio.format(reward / risk)}</strong>
         </div>
-      </div>
 
-      <p className="research-diagram__example" aria-live="polite" aria-atomic="true">{example}</p>
-      {mobile && <p className="research-diagram__guide">{copy.gaugeGuide}</p>}
-
-      <div className="research-diagram__footer">
-        <p>{copy.note}</p>
-        <button type="button" onClick={() => setLevels(INITIAL_LEVELS)}>{copy.reset}</button>
+        <p className="research-diagram__example" aria-live="polite" aria-atomic="true">{example}</p>
+        <p className="research-diagram__guide">{copy.gaugeGuide}</p>
+        <div className="research-diagram__footer">
+          <p>{copy.note}</p>
+          <button type="button" onClick={() => setLevels(INITIAL_LEVELS)}>{copy.reset}</button>
+        </div>
       </div>
     </div>
   );

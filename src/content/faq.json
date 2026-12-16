@@ -1,5 +1,7 @@
 {
   "heading": "Common questions",
+  "more": "More questions",
+  "less": "Fewer questions",
   "tabLabel": "Question topics",
   "groups": [
     {
@@ -26,54 +28,48 @@
   },
   "items": [
     {
-      "question": "Can I buy or sell stocks in Investee?",
-      "answer": "No. Investee only shares research. You buy and sell through your own broker.",
+      "question": "Can I trade in Investee?",
+      "answer": "No. Investee provides research. You trade through your own broker.",
       "group": "app"
-    },
-    {
-      "question": "Can I try Investee for free?",
-      "answer": "Yes. Sign up in the app to start your free trial. You’ll need a paid subscription to keep getting new stock ideas and alerts after the trial. Your app store shows the price and trial terms.",
-      "links": [
-        {
-          "label": "Get Investee",
-          "href": "#download"
-        }
-      ],
-      "group": "app"
-    },
-    {
-      "question": "How do I change my notifications?",
-      "answer": "Go to Profile → Settings and choose the alerts you want. You can also change notification permissions in your phone’s settings.",
-      "group": "app"
-    },
-    {
-      "question": "What do Entry, Exit and Stop loss mean?",
-      "answer": "Entry is the price at which the analyst suggests buying. Exit is the price at which to sell and book a profit. Stop loss is the price at which to sell and limit your loss if the idea goes wrong. These are prices to watch, and the market can move past them.",
-      "group": "research"
-    },
-    {
-      "question": "What is the Weekly Report?",
-      "answer": "It lists earlier ideas week by week and shows whether each one hit its target or its stop loss. Figures are per share, before costs and taxes.",
-      "group": "research"
     },
     {
       "question": "Is this personal advice?",
-      "answer": "No. Investee shares general research that everyone sees. It doesn’t take your income, goals or comfort with risk into account, so decide what suits you or ask your own adviser.",
+      "answer": "No. Everyone sees the same research, regardless of goals or risk tolerance.",
       "group": "research"
     },
     {
       "question": "Does the app show live prices?",
-      "answer": "No. The price in an idea may differ from today’s price. Check the live price with your broker before you trade.",
+      "answer": "No. Check the current price with your broker before you trade.",
       "group": "research"
     },
     {
-      "question": "Will Investee ask for my trading password or OTP?",
-      "answer": "Never. Don’t share your trading, demat or bank logins or OTPs with anyone. Your broker handles the money you invest.",
+      "question": "Do you need my broker login?",
+      "answer": "Never. Keep your broker, demat and bank passwords and OTPs private.",
       "group": "privacy"
     },
     {
+      "question": "How do I cancel my subscription?",
+      "answer": "Cancel Investee in the app store where you subscribed.",
+      "group": "app"
+    },
+    {
+      "question": "How do I change my alerts?",
+      "answer": "Choose your alerts in Profile → Settings. Allow notifications on your phone.",
+      "group": "app"
+    },
+    {
+      "question": "What do the three prices mean?",
+      "answer": "Entry is the suggested buy price. Exit is the target sell price.\nA stop loss is a sell level to limit losses. Prices can move past it.",
+      "group": "research"
+    },
+    {
+      "question": "What’s in the Weekly Report?",
+      "answer": "It shows which past recommendations reached a target or stop loss.\nFigures are per share, before costs and taxes.",
+      "group": "research"
+    },
+    {
       "question": "What data does Investee collect?",
-      "answer": "Investee collects your name and email to run your account, basic technical logs and a device ID for notifications if you allow them. Google Firebase handles signing in.",
+      "answer": "Investee collects your name, email and basic technical logs.\nGoogle Firebase handles sign-in. Alerts use your device ID if you opt in.",
       "links": [
         {
           "label": "Privacy Policy",
@@ -95,7 +91,7 @@
     },
     {
       "question": "Is the analyst registered with SEBI?",
-      "answer": "Yes. The registration number is {{ra.registrationNumber}}, valid until {{ra.registrationValidity}}. Full details are on the Research Analyst information page.",
+      "answer": "Yes. The SEBI registration number is {{ra.registrationNumber}}, valid until {{ra.registrationValidity}}.",
       "links": [
         {
           "label": "Research Analyst information",
@@ -108,7 +104,7 @@
     },
     {
       "question": "Does Investee use AI?",
-      "answer": "{{legal.aiDisclosure}} Our full statement is on the Research Analyst information page.",
+      "answer": "{{legal.aiDisclosure}}",
       "links": [
         {
           "label": "Research Analyst information",
@@ -120,7 +116,7 @@
     },
     {
       "question": "How do I make a complaint?",
-      "answer": "Write to {{contact.grievanceEmail}}. If your complaint isn’t resolved, the Grievance redressal page explains your next steps.",
+      "answer": "Write to {{contact.grievanceEmail}}.\nSee Grievance redressal for next steps if the issue continues.",
       "links": [
         {
           "label": "Grievance redressal",
@@ -132,8 +128,8 @@
     },
     {
       "group": "legal",
-      "question": "Where can I read about research and risk?",
-      "answer": "In the Research and risk section of this page and in the Investor Charter.",
+      "question": "Where can I learn about risk?",
+      "answer": "Read the risk notice on this page or check the Investor Charter.",
       "links": [
         {
           "label": "Research and risk",

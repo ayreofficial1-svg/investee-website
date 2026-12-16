@@ -1,15 +1,26 @@
 {
   "heading": "Why Investee",
+  "record": {
+    "heading": "Check the record",
+    "title": "Weekly Report",
+    "caption": "Fictional example",
+    "entryLabel": "Entry",
+    "exitLabel": "Exit",
+    "outcomes": [
+      { "stock": "DEMO", "entry": 100, "exit": 110, "result": "Target hit", "type": "target" },
+      { "stock": "SAMPLE", "entry": 200, "exit": 190, "result": "Stop-loss hit", "type": "stop" }
+    ]
+  },
   "items": [
     {
-      "icon": "idea",
-      "title": "Reasons, not just names",
-      "description": "Every idea comes with its prices and, when the analyst adds one, a note on why."
+      "icon": "chart",
+      "title": "Three prices to watch",
+      "description": "See the entry, exit and stop loss alongside any notes from the analyst."
     },
     {
       "icon": "report",
       "title": "A record you can check",
-      "description": "The Weekly Report shows how earlier ideas ended, whether they reached the target or the stop loss."
+      "description": "The Weekly Report shows which recommendations reached the target or the stop loss."
     },
     {
       "icon": "shield",

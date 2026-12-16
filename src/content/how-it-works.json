@@ -1,14 +1,15 @@
 {
-  "heading": "Getting started",
-  "intro": "Four steps from download to your first stock idea.",
+  "heading": "How it works",
+  "intro": "Four steps from sign-up to your first Weekly Report.",
   "previewLabel": "App preview",
-  "back": "Back",
-  "next": "Next step",
-  "startOver": "Start over",
+  "mobileSteps": [
+    { "icon": "mail", "label": "Sign up with your email." },
+    { "icon": "bell", "label": "Get a recommendation alert." },
+    { "icon": "broker", "label": "Trade with your own broker." }
+  ],
   "steps": [
     {
       "id": "sign-in",
-      "shortTitle": "Account",
       "title": "Create your account",
       "description": "Sign up with your email. You don’t need a broker or trading account to look around.",
       "screenshot": {
@@ -18,10 +19,8 @@
     },
     {
       "id": "home",
-      "shortTitle": "Ideas",
-      "shortDescription": "Start your trial, then open Home. Check the three prices and any notes from the analyst.",
-      "title": "Read an idea",
-      "description": "Start your trial and open Home to see the latest ideas. Each shows its entry, exit and stop loss prices, and sometimes a note explaining why.",
+      "title": "Read a recommendation",
+      "description": "Open Recommendations on the Home screen. Check the entry, exit and stop loss, along with any notes from the analyst.",
       "screenshot": {
         "stem": "home",
         "alt": "The Recommendations section in Investee Home",
@@ -30,9 +29,8 @@
     },
     {
       "id": "updates",
-      "shortTitle": "Alerts",
       "title": "Choose your alerts",
-      "description": "In Settings, pick which notifications you want for new ideas and updates.",
+      "description": "In Settings, choose which alerts you want for new recommendations and updates.",
       "screenshot": {
         "stem": "settings",
         "alt": "Investee Settings with options for alerts and text size"
@@ -40,9 +38,8 @@
     },
     {
       "id": "review",
-      "shortTitle": "Review",
       "title": "Look back and learn",
-      "description": "Open Reports to see how earlier ideas ended, and Learn for short lessons.",
+      "description": "Check past recommendations in the Weekly Report. Open Learn for short lessons.",
       "screenshot": {
         "stem": "reports",
         "alt": "Weekly Report showing two example outcomes",

@@ -1,12 +1,14 @@
 {
   "heading": "Research and risk",
+  "more": "Read more",
+  "less": "Read less",
   "points": [
-    "Everything in Investee is general research. Everyone sees the same ideas, whatever their income, goals or comfort with risk.",
-    "Entry, exit and stop loss are prices to watch, not promises. A share can move past them, so you could lose more than you planned.",
-    "Investee doesn’t show live prices. Check today’s price with your broker before you trade, and place every order through them."
+    "Recommendations don’t account for your income, goals or risk tolerance.",
+    "A price can move past your stop loss. You could lose more than planned.",
+    "Check live prices and place orders through your own broker."
   ],
   "riskHeading": "Investing involves risk",
-  "riskNotice": "Returns are not guaranteed, and past results don’t tell you what will happen next.",
+  "riskNotice": "Past results don’t guarantee future returns.",
   "raHeading": "Research Analyst details",
   "raLabels": {
     "name": "Research Analyst",

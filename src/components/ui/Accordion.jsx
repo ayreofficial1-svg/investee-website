@@ -1,10 +1,10 @@
 import { useId } from 'react';
 
-export default function Accordion({ question, expanded, onToggle, children }) {
+export default function Accordion({ question, expanded, onToggle, children, className = '' }) {
   const panelId = useId();
 
   return (
-    <div className="accordion">
+    <div className={`accordion ${className}`.trim()}>
       <button
         type="button"
         className="accordion__summary"

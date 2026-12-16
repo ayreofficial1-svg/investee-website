@@ -1,32 +1,45 @@
+import { useState } from 'react';
 import audience from '../../content/audience.json';
+import Accordion from '../ui/Accordion.jsx';
 import Icon from '../ui/Icon.jsx';
 
-export default function Audience() {
-  const { comparison } = audience;
+const { comparison } = audience;
+const examples = [comparison.tip, comparison.research];
+
+export function TipComparison() {
   return (
-    <div className="why__more">
-      <details id="audience" className="inline-info">
-        <summary>{audience.heading}</summary>
-        <dl>
-          {audience.people.map(({ icon, title, description }) => (
-            <div key={title}>
-              <dt><Icon name={icon} size={18} />{title}</dt>
-              <dd>{description}</dd>
-            </div>
-          ))}
-        </dl>
-      </details>
-      <details className="inline-info">
-        <summary>{comparison.heading}</summary>
-        <dl>
-          {[comparison.tip, comparison.research].map(({ title, description }, index) => (
-            <div key={title}>
-              <dt><Icon name={index ? 'report' : 'compare'} size={18} />{title}</dt>
-              <dd>{description}</dd>
-            </div>
-          ))}
-        </dl>
-      </details>
+    <dl id="audience" className="tip-comparison" aria-label={comparison.heading}>
+      {examples.map(({ title, summary }) => (
+        <div key={title}>
+          <dt>{title}</dt>
+          <dd>{summary}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function AudiencePanel({ heading, items }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Accordion question={heading} expanded={open} onToggle={() => setOpen(!open)}>
+      <dl>
+        {items.map(({ icon, title, description }) => (
+          <div key={title}>
+            <dt><Icon name={icon} size={18} />{title}</dt>
+            <dd>{description}</dd>
+          </div>
+        ))}
+      </dl>
+    </Accordion>
+  );
+}
+
+export default function Audience() {
+  return (
+    <div className="why__more" id="audience">
+      <AudiencePanel heading={audience.heading} items={audience.people} />
+      <AudiencePanel heading={comparison.heading} items={examples} />
     </div>
   );
 }

@@ -32,7 +32,7 @@ export default function StoreBadge({ store, url, isListing, size }) {
   const info = stores[store];
   const artUrl =
     art[`../../assets/badges/${info.file}.svg`] ?? art[`../../assets/badges/${info.file}.png`];
-  const height = size === 'compact' ? 44 : 56;
+  const height = size === 'compact' ? 48 : 56;
   const label = isListing ? info.name.replace('{site}', site.name) : info.storefrontLabel;
 
   return (

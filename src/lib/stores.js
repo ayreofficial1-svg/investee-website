@@ -22,3 +22,9 @@ export const storeLinks = Object.entries(storeHosts).flatMap(([store, host]) => 
 });
 
 export const hasLiveStoreListings = storeLinks.some(({ isListing }) => isListing);
+
+// iPadOS can identify itself as a Mac when requesting desktop pages.
+const appleMobile = /iPhone|iPod|iPad/i.test(navigator.userAgent)
+  || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const platformStore = appleMobile ? 'appStore' : /Android/i.test(navigator.userAgent) ? 'googlePlay' : null;
+export const preferredStore = storeLinks.find(({ store }) => store === platformStore);

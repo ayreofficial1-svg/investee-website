@@ -1,6 +1,9 @@
 import { useEffect } from 'react';
+import useMobile from '../../lib/useMobile.js';
 
 export default function SectionMotion() {
+  const mobile = useMobile();
+
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
     if (!motion.matches || !('IntersectionObserver' in window)) return undefined;
@@ -15,7 +18,7 @@ export default function SectionMotion() {
 
     document.querySelectorAll('main > .section').forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [mobile]);
 
   return null;
 }

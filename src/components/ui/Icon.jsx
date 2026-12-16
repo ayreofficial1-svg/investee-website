@@ -21,7 +21,6 @@ const ICONS = {
   ),
   graduation: <path d="m2 9 10-5 10 5-10 5zM6 11v5.5a10 10 0 0 0 12 0V11m4-2v7" />,
   type: <path d="M2 7V5h12v2M8 5v14m-3 0h6m2-7v-1h9v1m-4.5-1v8m-2 0h4" />,
-  idea: <path d="M9 17c0-4-4-4-4-8a7 7 0 0 1 14 0c0 4-4 4-4 8zM10 21h4m-2-4v-5l-2-2m2 2 2-2" />,
   clock: (
     <>
       <circle cx="12" cy="12" r="9" />

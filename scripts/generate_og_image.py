@@ -60,12 +60,12 @@ def draw_stage(canvas: Image.Image, palette: dict[str, str], home: bool) -> None
 
     if home:
         # A simple overview of the app, with no mock prices or market data.
-        label = font("Bold", 25)
-        for index, title in enumerate(("Stock ideas", "Weekly Report", "Learn")):
+        label = font("Bold", 21)
+        for index, title in enumerate(("Recommendations", "Weekly Report", "Learn")):
             top = 88 + 103 * index
             left = 35 + 12 * index
             panel_draw.rounded_rectangle(
-                (left, top, left + 256, top + 77),
+                (left, top, left + 280, top + 77),
                 radius=18,
                 fill=palette["surface"],
                 outline=palette["border"],
@@ -116,13 +116,9 @@ def render_card(
     canvas.paste(mark, (74, 73), mark)
     draw.text((74 + mark.width + 13, 95), name, font=font("ExtraBold", 34), fill=palette["accent"], anchor="lm")
 
-    draw.text(
-        (74, 166),
-        "MARKET RESEARCH" if home else "LEGAL INFORMATION",
-        font=font("ExtraBold", 20),
-        fill=palette["accent"],
-    )
-    heading_face = font("ExtraBold", 81 if home else 65)
+    if not home:
+        draw.text((74, 166), "LEGAL INFORMATION", font=font("ExtraBold", 20), fill=palette["accent"])
+    heading_face = font("ExtraBold", 62 if home else 65)
     heading = wrap_text(title, draw, heading_face, 630)
     position = (71, 207)
     draw.multiline_text(position, heading, font=heading_face, spacing=4, fill=palette["ink"])
@@ -145,8 +141,8 @@ def main() -> int:
 
     for page in load_pages(site, None):
         if page.home:
-            title = "Stock ideas with context."
-            description = "Research on Indian stocks, weekly reports and short market lessons."
+            title = "Stock recommendations"
+            description = "See entry, exit and stop loss prices for Indian stocks. Check past outcomes in the Weekly Report."
         else:
             title = page.title.removesuffix(f" — {name}")
             description = page.share_summary or page.description
