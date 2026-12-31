@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import preview from '../../content/screens.json';
 import { screenshot } from '../../lib/images.js';
+import { isReload } from '../../lib/scrollPosition.js';
 import useMobile from '../../lib/useMobile.js';
 import Section from '../layout/Section.jsx';
 import DeviceFrame from '../ui/DeviceFrame.jsx';
@@ -85,7 +86,8 @@ function AppCarousel({ track, active, onChange }) {
 
 export default function Screens() {
   const mobile = useMobile();
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(() =>
+    Math.max(0, items.findIndex(({ id }) => id === window.location.hash.slice(1))));
   const [playing, setPlaying] = useState(false);
   const [canPlay, setCanPlay] = useState(motion.matches);
   const controls = useRef(null);
@@ -151,7 +153,8 @@ export default function Screens() {
       if (link.hash === window.location.hash) followLink();
     }
 
-    followLink();
+    // Restore the linked slide on reload without moving the page to the carousel.
+    if (!isReload) followLink();
     window.addEventListener('hashchange', followLink);
     document.addEventListener('click', followRepeatedLink);
     return () => {

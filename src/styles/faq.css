@@ -251,6 +251,11 @@
     background: transparent;
   }
 
+  .faq__list .accordion__summary:active,
+  .faq__more > .accordion__summary:active {
+    background: var(--raised);
+  }
+
   .accordion__content a:focus-visible {
     outline-offset: -3px;
   }

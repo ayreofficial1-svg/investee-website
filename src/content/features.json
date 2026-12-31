@@ -28,18 +28,6 @@
       "description": "Short lessons explain how the stock market works in plain language.",
       "href": "#learn-preview",
       "linkLabel": "See the Learn tab"
-    },
-    {
-      "id": "alerts",
-      "icon": "bell",
-      "title": "Alerts",
-      "description": "Get alerts for new recommendations and updates. Choose which alerts to receive in Settings."
-    },
-    {
-      "id": "display-settings",
-      "icon": "type",
-      "title": "Easy reading",
-      "description": "Make the text bigger or pick the theme that’s comfortable for your eyes."
     }
   ]
 }

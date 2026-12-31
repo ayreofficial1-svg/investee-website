@@ -476,6 +476,7 @@
 }
 
 .price-level strong {
+  flex: none;
   color: inherit;
   font-size: var(--fs-700);
   font-weight: 800;
@@ -629,6 +630,17 @@
   transform: scaleX(3);
 }
 
+@media (height < 700px) {
+  .app-carousel__track {
+    padding-block: var(--space-2) 0;
+  }
+
+  .app-carousel figcaption {
+    margin-top: var(--space-2);
+    line-height: 1.35;
+  }
+}
+
 .research-diagram__footer button {
   border-color: var(--rule);
 }
@@ -717,7 +729,13 @@
   touch-action: pan-y pinch-zoom;
 }
 
-@media (width < 18rem) {
+@media (width < 19rem) {
+  .price-level {
+    gap: min(var(--space-2), 2vw);
+    padding-inline-end: var(--space-2);
+    text-align: start;
+  }
+
   .price-picker__levels,
   .research-diagram__summary {
     grid-template-columns: minmax(0, 1fr);

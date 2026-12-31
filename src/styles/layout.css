@@ -160,10 +160,17 @@ main:focus,
   transition: transform var(--transition);
 }
 
-.sheet-close:hover,
 .menu-toggle[aria-expanded='true'],
-.menu-toggle:hover {
+.sheet-close:active,
+.menu-toggle:active {
   background: var(--raised);
+}
+
+@media (hover: hover) {
+  .sheet-close:hover,
+  .menu-toggle:hover {
+    background: var(--raised);
+  }
 }
 
 .nav {
@@ -386,6 +393,11 @@ main:focus,
 }
 
 @media (width < 740px), (width < 1040px) and (height <= 520px) and (pointer: coarse) {
+  /* Let long labels shrink inside flex and grid rows when text is enlarged. */
+  body {
+    overflow-wrap: anywhere;
+  }
+
   .section {
     padding-block: var(--space-6);
   }
@@ -492,6 +504,13 @@ main:focus,
   }
 }
 
+@media (width < 24rem) and (width < 740px) {
+  .site-footer__contact {
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+}
+
 /* Native modal sheets share focus handling, safe areas and scroll locking. */
 html:has(.mobile-sheet[open]) {
   overflow: hidden;
@@ -506,6 +525,8 @@ html:has(.mobile-sheet[open]) {
   max-width: none;
   max-height: calc(100vh - var(--space-4));
   max-height: calc(100dvh - max(var(--space-4), env(safe-area-inset-top)));
+  overflow-y: auto;
+  scroll-padding-top: 5rem;
   margin: auto;
   padding: 0;
   border: 0;
@@ -562,10 +583,6 @@ html:has(.mobile-sheet[open]) {
   background: var(--raised);
 }
 
-.mobile-sheet a {
-  scroll-margin-top: 5rem;
-}
-
 .mobile-sheet .store-badges {
   margin: var(--space-4) auto 0;
 }
@@ -587,15 +604,23 @@ html:has(.mobile-sheet[open]) {
 }
 
 @media (width < 1040px) and (height <= 520px) and (pointer: coarse) {
-  .site-header__bar {
-    min-height: 3.25rem;
+  :root {
+    --header-h: max(3.25rem, var(--tap-min));
   }
 
   .mobile-sheet {
     width: min(100%, 40rem);
   }
 
+  .mobile-sheet__body {
+    padding-inline: var(--gutter);
+  }
+
   .mobile-sheet__heading {
+    padding-block: var(--space-2);
+  }
+
+  .mobile-sheet .nav__link {
     padding-block: var(--space-2);
   }
 }
@@ -666,7 +691,7 @@ html:has(.mobile-sheet[open]) {
   gap: var(--space-3) var(--space-5);
 }
 
-@media (width < 740px) {
+@media (width < 740px), (width < 1040px) and (height <= 520px) and (pointer: coarse) {
   .not-found {
     padding-block: var(--space-6);
   }

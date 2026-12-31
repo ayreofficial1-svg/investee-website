@@ -27,16 +27,19 @@
   gap: var(--space-4);
 }
 
-.quick-steps li + li::before {
+.quick-steps li::before {
   content: '';
   position: absolute;
-  top: calc(-1 * var(--space-3));
+  inset-block: calc(-1 * var(--space-3)) 0;
   left: 1.25rem;
-  height: var(--space-3);
   border-left: 1px solid var(--rule);
 }
 
+.quick-steps li:first-child::before { top: 50%; }
+.quick-steps li:last-child::before { bottom: 50%; }
+
 .quick-steps span {
+  position: relative;
   display: grid;
   flex: none;
   place-items: center;
@@ -87,7 +90,7 @@
   --outcome: var(--gain);
   display: grid;
   position: relative;
-  grid-template-columns: 25% 1fr 6rem;
+  grid-template-columns: 25% minmax(0, 1fr) 6rem;
   align-items: center;
   column-gap: var(--space-2);
   padding: var(--space-3) 0 var(--space-3) var(--space-3);
@@ -119,13 +122,24 @@
   text-align: end;
 }
 
-@container (width < 17.5rem) {
+@container (width < 18rem) {
   .weekly-record__row {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .weekly-record__row b {
     grid-area: 1 / 2 / 3 / 3;
+  }
+}
+
+/* Give the price pair a whole line before the amounts start wrapping. */
+@container (width < 14rem) {
+  .weekly-record__row > span {
+    grid-column: 1 / -1;
+  }
+
+  .weekly-record__row b {
+    grid-area: 1 / 2;
   }
 }
 
@@ -236,13 +250,17 @@
   color: var(--accent);
 }
 
-@media (width < 360px) {
-  .tip-comparison {
-    font-size: 0.8125rem;
+@media (width < 22rem) {
+  .tip-comparison div {
+    display: block;
   }
 
-  .tip-comparison div {
-    gap: var(--space-1);
+  .tip-comparison div::before {
+    content: none;
+  }
+
+  .tip-comparison dd {
+    text-align: start;
   }
 }
 

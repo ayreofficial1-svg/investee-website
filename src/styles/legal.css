@@ -271,7 +271,7 @@
   }
 }
 
-@media screen and (width < 740px) {
+@media screen and (width < 740px), screen and (width < 1040px) and (height <= 520px) and (pointer: coarse) {
   .legal {
     padding-block: var(--space-2) var(--space-6);
   }
@@ -311,6 +311,7 @@
   }
 
   .legal-toc__list {
+    grid-template-columns: minmax(0, 1fr);
     padding-block: var(--space-1);
     font-size: 0.9375rem;
     line-height: 1.45;

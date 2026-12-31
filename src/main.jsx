@@ -1,7 +1,7 @@
 import { StrictMode, useLayoutEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { isComplete, legalIndex } from './lib/legal.js';
-import { isMobile } from './lib/useMobile.js';
+import { isReload, rememberPosition, restorePosition } from './lib/scrollPosition.js';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';
@@ -16,34 +16,21 @@ const rootEl = document.getElementById('root');
 const page = rootEl.dataset.page ?? 'home';
 const slug = rootEl.dataset.doc;
 
-// A menu fragment can outlive the scroll back to the top. Clear it before
-// either the browser or the app preview can replay it on a phone refresh.
-const refreshHome = page === 'home' && isMobile()
-  && performance.getEntriesByType('navigation')[0]?.type === 'reload';
-if (refreshHome) {
-  if (window.location.hash) {
-    history.replaceState(history.state, '', window.location.pathname + window.location.search);
-  }
-
-  // Prevent a late browser restore, then give Back and Forward their usual behavior.
-  if (history.scrollRestoration === 'auto') {
-    history.scrollRestoration = 'manual';
-    window.addEventListener('pageshow', () => {
-      requestAnimationFrame(() => { history.scrollRestoration = 'auto'; });
-    }, { once: true });
-  }
-}
-
 function PageRoot({ children }) {
   useLayoutEffect(() => {
-    if (refreshHome) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      return;
+    const stopRemembering = rememberPosition();
+    const stopRestoring = isReload ? restorePosition() : undefined;
+
+    // Only a new visit should follow a fragment left in the address bar.
+    if (!isReload) {
+      const id = window.location.hash.slice(1);
+      if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
     }
 
-    // Lazy content may arrive after the browser's initial fragment scroll.
-    const id = window.location.hash.slice(1);
-    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+    return () => {
+      stopRemembering();
+      stopRestoring?.();
+    };
   }, []);
 
   return children;
