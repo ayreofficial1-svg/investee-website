@@ -140,7 +140,7 @@ export default function Header({ home = true }) {
             </>
           )}
         </Container>
-        {home && !mobile && <progress className="site-header__progress" ref={progressRef} max="1" value="0" aria-hidden="true" />}
+        {home && <progress className="site-header__progress" ref={progressRef} max="1" value="0" aria-hidden="true" />}
       </header>
       {mobile && home && (
         <div className="trial-bar" inert={!showTrial}>
